@@ -418,7 +418,7 @@ export function NoiseBg({ opacity = 0.18, className = '' }: { opacity?: number; 
     <div
       className={layerClass('bg-fx-noise', className)}
       aria-hidden="true"
-      style={{ backgroundImage: noiseUrl, opacity }}
+      style={{ backgroundImage: noiseUrl, '--bg-fx-noise-opacity': opacity } as CSSProperties}
     />
   );
 }
