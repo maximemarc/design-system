@@ -17,7 +17,9 @@ Image `ghcr.io/maximemarc/design-system`, publiée par `.github/workflows/image.
 Contenu (`src/lib/index.ts`) : jetons de thème clair et sombre, composants de
 base (`Button`, `Badge`, `Switch`, `Modal`…), primitives (`Checkbox`,
 `Breadcrumb`, `Spinner`, `EmptyState`…), superpositions, kit de tableau de bord
-(`Tile`, `StatTile`, `TabBar`, `Callout`…), notifications, et `designSystemStyle()`.
+(`Tile`, `StatTile`, `TabBar`, `Callout`…), notifications, composants du labo
+(`Accordion`, `Stepper`, `Timeline`, `Tooltip`, `Drawer`, `CommandPalette`…), kit
+**Célébration** (voir plus bas), `designSystemStyle()` et `designSystemClassName()`.
 
 ```bash
 # .npmrc du projet consommateur
@@ -37,6 +39,54 @@ import { Button, designSystemStyle } from '@maximemarc/design-system';
 
 Polices : DM Sans (texte) et Manrope (titres), à charger par l'application
 (par exemple `@fontsource-variable/dm-sans` et `@fontsource-variable/manrope`).
+Cormorant Garamond (`--font-display`, noms et grands chiffres) est facultative :
+Georgia la remplace si l'application ne la charge pas.
+
+## Kit Célébration (2.1.0)
+
+Pensé pour le site de mariage, réutilisable ailleurs.
+
+```tsx
+import {
+  designSystemClassName,
+  designSystemStyle,
+  DonutChart,
+  FloatingHearts,
+} from '@maximemarc/design-system';
+
+<div
+  className={designSystemClassName({ dark, scale: 'public' })}
+  style={designSystemStyle({ preset: 'amour', dark })}
+>
+  <FloatingHearts />
+  <DonutChart
+    title="Réponses"
+    data={[
+      { label: 'Oui', value: 52 },
+      { label: 'Non', value: 12 },
+    ]}
+  />
+</div>;
+```
+
+| Élément           | Rôle                                                                                                                                            |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `preset: 'amour'` | rose `#c52c73`, fonds rosés, second accent cœur, rayons de 16 px ; clair et sombre vérifiés en contraste                                        |
+| `scale: 'public'` | texte de 16 px dans les champs, boutons de 48 px, cibles de 44 px au moins                                                                      |
+| jetons            | `--celebration`, `--celebration-ink`, `--celebration-soft`, `--font-display`, `--chart-1` à `--chart-3`, `--chart-rest`, `--chart-grid`         |
+| champs            | `TextField` (libellé, aide, erreur reliés), `ChoiceTile`, `ChipToggleGroup`                                                                     |
+| personnes         | `PersonCard`, `GuestPass`                                                                                                                       |
+| suivi             | `ActionCard`, `ActivityFeed` (`aria-live` en direct)                                                                                            |
+| graphiques        | `ColumnChart` (bâtons), `DonutChart` (camembert) : animés à l'entrée, figés si le mouvement est réduit, données lisibles au lecteur d'écran     |
+| mise en page      | `Sidebar` redimensionnable (souris, doigt, clavier) avec `SidebarAction`, `SidebarNav`, `SidebarToggle`, `SidebarExpanded` ; `PermissionMatrix` |
+| décor             | `FloatingHearts` (se fond dans le fond, clair comme sombre)                                                                                     |
+
+Les couleurs de séries suivent un ordre fixe (rose, violet, ambre), validé pour
+les daltonismes ; au-delà de trois parts, regroupez en « Autres » avec `--chart-rest`.
+`Timeline` accepte `status: 'past' | 'live' | 'next'` pour un programme du jour J.
+
+`--muted` passe de `#6e756d` à `#626a62` : l'ancien gris tombait à 4,4:1 sur
+`--muted-surface`, sous le seuil AA.
 
 Publication : aligner `version` dans `package.json`, fusionner, puis pousser
 l'étiquette `vX.Y.Z` sur le commit de fusion. `.github/workflows/paquet.yml`

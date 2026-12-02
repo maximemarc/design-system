@@ -29,26 +29,114 @@ export type DesignSystemStyleOptions = {
   /** false coupe les transitions (--motion-duration à 0). */
   motion?: boolean;
   density?: 'Compact' | 'Confort';
+  /**
+   * Préréglage complet : couleurs de fond, encres, bordures et second accent.
+   * « amour » : rose, cœurs et rayons ronds, pour un mariage ou une fête.
+   * `accent` et `radius`, s'ils sont donnés, l'emportent sur ceux du préréglage.
+   */
+  preset?: ThemePreset;
 };
+
+export type ThemePreset = 'amour';
+
+type PresetValues = {
+  accent: string;
+  radius: number;
+  light: Record<string, string>;
+  dark: Record<string, string>;
+};
+
+/** Préréglages : chaque valeur a été vérifiée en contraste (texte 4,5:1, encre d'accent comprise). */
+export const themePresets: Record<ThemePreset, PresetValues> = {
+  amour: {
+    accent: '#c52c73',
+    radius: 16,
+    light: {
+      '--bg': '#fdf8fa',
+      '--surface': '#ffffff',
+      '--muted-surface': '#fbf0f4',
+      '--text': '#2e2229',
+      '--muted': '#6f5a64',
+      '--border': '#f1e4eb',
+      '--border-strong': '#e6cfda',
+      '--accent-ink': '#b0245f',
+      '--celebration': '#e8789c',
+      '--celebration-ink': '#a3214f',
+      '--celebration-soft': '#fde9f0',
+      '--chart-rest': '#d9c3ce',
+      '--elevated-shadow': '0 14px 30px #c52c7314',
+    },
+    dark: {
+      '--bg': '#1d1419',
+      '--surface': '#261a20',
+      '--muted-surface': '#312229',
+      '--text': '#f7ecf1',
+      '--muted': '#c3a9b5',
+      '--border': '#3e2b34',
+      '--border-strong': '#553b47',
+      '--accent-ink': '#f4a6c4',
+      '--celebration': '#e8789c',
+      '--celebration-ink': '#f7b6cc',
+      '--celebration-soft': '#3a2430',
+      '--chart-rest': '#5a4450',
+      '--elevated-shadow': '0 14px 30px #00000055',
+    },
+  },
+};
+
+export type DesignSystemClassOptions = {
+  dark?: boolean;
+  /**
+   * « public » : échelle grand public (texte 16 px, boutons de 48 px, cibles tactiles
+   * de 44 px au moins). Par défaut, l'échelle dense de la vitrine.
+   */
+  scale?: 'vitrine' | 'public';
+  className?: string;
+};
+
+/** Classes de la racine : `<div className={designSystemClassName({ dark, scale: 'public' })}>`. */
+export function designSystemClassName({
+  dark = false,
+  scale = 'vitrine',
+  className = '',
+}: DesignSystemClassOptions = {}) {
+  return ['design-system', dark ? 'dark' : '', scale === 'public' ? 'scale-public' : '', className]
+    .filter(Boolean)
+    .join(' ');
+}
 
 /**
  * Variables CSS d'un thème, à poser en style sur la racine `.design-system` :
  * `<div className={`design-system ${dark ? 'dark' : ''}`} style={designSystemStyle({ dark })}>`.
  */
 export function designSystemStyle({
-  accent = defaultAccent,
+  accent,
   dark = false,
-  radius = 12,
+  radius,
   motion = true,
   density = 'Confort',
+  preset,
 }: DesignSystemStyleOptions = {}): CSSProperties {
-  const contrast = accentContrast(accent);
+  const values = preset ? themePresets[preset] : undefined;
+  const color = accent ?? values?.accent ?? defaultAccent;
+  const contrast = accentContrast(color);
   return {
-    '--accent': accent,
+    '--accent': color,
     '--on-accent': contrast.onAccent,
     '--accent-ink': dark ? contrast.darkInk : contrast.lightInk,
-    '--radius': `${radius}px`,
+    '--radius': `${radius ?? values?.radius ?? 12}px`,
     '--motion-duration': motion ? '220ms' : '0ms',
     '--card-padding': density === 'Compact' ? '20px' : '24px',
+    // Le préréglage n'impose son encre d'accent que si l'accent est le sien.
+    ...(values
+      ? withoutForeignInk(dark ? values.dark : values.light, accent === undefined || accent === values.accent)
+      : {}),
   } as CSSProperties;
+}
+
+function withoutForeignInk(vars: Record<string, string>, ownAccent: boolean) {
+  if (ownAccent) return vars;
+  const rest = { ...vars };
+  delete rest['--accent-ink'];
+  return rest;
 }

@@ -1,0 +1,234 @@
+/* ==========================================================================
+   design-system. — palette de commandes, tableau kanban
+   Extrait de lab.css pour être publié avec le paquet.
+   ========================================================================== */
+
+.lab-empty p,
+.lab-empty-line,
+.lab-hint {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.lab-kanban {
+  display: grid;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.lab-kanban-column {
+  background: var(--muted-surface);
+  border: 2px dashed transparent;
+  border-radius: calc(var(--radius) * 0.75);
+  padding: 12px;
+  min-width: 0;
+  transition:
+    border-color var(--motion-duration),
+    background var(--motion-duration);
+}
+
+.lab-kanban-column.over {
+  border-color: var(--accent);
+  background: var(--soft-accent);
+}
+
+.lab-kanban-column header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.lab-kanban-column header span {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.lab-kanban-column ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  min-height: 48px;
+}
+
+.lab-kanban-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: calc(var(--radius) * 0.5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  cursor: grab;
+  animation: lab-pop var(--motion-duration) ease;
+  transition:
+    opacity var(--motion-duration),
+    box-shadow var(--motion-duration);
+}
+
+.lab-kanban-card:hover {
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.35);
+}
+
+.lab-kanban-card.dragging {
+  opacity: 0.4;
+}
+
+.lab-kanban-card > svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.lab-kanban-card > div:first-of-type {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lab-kanban-card small {
+  font-size: 9px;
+  color: var(--accent-ink);
+  background: var(--soft-accent);
+  padding: 2px 6px;
+  border-radius: 4px;
+  justify-self: start;
+}
+
+.lab-kanban-move {
+  display: flex;
+  gap: 2px;
+}
+
+.lab-kanban-move button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.lab-kanban-move button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.lab-kanban-empty {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  padding: 16px 8px;
+  border: 1px dashed var(--border);
+  border-radius: calc(var(--radius) * 0.5);
+}
+
+.lab-command {
+  width: min(520px, calc(100vw - 32px));
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 32px 64px -24px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.lab-command[open] {
+  animation: lab-pop calc(var(--motion-duration) * 1.2) cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.lab-command::backdrop {
+  background: rgba(20, 24, 22, 0.4);
+  backdrop-filter: blur(3px);
+}
+
+.lab-command-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.lab-command-search input {
+  flex: 1;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+.lab-command-search kbd,
+.lab-command-list kbd {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.lab-command-list {
+  padding: 8px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.lab-command-group {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  padding: 8px 8px 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.lab-command-list [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: calc(var(--radius) * 0.5);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.lab-command-list [role='option'] span {
+  flex: 1;
+}
+
+.lab-command-list [role='option'].highlight {
+  background: var(--soft-accent);
+  color: var(--accent-ink);
+}
+
+.lab-command-list .lab-empty-line {
+  padding: 16px;
+  text-align: center;
+}
+
+@keyframes lab-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
