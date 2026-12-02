@@ -271,3 +271,51 @@
     padding: 22px;
   }
 }
+
+/* Échelle grand public : designSystemClassName({ scale: 'public' }). Texte lisible sur
+   téléphone (16 px dans les champs, ce qui évite aussi le zoom d'iOS), cibles de 44 px. */
+.design-system.scale-public .button {
+  min-height: 48px;
+  padding: 12px 20px;
+  font-size: 15px;
+}
+.design-system.scale-public .button-small {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+.design-system.scale-public .icon-button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.design-system.scale-public .eyebrow {
+  font-size: 12px;
+}
+.design-system.scale-public .badge {
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.design-system.scale-public .field-label {
+  font-size: 14px;
+}
+.design-system.scale-public .input-wrap {
+  min-height: 48px;
+}
+.design-system.scale-public .input-wrap input,
+.design-system.scale-public .input-wrap select {
+  font-size: 16px;
+}
+.design-system.scale-public .section-heading .eyebrow {
+  font-size: 12px;
+}
+.design-system.scale-public .section-heading h2 {
+  font-size: 32px;
+}
+.design-system.scale-public .section-heading p,
+.design-system.scale-public .modal-copy {
+  font-size: 16px;
+}
+.design-system.scale-public .segmented button {
+  min-height: 40px;
+  font-size: 13px;
+}

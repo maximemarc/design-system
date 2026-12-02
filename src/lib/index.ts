@@ -12,7 +12,16 @@
 import './tokens.css';
 import './core.css';
 
-export { accentContrast, defaultAccent, designSystemStyle, type DesignSystemStyleOptions } from './theme';
+export {
+  accentContrast,
+  defaultAccent,
+  designSystemClassName,
+  designSystemStyle,
+  themePresets,
+  type DesignSystemClassOptions,
+  type DesignSystemStyleOptions,
+  type ThemePreset,
+} from './theme';
 
 export { Badge, Button, Modal, SectionHeading, Switch, type BadgeTone } from '../components/ui';
 
@@ -89,3 +98,25 @@ export {
   type ToastPosition,
   type ToastTone,
 } from '../components/useToasts';
+
+export {
+  Accordion,
+  AnimatedTabs,
+  Drawer,
+  Stepper,
+  Timeline,
+  Tooltip,
+  type AccordionItem,
+  type TabItem,
+  type TimelineEntry,
+} from '../components/lab/disclosure';
+
+export {
+  CommandPalette,
+  KanbanBoard,
+  type Command,
+  type KanbanCard,
+  type KanbanColumn,
+} from '../components/lab/workflow';
+
+export * from '../components/celebration';

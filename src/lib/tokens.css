@@ -20,6 +20,8 @@
   --card-padding: 24px;
   --font-text: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
   --font-title: 'Manrope Variable', 'Manrope', 'DM Sans', system-ui, sans-serif;
+  /* Police d'apparat (noms, grands chiffres) : chargée par l'application, Georgia sinon. */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   font-family: var(--font-text);
 }
 .design-system :where(h1, h2, h3) {
@@ -39,7 +41,8 @@
   --surface: #fff;
   --muted-surface: #f5f6f3;
   --text: #252b27;
-  --muted: #6e756d;
+  /* #626a62 : 5,2:1 sur --muted-surface (l'ancien #6e756d tombait à 4,4:1). */
+  --muted: #626a62;
   --accent-ink: var(--accent);
   --border: #e8ebe5;
   --border-strong: #d6dbd3;
@@ -55,6 +58,16 @@
   --danger: #a3392e;
   --danger-dot: #d0574a;
   --elevated-shadow: 0 12px 25px #25463212;
+  /* Second accent des moments forts (célébration), décor seulement ; -ink pour du texte. */
+  --celebration: #b08a3e;
+  --celebration-ink: #7d5f22;
+  --celebration-soft: #f6efe0;
+  /* Séries de graphiques : ordre fixe, validé daltonisme (rose, violet, ambre) ; --chart-rest pour « le reste ». */
+  --chart-1: #c52c73;
+  --chart-2: #6250d6;
+  --chart-3: #eda100;
+  --chart-rest: #d6dbd3;
+  --chart-grid: var(--border);
   background: var(--bg);
   color: var(--text);
 }
@@ -80,4 +93,10 @@
   --danger: #eba79f;
   --danger-dot: #e0695c;
   --elevated-shadow: 0 12px 25px #00000040;
+  --celebration-ink: #e0c58a;
+  --celebration-soft: #2e2a20;
+  --chart-1: #e0558f;
+  --chart-2: #9085e9;
+  --chart-3: #c98500;
+  --chart-rest: #46524a;
 }

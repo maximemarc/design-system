@@ -1,0 +1,103 @@
+/* Vitrine : page « Célébration » (mise en page de démonstration seulement). */
+.celebration-showcase {
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.celebration-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 48px 28px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.celebration-hero > :not(.floating-hearts) {
+  position: relative;
+  z-index: 1;
+}
+.celebration-hero h3 {
+  margin: 10px 0;
+  font: 500 64px/1 var(--font-display);
+}
+.celebration-hero h3 span {
+  font-style: italic;
+  color: var(--celebration-ink);
+}
+.celebration-hero p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.celebration-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-ink) !important;
+}
+.celebration-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.celebration-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.celebration-card h4 {
+  margin: 0;
+  font: 600 17px var(--font-title);
+}
+.celebration-wide {
+  grid-column: span 2;
+}
+.celebration-qr {
+  display: block;
+  width: 84px;
+  height: 84px;
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(90deg, var(--text) 0 8px, transparent 8px 14px),
+    repeating-linear-gradient(0deg, var(--surface) 0 6px, transparent 6px 12px);
+  opacity: 0.85;
+}
+.celebration-sidebar-demo {
+  flex-direction: row;
+  align-items: stretch;
+  min-height: 380px;
+  padding: 0;
+  background: var(--bg);
+}
+.celebration-sidebar-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.celebration-sidebar-hint {
+  align-self: center;
+  max-width: 260px;
+  padding: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .celebration-wide {
+    grid-column: auto;
+  }
+  .celebration-sidebar-demo {
+    flex-direction: column;
+  }
+}

@@ -1,3 +1,4 @@
+import './disclosure.css';
 import {
   useEffect,
   useId,
@@ -213,6 +214,8 @@ export type TimelineEntry = {
   time: string;
   description?: string;
   tone?: 'accent' | 'success' | 'neutral';
+  /** Programme du jour J : « past » s'estompe, « live » pulse (sauf mouvement réduit), « next » par défaut. */
+  status?: 'past' | 'live' | 'next';
 };
 
 export function Timeline({
@@ -226,7 +229,11 @@ export function Timeline({
   return (
     <ol className="lab-timeline">
       {items.map(item => (
-        <li key={item.id} className={`tone-${item.tone ?? 'accent'}`}>
+        <li
+          key={item.id}
+          className={`tone-${item.tone ?? 'accent'} is-${item.status ?? 'next'}`}
+          aria-current={item.status === 'live' ? 'step' : undefined}
+        >
           <span className="lab-timeline-dot" aria-hidden="true" />
           <div>
             <div className="lab-timeline-head">
