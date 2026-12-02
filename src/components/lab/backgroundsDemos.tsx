@@ -191,7 +191,7 @@ export function AnimatedGridDemo() {
   return (
     <EffectStage>
       <AnimatedGrid />
-      <StageText title="Grille vivante" hint="Deux trames qui respirent" />
+      <StageText title="Grille vivante" hint="Une trame glisse, l’autre pulse" />
     </EffectStage>
   );
 }
@@ -200,7 +200,7 @@ export function DotsPatternDemo() {
   return (
     <EffectStage>
       <DotsPattern accent fade />
-      <StageText title="Trame de points" hint="Estompée vers les bords" />
+      <StageText title="Trame de points" hint="Elle dérive et respire" />
     </EffectStage>
   );
 }
@@ -209,7 +209,7 @@ export function GridBackgroundDemo() {
   return (
     <EffectStage>
       <GridBackground accent />
-      <StageText title="Quadrillage" hint="Fond technique et sobre" />
+      <StageText title="Quadrillage" hint="Une lueur balaie la trame" />
     </EffectStage>
   );
 }
@@ -219,7 +219,7 @@ export function NoiseBgDemo() {
     <EffectStage>
       <div className="bg-fx-layer bg-fx-noise-wash" aria-hidden="true" />
       <NoiseBg />
-      <StageText title="Grain" hint="Texture subtile sur un aplat" />
+      <StageText title="Grain" hint="Grain de pellicule vivant" />
     </EffectStage>
   );
 }
@@ -228,7 +228,7 @@ export function GradientMeshDemo() {
   return (
     <EffectStage>
       <GradientMesh />
-      <StageText title="Maillage" hint="Taches de couleur floutées" />
+      <StageText title="Maillage" hint="Taches floutées qui dérivent" />
     </EffectStage>
   );
 }
