@@ -552,35 +552,36 @@
   }
 }
 
-/* ─── AnimatedGrid ─── */
+/* ─── AnimatedGrid : une trame fine qui glisse, une trame d'accent qui pulse ─── */
 .bg-fx-grid-base,
 .bg-fx-grid-accent {
   position: absolute;
   inset: 0;
 }
 .bg-fx-grid-base {
+  /* Débord d'une cellule pour glisser sans laisser de bord vide. */
+  inset: calc(var(--bg-fx-cell) * -1);
   background-image:
     linear-gradient(var(--border-strong) 1px, transparent 1px),
     linear-gradient(90deg, var(--border-strong) 1px, transparent 1px);
   background-size: var(--bg-fx-cell) var(--bg-fx-cell);
-  opacity: 0.5;
-  animation: bg-fx-grid-pulse 6s ease-in-out infinite;
+  opacity: 0.8;
+  animation: bg-fx-pattern-drift 5s linear infinite;
 }
 .bg-fx-grid-accent {
   background-image:
     linear-gradient(var(--accent) 1px, transparent 1px),
     linear-gradient(90deg, var(--accent) 1px, transparent 1px);
   background-size: calc(var(--bg-fx-cell) * 4) calc(var(--bg-fx-cell) * 4);
-  opacity: 0.25;
-  animation: bg-fx-grid-pulse-accent 8s ease-in-out 2s infinite;
+  opacity: 0.15;
+  animation: bg-fx-grid-pulse-accent 4s ease-in-out infinite;
 }
-@keyframes bg-fx-grid-pulse {
-  0%,
-  100% {
-    opacity: 0.3;
+@keyframes bg-fx-pattern-drift {
+  from {
+    transform: translate(0, 0);
   }
-  50% {
-    opacity: 0.65;
+  to {
+    transform: translate(var(--bg-fx-cell), var(--bg-fx-cell));
   }
 }
 @keyframes bg-fx-grid-pulse-accent {
@@ -589,26 +590,43 @@
     opacity: 0.12;
   }
   50% {
-    opacity: 0.4;
+    opacity: 0.55;
   }
 }
 
-/* ─── DotsPattern et GridBackground ─── */
+/* ─── DotsPattern : trame qui dérive et respire ─── */
 .bg-fx-dots {
+  --bg-fx-dot-color: var(--border-strong);
+}
+.bg-fx-dots.is-accent {
+  --bg-fx-dot-color: color-mix(in srgb, var(--accent) 55%, var(--border-strong));
+}
+/* Le motif vit dans un pseudo-élément : il glisse, le masque du calque reste fixe. */
+.bg-fx-dots::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--bg-fx-cell) * -1);
   background-image: radial-gradient(
     circle,
-    var(--border-strong) var(--bg-fx-dot),
+    var(--bg-fx-dot-color) var(--bg-fx-dot),
     transparent var(--bg-fx-dot)
   );
   background-size: var(--bg-fx-cell) var(--bg-fx-cell);
+  animation:
+    bg-fx-pattern-drift 7s linear infinite,
+    bg-fx-dots-breathe 3.5s ease-in-out infinite;
 }
-.bg-fx-dots.is-accent {
-  background-image: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--accent) 55%, var(--border-strong)) var(--bg-fx-dot),
-    transparent var(--bg-fx-dot)
-  );
+@keyframes bg-fx-dots-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
 }
+
+/* ─── GridBackground : quadrillage fixe balayé par une bande lumineuse ─── */
 .bg-fx-grid {
   background-image:
     linear-gradient(var(--border) 1px, transparent 1px),
@@ -621,19 +639,68 @@
     linear-gradient(var(--accent-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--accent-line) 1px, transparent 1px);
 }
+.bg-fx-grid::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 45%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    transparent
+  );
+  transform: translateY(-100%);
+  animation: bg-fx-grid-scan 4.5s ease-in-out infinite;
+}
+@keyframes bg-fx-grid-scan {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(230%);
+  }
+}
 .bg-fx-fade {
   mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
 }
 
-/* ─── NoiseBg ─── */
+/* ─── NoiseBg : grain de pellicule qui scintille ─── */
 .bg-fx-noise {
+  /* Calque deux fois plus grand que la scène : le saut du grain ne montre jamais de bord. */
+  inset: -50%;
   background-repeat: repeat;
   background-size: 200px 200px;
   mix-blend-mode: multiply;
+  animation: bg-fx-grain 0.9s steps(6) infinite;
 }
 .app.dark .bg-fx-noise {
   mix-blend-mode: screen;
   filter: invert(1);
+}
+@keyframes bg-fx-grain {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  15% {
+    transform: translate(-8%, -12%);
+  }
+  30% {
+    transform: translate(10%, 6%);
+  }
+  45% {
+    transform: translate(-14%, 9%);
+  }
+  60% {
+    transform: translate(6%, -16%);
+  }
+  75% {
+    transform: translate(-4%, 15%);
+  }
+  90% {
+    transform: translate(14%, -5%);
+  }
 }
 .bg-fx-noise-wash {
   background:
@@ -641,14 +708,15 @@
     var(--soft-accent);
 }
 
-/* ─── GradientMesh ─── */
+/* ─── GradientMesh : taches floutées qui dérivent ─── */
 .bg-fx-mesh {
   overflow: hidden;
 }
 .bg-fx-mesh span {
   position: absolute;
   border-radius: 50%;
-  filter: blur(36px);
+  filter: blur(32px);
+  animation: 9s ease-in-out infinite alternate;
 }
 .bg-fx-mesh span:nth-child(1) {
   top: -25%;
@@ -656,7 +724,8 @@
   width: 60%;
   height: 70%;
   background: radial-gradient(ellipse at center, var(--accent) 0%, transparent 70%);
-  opacity: 0.35;
+  opacity: 0.5;
+  animation-name: bg-fx-mesh-1;
 }
 .bg-fx-mesh span:nth-child(2) {
   top: 25%;
@@ -668,7 +737,9 @@
     color-mix(in oklch, var(--accent) 55%, var(--text)) 0%,
     transparent 70%
   );
-  opacity: 0.25;
+  opacity: 0.35;
+  animation-name: bg-fx-mesh-2;
+  animation-duration: 11s;
 }
 .bg-fx-mesh span:nth-child(3) {
   bottom: -20%;
@@ -680,7 +751,24 @@
     color-mix(in oklch, var(--accent) 50%, var(--surface)) 0%,
     transparent 70%
   );
-  opacity: 0.45;
+  opacity: 0.55;
+  animation-name: bg-fx-mesh-3;
+  animation-duration: 13s;
+}
+@keyframes bg-fx-mesh-1 {
+  to {
+    transform: translate(45%, 35%) scale(1.2);
+  }
+}
+@keyframes bg-fx-mesh-2 {
+  to {
+    transform: translate(-55%, -30%) scale(0.85);
+  }
+}
+@keyframes bg-fx-mesh-3 {
+  to {
+    transform: translate(-30%, -50%) scale(1.25);
+  }
 }
 
 /* ─── WaveBackground ─── */
@@ -701,19 +789,19 @@
   fill: var(--accent);
 }
 .bg-fx-wave:nth-child(1) {
-  fill-opacity: 0.1;
-  animation: bg-fx-wave-left 28s linear infinite;
+  fill-opacity: 0.12;
+  animation: bg-fx-wave-left 9s linear infinite;
 }
 .bg-fx-wave:nth-child(2) {
   height: 85%;
   fill: color-mix(in oklch, var(--accent) 60%, var(--text));
-  fill-opacity: 0.1;
-  animation: bg-fx-wave-right 40s linear infinite;
+  fill-opacity: 0.12;
+  animation: bg-fx-wave-right 13s linear infinite;
 }
 .bg-fx-wave:nth-child(3) {
   height: 65%;
-  fill-opacity: 0.14;
-  animation: bg-fx-wave-left 55s linear infinite;
+  fill-opacity: 0.18;
+  animation: bg-fx-wave-left 6s linear infinite;
 }
 @keyframes bg-fx-wave-left {
   from {
@@ -785,4 +873,9 @@
 }
 .no-motion .bg-fx-shine::after {
   display: none;
+}
+/* `.no-motion *` ne touche pas les pseudo-éléments : on les fige ici. */
+.no-motion .bg-fx-dots::before,
+.no-motion .bg-fx-grid::after {
+  animation: none;
 }
