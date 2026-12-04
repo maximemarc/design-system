@@ -211,6 +211,14 @@ textarea.text-field-control {
 .guest-pass-code {
   flex-shrink: 0;
 }
+/* Un nom ou un titre d'un seul mot très long se coupe au lieu d'être rogné. */
+.person-card-name,
+.guest-pass-title,
+.guest-pass-body dd,
+.action-card h3,
+.activity-feed-head h3 {
+  overflow-wrap: anywhere;
+}
 
 /* Carte d'action et fil d'activité ---------------------------------------- */
 .action-card {

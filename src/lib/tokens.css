@@ -34,6 +34,7 @@
 .display-heading {
   font-family: var(--font-display);
   font-synthesis: none;
+  overflow-wrap: anywhere;
 }
 .design-system :where(button, input, select, textarea) {
   font: inherit;
