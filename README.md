@@ -88,6 +88,15 @@ les daltonismes ; au-delà de trois parts, regroupez en « Autres » avec `--cha
 `--muted` passe de `#6e756d` à `#626a62` : l'ancien gris tombait à 4,4:1 sur
 `--muted-surface`, sous le seuil AA.
 
+## Raffinements du parcours public (2.2.0)
+
+Rétrocompatibles : chaque nouveauté est une option dont le défaut ne change rien,
+sauf les corrections de contraste, qui valent pour toutes les applications.
+
+| Élément            | Changement                                                                                                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--border-control` | nouveau jeton : contour des contrôles dont il est le seul indice (`TextField`, `ChoiceTile`, `ChipToggleGroup`, `Checkbox`, `RadioGroup`), 3:1 au moins, clair et sombre |
+
 Publication : aligner `version` dans `package.json`, fusionner, puis pousser
 l'étiquette `vX.Y.Z` sur le commit de fusion. `.github/workflows/paquet.yml`
 publie le paquet, `image.yml` l'image de la vitrine. Une version publiée n'est

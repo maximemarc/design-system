@@ -25,7 +25,7 @@
 .text-field-control {
   width: 100%;
   min-height: 44px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   border-radius: calc(var(--radius) * 0.75);
   padding: 10px 12px;
   background: var(--surface);
@@ -70,7 +70,7 @@ textarea.text-field-control {
   justify-content: center;
   gap: 8px;
   border-radius: calc(var(--radius) * 0.8);
-  border: 1.5px solid var(--border-strong);
+  border: 1.5px solid var(--border-control);
   background: var(--surface);
   color: var(--text);
   font-size: 15px;
@@ -95,7 +95,7 @@ textarea.text-field-control {
   min-height: 44px;
   padding: 10px 14px;
   border-radius: 999px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   background: var(--surface);
   color: var(--text);
   font-size: 14px;

@@ -46,6 +46,9 @@
   --accent-ink: var(--accent);
   --border: #e8ebe5;
   --border-strong: #d6dbd3;
+  /* Contour d'un contrôle dont il est le seul indice (champ, case, tuile de choix) :
+     3:1 au moins contre --surface, --bg et --muted-surface (WCAG 1.4.11), préréglages compris. */
+  --border-control: color-mix(in srgb, var(--muted) 75%, var(--surface));
   --soft-accent: color-mix(in srgb, var(--accent) 9%, var(--surface));
   --accent-line: color-mix(in srgb, var(--accent) 28%, var(--border));
   --success-bg: #edf6ef;
@@ -81,6 +84,7 @@
   --accent-ink: color-mix(in srgb, var(--accent) 55%, white);
   --border: #333d36;
   --border-strong: #46524a;
+  --border-control: color-mix(in srgb, var(--muted) 60%, var(--surface));
   --soft-accent: color-mix(in srgb, var(--accent) 20%, var(--surface));
   --accent-line: color-mix(in srgb, var(--accent) 45%, var(--border));
   --success-bg: #263d2f;
