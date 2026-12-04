@@ -131,6 +131,11 @@ sauf les corrections de contraste, qui valent pour toutes les applications.
   />
   ```
 
+- **`Accordion`** : `headingLevel` (2 à 6, `4` par défaut) règle le niveau des
+  titres des questions, pour suivre le titre de la section (`headingLevel={3}`
+  sous un `h2`) ; chaque panneau `role="region"` est nommé par sa question
+  (`aria-labelledby`).
+
 Publication : aligner `version` dans `package.json`, fusionner, puis pousser
 l'étiquette `vX.Y.Z` sur le commit de fusion. `.github/workflows/paquet.yml`
 publie le paquet, `image.yml` l'image de la vitrine. Une version publiée n'est

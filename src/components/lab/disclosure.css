@@ -28,8 +28,11 @@
   border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
 }
 
-.lab-accordion-item h4 {
+/* Titre de la question, quel que soit son niveau : il ne porte que le bouton, qui garde la
+   police du texte (la règle des h1-h3 ne s'applique pas). */
+.lab-accordion-item > .lab-accordion-heading {
   margin: 0;
+  font: inherit;
 }
 
 .lab-accordion-item button {

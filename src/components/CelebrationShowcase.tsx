@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import { CalendarPlus, Check, Eye, Heart, LayoutDashboard, Send, Users, X } from 'lucide-react';
 import { Button } from '@/components/ui';
-import { Timeline } from '@/components/lab/disclosure';
+import { Accordion, Timeline } from '@/components/lab/disclosure';
 import {
   ActionCard,
   ActivityFeed,
@@ -152,6 +152,26 @@ export default function CelebrationShowcase({ notify, dark }: { notify: Notify; 
             items={[
               { id: 'c', title: 'Cérémonie · Saint-Remi', time: '14:30', status: 'past' },
               { id: 'r', title: 'Réception · Le Shed', time: '16:30', status: 'live' },
+            ]}
+          />
+        </div>
+
+        <div className="celebration-card">
+          <h4>Une hésitation ?</h4>
+          <Accordion
+            headingLevel={5}
+            defaultOpen={['modifier']}
+            items={[
+              {
+                id: 'modifier',
+                title: 'Puis-je modifier ma réponse ?',
+                content: 'Oui : rouvrez le lien de votre invitation et changez votre réponse.',
+              },
+              {
+                id: 'regime',
+                title: 'Où signaler une allergie ?',
+                content: 'Dans le champ « Une précision pour le traiteur ? » du formulaire.',
+              },
             ]}
           />
         </div>
