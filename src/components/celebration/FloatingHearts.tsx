@@ -42,7 +42,7 @@ export function FloatingHearts({
       Array.from({ length: count }, (_, index) => {
         // Tirage du cœur : avec seed = 0, celui des versions précédentes.
         const n = index + seed * count;
-        // Rang régulier du cœur (vertical, horizontal pour un bandeau), un peu décalé.
+        // Rang régulier du cœur sur la hauteur, un peu décalé.
         const slot = (index + seeded(n + 3)) / count;
         const size = Math.round(12 + seeded(n + 11) * 30);
         const outline = seeded(n + 19) < 0.4;
@@ -52,11 +52,14 @@ export function FloatingHearts({
           animationDuration: `${(7 + seeded(n + 37) * 6).toFixed(1)}s`,
         };
         if (band) {
-          // 14 px au-dessus du cœur : la hauteur dont l'animation le fait monter.
+          // Centres espacés d'au moins 70 % de largeur / count : à 60 px de bandeau par cœur,
+          // deux voisins ne se touchent pas. 14 px au-dessus du cœur : la hauteur dont
+          // l'animation le fait monter.
+          const center = ((index + 0.35 + seeded(n + 3) * 0.3) / count) * 100;
           return {
             outline,
             style: {
-              left: `calc((100% - ${size}px) * ${slot.toFixed(3)})`,
+              left: `clamp(0px, ${center.toFixed(2)}% - ${size / 2}px, 100% - ${size}px)`,
               top: `calc(14px + (100% - ${14 + size}px) * ${seeded(n + 7).toFixed(2)})`,
               width: size,
               height: size,

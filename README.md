@@ -160,7 +160,8 @@ Nouveautés :
   texte de 42rem centrée avec 1rem de marge de chaque côté. Quand la marge ne
   fait que 1rem (téléphone), les cœurs n'y mesurent plus que 10 px : `band` les
   pose plutôt dans un bandeau sans texte, l'espace entre deux sections (56 px de
-  haut au moins), sur toute sa largeur et entiers dans sa hauteur ; `seed`
+  haut au moins), régulièrement espacés sur toute sa largeur (60 px par cœur
+  au moins pour qu'ils ne se touchent pas) et entiers dans sa hauteur ; `seed`
   change le tirage d'un bandeau à l'autre.
 
   ```tsx
