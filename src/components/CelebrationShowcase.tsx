@@ -50,7 +50,7 @@ export default function CelebrationShowcase({ notify, dark }: { notify: Notify; 
       style={designSystemStyle({ preset: 'amour', dark })}
     >
       <section className="celebration-hero">
-        <FloatingHearts count={18} />
+        <FloatingHearts count={18} clearColumn="min(34rem, 100% - 3.5rem)" />
         <p className="celebration-kicker">Préréglage « amour » · échelle grand public</p>
         <h3 className="display-heading">
           Mathilde <em>&amp;</em> Maxime

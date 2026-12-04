@@ -135,6 +135,11 @@ sauf les corrections de contraste, qui valent pour toutes les applications.
   titres des questions, pour suivre le titre de la section (`headingLevel={3}`
   sous un `h2`) ; chaque panneau `role="region"` est nommé par sa question
   (`aria-labelledby`).
+- **`FloatingHearts`** : `clearColumn` (largeur CSS) laisse libre une colonne
+  centrale ; tous les cœurs restent dans les marges, rétrécis si elles sont
+  étroites, absents si elles sont nulles. Sans l'option, rendu inchangé.
+  `<FloatingHearts clearColumn="min(42rem, 100% - 2rem)" />` suit une colonne de
+  texte de 42rem centrée avec 1rem de marge de chaque côté.
 
 Publication : aligner `version` dans `package.json`, fusionner, puis pousser
 l'étiquette `vX.Y.Z` sur le commit de fusion. `.github/workflows/paquet.yml`

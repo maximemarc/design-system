@@ -17,9 +17,12 @@
   border: 1px solid var(--border);
   text-align: center;
 }
+/* Colonne de texte de 34rem au plus : les cœurs (clearColumn) restent dans les marges. */
 .celebration-hero > :not(.floating-hearts) {
   position: relative;
   z-index: 1;
+  max-width: 34rem;
+  margin-inline: auto;
 }
 .celebration-hero h3 {
   margin: 10px 0;
