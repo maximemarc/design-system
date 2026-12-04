@@ -129,7 +129,10 @@ export function ChoiceTileGroup<T extends string>({
   onChange: (value: T) => void;
   /** Annonce le choix comme obligatoire (aria-required). */
   required?: boolean;
-  /** Message d'erreur sous les tuiles, relié au groupe (aria-invalid, aria-describedby). */
+  /**
+   * Message d'erreur sous les tuiles, relié au groupe (aria-invalid, aria-describedby) et à
+   * chaque tuile : il est lu dès que le focus arrive sur l'une d'elles, comme pour TextField.
+   */
   error?: string;
 }) {
   const errorId = useId();
@@ -164,6 +167,7 @@ export function ChoiceTileGroup<T extends string>({
             role="radio"
             className="choice-tile"
             aria-checked={index === checked}
+            aria-describedby={error ? errorId : undefined}
             tabIndex={index === Math.max(checked, 0) ? 0 : -1}
             onClick={() => onChange(optionValue)}
             onKeyDown={event => onKeyDown(event, index)}

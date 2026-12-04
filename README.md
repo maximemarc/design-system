@@ -114,7 +114,8 @@ sauf les corrections de contraste, qui valent pour toutes les applications.
 - **`ChoiceTileGroup`** : question à réponse unique en tuiles, exposée en groupe
   radio nommé (`role="radiogroup"`, `role="radio"`, `aria-checked`) ; une seule
   tuile dans l'ordre de tabulation, flèches pour changer de réponse. `value: null`
-  ne présélectionne rien ; `error` affiche un message relié au groupe.
+  ne présélectionne rien ; `error` affiche un message relié au groupe et à
+  chaque tuile, lu dès que le focus arrive sur l'une d'elles.
 
   ```tsx
   <h2 id="question">Serez-vous des nôtres ?</h2>
