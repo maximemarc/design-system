@@ -90,8 +90,21 @@ les daltonismes ; au-delà de trois parts, regroupez en « Autres » avec `--cha
 
 ## Raffinements du parcours public (2.2.0)
 
-Rétrocompatibles : chaque nouveauté est une option dont le défaut ne change rien,
-sauf les corrections de contraste, qui valent pour toutes les applications.
+Rétrocompatibles : aucune API n'est retirée ni renommée, et chaque nouvelle option
+garde par défaut le rendu d'avant. Ces changements de rendu valent en revanche
+pour toutes les applications :
+
+- les corrections de contraste : `--border-control`, contour de
+  `.button-secondary` en sombre, surtitre et sous-titre de `GuestPass` en pleine
+  opacité, surtitre passé de 11 à 12 px ;
+- la mise en page de `ChoiceTile` (détaillée plus bas) ;
+- `overflow-wrap: anywhere` sur les noms et titres de `PersonCard`, `GuestPass`,
+  `ActionCard` et `ActivityFeed` : un mot très long se coupe au lieu d'être rogné ;
+- les titres des questions d'`Accordion` portent la classe
+  `.lab-accordion-heading` et héritent de la police du texte (`font: inherit`),
+  quel que soit leur niveau.
+
+Nouveautés :
 
 - **`--border-control`** : nouveau jeton, contour des contrôles dont il est le seul
   indice (`TextField`, `ChoiceTile`, `ChipToggleGroup`, `Checkbox`, `RadioGroup`),
@@ -106,6 +119,10 @@ sauf les corrections de contraste, qui valent pour toutes les applications.
     Mathilde <em>&amp;</em> Maxime
   </h1>
   ```
+
+  De même, un titre d'apparat en gras (`font-semibold`) demande la face 600
+  (`@fontsource/cormorant-garamond/600.css`) : sans elle, faute de gras
+  synthétisé, il reste dans la graisse chargée la plus proche.
 
 - **`ChoiceTile`** : contenu centré, marges internes autour de l'icône ; les tuiles
   se partagent la ligne à parts égales tant que chaque libellé tient sur une
