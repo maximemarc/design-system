@@ -17,58 +17,87 @@ function seeded(index: number) {
  * `clearColumn` (largeur CSS, par exemple `'min(42rem, 100% - 2rem)'`) laisse libre une
  * colonne centrale de cette largeur : tous les cœurs restent dans les marges, rétrécis si
  * elles sont étroites, absents si elles sont nulles. Sans elle, rien ne change.
+ *
+ * `band` remplit un bandeau sans texte, par exemple l'espace entre deux sections (56 px de
+ * haut au moins) : les cœurs se répartissent sur toute sa largeur et restent entiers dans sa
+ * hauteur, mouvement compris. Il l'emporte sur `clearColumn` et `edgeShare`.
+ *
+ * `seed` donne un autre tirage, pour que deux calques voisins ne soient pas identiques.
  */
 export function FloatingHearts({
   count = 24,
   edgeShare = 0.7,
   clearColumn,
+  band = false,
+  seed = 0,
 }: {
   count?: number;
   edgeShare?: number;
   clearColumn?: string;
+  band?: boolean;
+  seed?: number;
 }) {
   const hearts = useMemo(
     () =>
       Array.from({ length: count }, (_, index) => {
+        // Tirage du cœur : avec seed = 0, celui des versions précédentes.
+        const n = index + seed * count;
+        // Rang régulier du cœur (vertical, horizontal pour un bandeau), un peu décalé.
+        const slot = (index + seeded(n + 3)) / count;
+        const size = Math.round(12 + seeded(n + 11) * 30);
+        const outline = seeded(n + 19) < 0.4;
         const motion = {
-          top: `${(((index + seeded(index + 3)) / count) * 98).toFixed(1)}%`,
-          '--heart-weight': (0.35 + seeded(index + 23) * 0.65).toFixed(2),
-          animationDelay: `-${(seeded(index + 31) * 9).toFixed(1)}s`,
-          animationDuration: `${(7 + seeded(index + 37) * 6).toFixed(1)}s`,
+          '--heart-weight': (0.35 + seeded(n + 23) * 0.65).toFixed(2),
+          animationDelay: `-${(seeded(n + 31) * 9).toFixed(1)}s`,
+          animationDuration: `${(7 + seeded(n + 37) * 6).toFixed(1)}s`,
         };
+        if (band) {
+          // 14 px au-dessus du cœur : la hauteur dont l'animation le fait monter.
+          return {
+            outline,
+            style: {
+              left: `calc((100% - ${size}px) * ${slot.toFixed(3)})`,
+              top: `calc(14px + (100% - ${14 + size}px) * ${seeded(n + 7).toFixed(2)})`,
+              width: size,
+              height: size,
+              ...motion,
+            } as CSSProperties,
+          };
+        }
+        const top = `${(slot * 98).toFixed(1)}%`;
         if (clearColumn) {
           // Marge de chaque côté de la colonne ; 6 px de jeu pour la rotation de l'animation.
           const margin = '(100% - var(--hearts-column)) / 2';
-          const size = Math.round(12 + seeded(index + 11) * 30);
           return {
-            outline: seeded(index + 19) < 0.4,
+            outline,
             style: {
+              top,
               ...motion,
-              [seeded(index + 50) < 0.5 ? 'left' : 'right']:
-                `calc(max(0px, ${margin} - ${size}px) * ${seeded(index + 7).toFixed(2)})`,
+              [seeded(n + 50) < 0.5 ? 'left' : 'right']:
+                `calc(max(0px, ${margin} - ${size}px) * ${seeded(n + 7).toFixed(2)})`,
               width: `max(0px, min(${size}px, ${margin} - 6px))`,
               aspectRatio: '1',
             } as CSSProperties,
           };
         }
-        const onEdge = seeded(index + 1) < edgeShare;
+        const onEdge = seeded(n + 1) < edgeShare;
         const left = onEdge
-          ? seeded(index + 50) < 0.5
-            ? seeded(index + 7) * 16
-            : 84 + seeded(index + 7) * 14
-          : 18 + seeded(index + 7) * 64;
-        const size = Math.round(12 + seeded(index + 11) * 30);
+          ? seeded(n + 50) < 0.5
+            ? seeded(n + 7) * 16
+            : 84 + seeded(n + 7) * 14
+          : 18 + seeded(n + 7) * 64;
         return {
-          outline: seeded(index + 19) < 0.4,
+          outline,
           style: {
             left: `${left.toFixed(1)}%`,
-            ...motion,
+            top,
             width: size,
             height: size,
+            ...motion,
           } as CSSProperties,
         };
       }),
-    [count, edgeShare, clearColumn],
+    [count, edgeShare, clearColumn, band, seed],
   );
   return (
     <div

@@ -139,7 +139,20 @@ sauf les corrections de contraste, qui valent pour toutes les applications.
   centrale ; tous les cœurs restent dans les marges, rétrécis si elles sont
   étroites, absents si elles sont nulles. Sans l'option, rendu inchangé.
   `<FloatingHearts clearColumn="min(42rem, 100% - 2rem)" />` suit une colonne de
-  texte de 42rem centrée avec 1rem de marge de chaque côté.
+  texte de 42rem centrée avec 1rem de marge de chaque côté. Quand la marge ne
+  fait que 1rem (téléphone), les cœurs n'y mesurent plus que 10 px : `band` les
+  pose plutôt dans un bandeau sans texte, l'espace entre deux sections (56 px de
+  haut au moins), sur toute sa largeur et entiers dans sa hauteur ; `seed`
+  change le tirage d'un bandeau à l'autre.
+
+  ```tsx
+  <section className="relative py-16">
+    <div className="absolute inset-x-0 top-0 h-16">
+      <FloatingHearts band count={5} seed={1} />
+    </div>
+    …
+  </section>
+  ```
 
 Publication : aligner `version` dans `package.json`, fusionner, puis pousser
 l'étiquette `vX.Y.Z` sur le commit de fusion. `.github/workflows/paquet.yml`
