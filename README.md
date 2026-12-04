@@ -93,9 +93,19 @@ les daltonismes ; au-delà de trois parts, regroupez en « Autres » avec `--cha
 Rétrocompatibles : chaque nouveauté est une option dont le défaut ne change rien,
 sauf les corrections de contraste, qui valent pour toutes les applications.
 
-| Élément            | Changement                                                                                                                                                               |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `--border-control` | nouveau jeton : contour des contrôles dont il est le seul indice (`TextField`, `ChoiceTile`, `ChipToggleGroup`, `Checkbox`, `RadioGroup`), 3:1 au moins, clair et sombre |
+- **`--border-control`** : nouveau jeton, contour des contrôles dont il est le seul
+  indice (`TextField`, `ChoiceTile`, `ChipToggleGroup`, `Checkbox`, `RadioGroup`),
+  3:1 au moins en clair et en sombre ; il borde aussi `.button-secondary` en sombre.
+- **`.display-heading`** : titre d'apparat en police d'affichage (`--font-display`),
+  qui l'emporte sur la règle des `h1`-`h3` ; taille et graisse restent à
+  l'application, aucun gras ni italique synthétisé. Pour un « & » en vrai
+  italique, charger la face italique (par exemple `@fontsource/cormorant-garamond/500-italic.css`) :
+
+  ```tsx
+  <h1 className="display-heading">
+    Mathilde <em>&amp;</em> Maxime
+  </h1>
+  ```
 
 Publication : aligner `version` dans `package.json`, fusionner, puis pousser
 l'étiquette `vX.Y.Z` sur le commit de fusion. `.github/workflows/paquet.yml`

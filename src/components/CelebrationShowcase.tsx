@@ -48,12 +48,13 @@ export default function CelebrationShowcase({ notify, dark }: { notify: Notify; 
       <section className="celebration-hero">
         <FloatingHearts count={18} />
         <p className="celebration-kicker">Préréglage « amour » · échelle grand public</p>
-        <h3>
-          Mathilde <span>&amp;</span> Maxime
+        <h3 className="display-heading">
+          Mathilde <em>&amp;</em> Maxime
         </h3>
         <p>
-          <code>designSystemStyle(&#123; preset: &apos;amour&apos; &#125;)</code> et{' '}
-          <code>designSystemClassName(&#123; scale: &apos;public&apos; &#125;)</code>
+          <code>designSystemStyle(&#123; preset: &apos;amour&apos; &#125;)</code>,{' '}
+          <code>designSystemClassName(&#123; scale: &apos;public&apos; &#125;)</code> et{' '}
+          <code>className=&quot;display-heading&quot;</code>
         </p>
       </section>
 

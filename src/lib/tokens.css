@@ -27,6 +27,14 @@
 .design-system :where(h1, h2, h3) {
   font-family: var(--font-title);
 }
+/* Titre d'apparat (prénoms, grands titres d'un site public) : <h1 className="display-heading">.
+   Placée après la règle des titres, à spécificité égale, elle l'emporte ; taille et graisse
+   restent à l'application. Pas d'italique ni de gras synthétisés : un « & » en <em> prend la
+   vraie face italique de la police d'affichage, que l'application charge. */
+.display-heading {
+  font-family: var(--font-display);
+  font-synthesis: none;
+}
 .design-system :where(button, input, select, textarea) {
   font: inherit;
 }
