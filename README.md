@@ -107,6 +107,11 @@ sauf les corrections de contraste, qui valent pour toutes les applications.
   </h1>
   ```
 
+- **`ChoiceTile`** : contenu centré, marges internes autour de l'icône ; les tuiles
+  se partagent la ligne à parts égales tant que chaque libellé tient sur une
+  ligne, et passent l'une sous l'autre, en pleine largeur, sinon
+  (`.person-card-actions` passe à la ligne).
+
 Publication : aligner `version` dans `package.json`, fusionner, puis pousser
 l'étiquette `vX.Y.Z` sur le commit de fusion. `.github/workflows/paquet.yml`
 publie le paquet, `image.yml` l'image de la vitrine. Une version publiée n'est

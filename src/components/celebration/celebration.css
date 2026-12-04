@@ -62,13 +62,18 @@ textarea.text-field-control {
 }
 
 /* Choix à bascule et puces --------------------------------------------------- */
+/* Les tuiles se partagent la ligne à parts égales tant que chaque libellé tient sur une
+   ligne (min-width: fit-content), et passent l'une sous l'autre, en pleine largeur, sinon. */
 .choice-tile {
   flex: 1;
+  min-width: fit-content;
   min-height: 48px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  padding: 10px 16px;
+  text-align: center;
   border-radius: calc(var(--radius) * 0.8);
   border: 1.5px solid var(--border-control);
   background: var(--surface);
@@ -79,6 +84,9 @@ textarea.text-field-control {
   transition:
     background var(--motion-duration),
     border-color var(--motion-duration);
+}
+.choice-tile svg {
+  flex-shrink: 0;
 }
 .choice-tile[aria-pressed='true'] {
   border-color: var(--accent);
@@ -151,6 +159,7 @@ textarea.text-field-control {
 }
 .person-card-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
