@@ -3,9 +3,11 @@ import './celebration.css';
 export {
   ChipToggleGroup,
   ChoiceTile,
+  ChoiceTileGroup,
   TextAreaField,
   TextField,
   type ChipOption,
+  type ChoiceTileOption,
   type TextAreaFieldProps,
   type TextFieldProps,
 } from './fields';

@@ -111,6 +111,25 @@ sauf les corrections de contraste, qui valent pour toutes les applications.
   se partagent la ligne à parts égales tant que chaque libellé tient sur une
   ligne, et passent l'une sous l'autre, en pleine largeur, sinon
   (`.person-card-actions` passe à la ligne).
+- **`ChoiceTileGroup`** : question à réponse unique en tuiles, exposée en groupe
+  radio nommé (`role="radiogroup"`, `role="radio"`, `aria-checked`) ; une seule
+  tuile dans l'ordre de tabulation, flèches pour changer de réponse. `value: null`
+  ne présélectionne rien ; `error` affiche un message relié au groupe.
+
+  ```tsx
+  <h2 id="question">Serez-vous des nôtres ?</h2>
+  <ChoiceTileGroup
+    labelledBy="question"
+    required
+    options={[
+      { value: 'yes', label: 'Je viens', icon: Heart },
+      { value: 'no', label: 'Je ne viens pas', icon: X },
+    ]}
+    value={response}
+    onChange={setResponse}
+    error={missing ? 'Choisissez une réponse.' : undefined}
+  />
+  ```
 
 Publication : aligner `version` dans `package.json`, fusionner, puis pousser
 l'étiquette `vX.Y.Z` sur le commit de fusion. `.github/workflows/paquet.yml`

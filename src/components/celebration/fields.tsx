@@ -1,4 +1,11 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react';
+import {
+  useId,
+  useRef,
+  type InputHTMLAttributes,
+  type KeyboardEvent,
+  type ReactNode,
+  type TextareaHTMLAttributes,
+} from 'react';
 import { type LucideIcon } from 'lucide-react';
 
 type FieldLabels = {
@@ -91,6 +98,87 @@ export function ChoiceTile({
       {Icon && <Icon size={18} aria-hidden="true" />}
       {children}
     </button>
+  );
+}
+
+export type ChoiceTileOption<T extends string> = { value: T; label: string; icon?: LucideIcon };
+
+const arrowSteps: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+
+/**
+ * Question à réponse unique en grandes tuiles (« Je viens » / « Je ne viens pas ») : groupe de
+ * boutons radio (role="radiogroup", role="radio", aria-checked). Une seule tuile entre dans
+ * l'ordre de tabulation ; les flèches passent à la suivante et la cochent. `value: null` : rien
+ * n'est présélectionné.
+ */
+export function ChoiceTileGroup<T extends string>({
+  label,
+  labelledBy,
+  options,
+  value,
+  onChange,
+  required,
+  error,
+}: {
+  /** Nom du groupe (la question), si aucun titre visible ne le porte. */
+  label?: string;
+  /** id du titre visible qui pose la question ; préférable à `label`. */
+  labelledBy?: string;
+  options: ChoiceTileOption<T>[];
+  value: T | null;
+  onChange: (value: T) => void;
+  /** Annonce le choix comme obligatoire (aria-required). */
+  required?: boolean;
+  /** Message d'erreur sous les tuiles, relié au groupe (aria-invalid, aria-describedby). */
+  error?: string;
+}) {
+  const errorId = useId();
+  const tiles = useRef<(HTMLButtonElement | null)[]>([]);
+  const checked = options.findIndex(option => option.value === value);
+  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const step = arrowSteps[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const next = (index + step + options.length) % options.length;
+    tiles.current[next]?.focus();
+    onChange(options[next].value);
+  };
+  return (
+    <div className="choice-tile-group">
+      <div
+        role="radiogroup"
+        className="choice-tile-options"
+        aria-label={label}
+        aria-labelledby={labelledBy}
+        aria-required={required || undefined}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
+      >
+        {options.map(({ value: optionValue, label: optionLabel, icon: Icon }, index) => (
+          <button
+            key={optionValue}
+            ref={element => {
+              tiles.current[index] = element;
+            }}
+            type="button"
+            role="radio"
+            className="choice-tile"
+            aria-checked={index === checked}
+            tabIndex={index === Math.max(checked, 0) ? 0 : -1}
+            onClick={() => onChange(optionValue)}
+            onKeyDown={event => onKeyDown(event, index)}
+          >
+            {Icon && <Icon size={18} aria-hidden="true" />}
+            {optionLabel}
+          </button>
+        ))}
+      </div>
+      {error && (
+        <p id={errorId} className="text-field-note choice-tile-group-error">
+          {error}
+        </p>
+      )}
+    </div>
   );
 }
 

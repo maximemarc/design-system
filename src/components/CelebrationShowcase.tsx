@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { CalendarPlus, Check, Eye, Heart, LayoutDashboard, Send, Users } from 'lucide-react';
+import { useId, useState } from 'react';
+import { CalendarPlus, Check, Eye, Heart, LayoutDashboard, Send, Users, X } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { Timeline } from '@/components/lab/disclosure';
 import {
@@ -7,6 +7,7 @@ import {
   ActivityFeed,
   ChipToggleGroup,
   ChoiceTile,
+  ChoiceTileGroup,
   ColumnChart,
   DonutChart,
   FloatingHearts,
@@ -40,6 +41,9 @@ export default function CelebrationShowcase({ notify, dark }: { notify: Notify; 
   const [coming, setComing] = useState<Record<string, boolean>>({ Camille: true, Hugo: true });
   const [picked, setPicked] = useState<Diet[]>(['vegetarien']);
   const [current, setCurrent] = useState('cockpit');
+  const questionId = useId();
+  const [answer, setAnswer] = useState<'oui' | 'non' | null>(null);
+  const [answerError, setAnswerError] = useState('');
   return (
     <div
       className={designSystemClassName({ dark, scale: 'public', className: 'celebration-showcase' })}
@@ -59,6 +63,37 @@ export default function CelebrationShowcase({ notify, dark }: { notify: Notify; 
       </section>
 
       <div className="celebration-grid">
+        <div className="celebration-card">
+          <h4 id={questionId}>Serez-vous des nôtres ?</h4>
+          <ChoiceTileGroup
+            labelledBy={questionId}
+            required
+            options={[
+              { value: 'oui', label: 'Je viens', icon: Heart },
+              { value: 'non', label: 'Je ne viens pas', icon: X },
+            ]}
+            value={answer}
+            onChange={value => {
+              setAnswer(value);
+              setAnswerError('');
+            }}
+            error={answerError}
+          />
+          <Button
+            onClick={() =>
+              answer
+                ? notify(
+                    answer === 'oui'
+                      ? 'Réponse envoyée : vous venez.'
+                      : 'Réponse envoyée : vous ne venez pas.',
+                  )
+                : setAnswerError('Choisissez une réponse avant d’envoyer.')
+            }
+          >
+            <Send size={16} /> Envoyer ma réponse
+          </Button>
+        </div>
+
         <div className="celebration-card">
           <h4>Qui sera là ?</h4>
           {Object.keys(coming).map(name => (

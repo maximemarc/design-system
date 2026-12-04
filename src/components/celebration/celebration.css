@@ -88,11 +88,28 @@ textarea.text-field-control {
 .choice-tile svg {
   flex-shrink: 0;
 }
-.choice-tile[aria-pressed='true'] {
+.choice-tile[aria-pressed='true'],
+.choice-tile[aria-checked='true'] {
   border-color: var(--accent);
   background: var(--soft-accent);
   color: var(--accent-ink);
   font-weight: 600;
+}
+/* Question à réponse unique (ChoiceTileGroup) : mêmes tuiles, sous la question. */
+.choice-tile-group {
+  flex: 1;
+  min-width: 0;
+}
+.choice-tile-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.choice-tile-group-error {
+  color: var(--danger);
+}
+.choice-tile-options[aria-invalid='true'] .choice-tile:not([aria-checked='true']) {
+  border-color: var(--danger);
 }
 .chip-toggle-group {
   display: flex;
