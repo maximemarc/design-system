@@ -88,6 +88,91 @@ les daltonismes ; au-delà de trois parts, regroupez en « Autres » avec `--cha
 `--muted` passe de `#6e756d` à `#626a62` : l'ancien gris tombait à 4,4:1 sur
 `--muted-surface`, sous le seuil AA.
 
+## Raffinements du parcours public (2.2.0)
+
+Rétrocompatibles : aucune API n'est retirée ni renommée, et chaque nouvelle option
+garde par défaut le rendu d'avant. Ces changements de rendu valent en revanche
+pour toutes les applications :
+
+- les corrections de contraste : `--border-control`, contour de
+  `.button-secondary` en sombre, surtitre et sous-titre de `GuestPass` en pleine
+  opacité, surtitre passé de 11 à 12 px ;
+- la mise en page de `ChoiceTile` (détaillée plus bas) ;
+- `overflow-wrap: anywhere` sur les noms et titres de `PersonCard`, `GuestPass`,
+  `ActionCard` et `ActivityFeed` : un mot très long se coupe au lieu d'être rogné ;
+- les titres des questions d'`Accordion` portent la classe
+  `.lab-accordion-heading` et héritent de la police du texte (`font: inherit`),
+  quel que soit leur niveau.
+
+Nouveautés :
+
+- **`--border-control`** : nouveau jeton, contour des contrôles dont il est le seul
+  indice (`TextField`, `ChoiceTile`, `ChipToggleGroup`, `Checkbox`, `RadioGroup`),
+  3:1 au moins en clair et en sombre ; il borde aussi `.button-secondary` en sombre.
+- **`.display-heading`** : titre d'apparat en police d'affichage (`--font-display`),
+  qui l'emporte sur la règle des `h1`-`h3` ; taille et graisse restent à
+  l'application, aucun gras ni italique synthétisé. Pour un « & » en vrai
+  italique, charger la face italique (par exemple `@fontsource/cormorant-garamond/500-italic.css`) :
+
+  ```tsx
+  <h1 className="display-heading">
+    Mathilde <em>&amp;</em> Maxime
+  </h1>
+  ```
+
+  De même, un titre d'apparat en gras (`font-semibold`) demande la face 600
+  (`@fontsource/cormorant-garamond/600.css`) : sans elle, faute de gras
+  synthétisé, il reste dans la graisse chargée la plus proche.
+
+- **`ChoiceTile`** : contenu centré, marges internes autour de l'icône ; les tuiles
+  se partagent la ligne à parts égales tant que chaque libellé tient sur une
+  ligne, et passent l'une sous l'autre, en pleine largeur, sinon
+  (`.person-card-actions` passe à la ligne).
+- **`ChoiceTileGroup`** : question à réponse unique en tuiles, exposée en groupe
+  radio nommé (`role="radiogroup"`, `role="radio"`, `aria-checked`) ; une seule
+  tuile dans l'ordre de tabulation, flèches pour changer de réponse. `value: null`
+  ne présélectionne rien ; `error` affiche un message relié au groupe et à
+  chaque tuile, lu dès que le focus arrive sur l'une d'elles.
+
+  ```tsx
+  <h2 id="question">Serez-vous des nôtres ?</h2>
+  <ChoiceTileGroup
+    labelledBy="question"
+    required
+    options={[
+      { value: 'yes', label: 'Je viens', icon: Heart },
+      { value: 'no', label: 'Je ne viens pas', icon: X },
+    ]}
+    value={response}
+    onChange={setResponse}
+    error={missing ? 'Choisissez une réponse.' : undefined}
+  />
+  ```
+
+- **`Accordion`** : `headingLevel` (2 à 6, `4` par défaut) règle le niveau des
+  titres des questions, pour suivre le titre de la section (`headingLevel={3}`
+  sous un `h2`) ; chaque panneau `role="region"` est nommé par sa question
+  (`aria-labelledby`).
+- **`FloatingHearts`** : `clearColumn` (largeur CSS) laisse libre une colonne
+  centrale ; tous les cœurs restent dans les marges, rétrécis si elles sont
+  étroites, absents si elles sont nulles. Sans l'option, rendu inchangé.
+  `<FloatingHearts clearColumn="min(42rem, 100% - 2rem)" />` suit une colonne de
+  texte de 42rem centrée avec 1rem de marge de chaque côté. Quand la marge ne
+  fait que 1rem (téléphone), les cœurs n'y mesurent plus que 10 px : `band` les
+  pose plutôt dans un bandeau sans texte, l'espace entre deux sections (56 px de
+  haut au moins), régulièrement espacés sur toute sa largeur (60 px par cœur
+  au moins pour qu'ils ne se touchent pas) et entiers dans sa hauteur ; `seed`
+  change le tirage d'un bandeau à l'autre.
+
+  ```tsx
+  <section className="relative py-16">
+    <div className="absolute inset-x-0 top-0 h-16">
+      <FloatingHearts band count={5} seed={1} />
+    </div>
+    …
+  </section>
+  ```
+
 Publication : aligner `version` dans `package.json`, fusionner, puis pousser
 l'étiquette `vX.Y.Z` sur le commit de fusion. `.github/workflows/paquet.yml`
 publie le paquet, `image.yml` l'image de la vitrine. Une version publiée n'est

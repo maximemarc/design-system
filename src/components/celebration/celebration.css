@@ -25,7 +25,7 @@
 .text-field-control {
   width: 100%;
   min-height: 44px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   border-radius: calc(var(--radius) * 0.75);
   padding: 10px 12px;
   background: var(--surface);
@@ -62,15 +62,20 @@ textarea.text-field-control {
 }
 
 /* Choix à bascule et puces --------------------------------------------------- */
+/* Les tuiles se partagent la ligne à parts égales tant que chaque libellé tient sur une
+   ligne (min-width: fit-content), et passent l'une sous l'autre, en pleine largeur, sinon. */
 .choice-tile {
   flex: 1;
+  min-width: fit-content;
   min-height: 48px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  padding: 10px 16px;
+  text-align: center;
   border-radius: calc(var(--radius) * 0.8);
-  border: 1.5px solid var(--border-strong);
+  border: 1.5px solid var(--border-control);
   background: var(--surface);
   color: var(--text);
   font-size: 15px;
@@ -80,11 +85,31 @@ textarea.text-field-control {
     background var(--motion-duration),
     border-color var(--motion-duration);
 }
-.choice-tile[aria-pressed='true'] {
+.choice-tile svg {
+  flex-shrink: 0;
+}
+.choice-tile[aria-pressed='true'],
+.choice-tile[aria-checked='true'] {
   border-color: var(--accent);
   background: var(--soft-accent);
   color: var(--accent-ink);
   font-weight: 600;
+}
+/* Question à réponse unique (ChoiceTileGroup) : mêmes tuiles, sous la question. */
+.choice-tile-group {
+  flex: 1;
+  min-width: 0;
+}
+.choice-tile-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.choice-tile-group-error {
+  color: var(--danger);
+}
+.choice-tile-options[aria-invalid='true'] .choice-tile:not([aria-checked='true']) {
+  border-color: var(--danger);
 }
 .chip-toggle-group {
   display: flex;
@@ -95,7 +120,7 @@ textarea.text-field-control {
   min-height: 44px;
   padding: 10px 14px;
   border-radius: 999px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   background: var(--surface);
   color: var(--text);
   font-size: 14px;
@@ -151,6 +176,7 @@ textarea.text-field-control {
 }
 .person-card-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -169,19 +195,19 @@ textarea.text-field-control {
   background: var(--accent);
   color: var(--on-accent);
 }
+/* Surtitre et sous-titre en pleine opacité : à 85 % et 90 %, le blanc tombait sous 4,5:1
+   sur l'accent (4,18:1 sur le rose « amour », 4,34:1 sur la sauge). */
 .guest-pass-kicker {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
-  opacity: 0.85;
 }
 .guest-pass-title {
   font: italic 500 32px/1.05 var(--font-display);
 }
 .guest-pass-subtitle {
   font-size: 14px;
-  opacity: 0.9;
 }
 .guest-pass-perforation {
   margin: 0 14px;
@@ -210,6 +236,14 @@ textarea.text-field-control {
 }
 .guest-pass-code {
   flex-shrink: 0;
+}
+/* Un nom ou un titre d'un seul mot très long se coupe au lieu d'être rogné. */
+.person-card-name,
+.guest-pass-title,
+.guest-pass-body dd,
+.action-card h3,
+.activity-feed-head h3 {
+  overflow-wrap: anywhere;
 }
 
 /* Carte d'action et fil d'activité ---------------------------------------- */

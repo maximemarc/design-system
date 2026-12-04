@@ -27,6 +27,15 @@
 .design-system :where(h1, h2, h3) {
   font-family: var(--font-title);
 }
+/* Titre d'apparat (prénoms, grands titres d'un site public) : <h1 className="display-heading">.
+   Placée après la règle des titres, à spécificité égale, elle l'emporte ; taille et graisse
+   restent à l'application. Pas d'italique ni de gras synthétisés : un « & » en <em> prend la
+   vraie face italique de la police d'affichage, que l'application charge. */
+.display-heading {
+  font-family: var(--font-display);
+  font-synthesis: none;
+  overflow-wrap: anywhere;
+}
 .design-system :where(button, input, select, textarea) {
   font: inherit;
 }
@@ -46,6 +55,9 @@
   --accent-ink: var(--accent);
   --border: #e8ebe5;
   --border-strong: #d6dbd3;
+  /* Contour d'un contrôle dont il est le seul indice (champ, case, tuile de choix) :
+     3:1 au moins contre --surface, --bg et --muted-surface (WCAG 1.4.11), préréglages compris. */
+  --border-control: color-mix(in srgb, var(--muted) 75%, var(--surface));
   --soft-accent: color-mix(in srgb, var(--accent) 9%, var(--surface));
   --accent-line: color-mix(in srgb, var(--accent) 28%, var(--border));
   --success-bg: #edf6ef;
@@ -81,6 +93,7 @@
   --accent-ink: color-mix(in srgb, var(--accent) 55%, white);
   --border: #333d36;
   --border-strong: #46524a;
+  --border-control: color-mix(in srgb, var(--muted) 60%, var(--surface));
   --soft-accent: color-mix(in srgb, var(--accent) 20%, var(--surface));
   --accent-line: color-mix(in srgb, var(--accent) 45%, var(--border));
   --success-bg: #263d2f;

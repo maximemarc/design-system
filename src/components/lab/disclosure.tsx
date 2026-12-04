@@ -16,13 +16,17 @@ export function Accordion({
   items,
   multiple = false,
   defaultOpen = [],
+  headingLevel = 4,
 }: {
   items: AccordionItem[];
   multiple?: boolean;
   defaultOpen?: string[];
+  /** Niveau des titres des questions : celui qui suit le titre de la section (h4 par défaut). */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
 }) {
   const [open, setOpen] = useState<string[]>(defaultOpen);
   const baseId = useId();
+  const Heading = `h${headingLevel}` as const;
   const toggle = (id: string) =>
     setOpen(previous =>
       previous.includes(id) ? previous.filter(item => item !== id) : multiple ? [...previous, id] : [id],
@@ -33,9 +37,10 @@ export function Accordion({
         const expanded = open.includes(item.id);
         return (
           <div key={item.id} className={`lab-accordion-item ${expanded ? 'open' : ''}`}>
-            <h4>
+            <Heading className="lab-accordion-heading">
               <button
                 type="button"
+                id={`${baseId}-${item.id}-trigger`}
                 aria-expanded={expanded}
                 aria-controls={`${baseId}-${item.id}`}
                 onClick={() => toggle(item.id)}
@@ -43,8 +48,14 @@ export function Accordion({
                 {item.title}
                 <ChevronDown size={16} />
               </button>
-            </h4>
-            <div id={`${baseId}-${item.id}`} className="lab-accordion-panel" role="region" hidden={!expanded}>
+            </Heading>
+            <div
+              id={`${baseId}-${item.id}`}
+              className="lab-accordion-panel"
+              role="region"
+              aria-labelledby={`${baseId}-${item.id}-trigger`}
+              hidden={!expanded}
+            >
               <div>{item.content}</div>
             </div>
           </div>

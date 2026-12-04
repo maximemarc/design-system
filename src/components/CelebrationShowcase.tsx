@@ -1,12 +1,13 @@
-import { useState } from 'react';
-import { CalendarPlus, Check, Eye, Heart, LayoutDashboard, Send, Users } from 'lucide-react';
+import { useId, useState } from 'react';
+import { CalendarPlus, Check, Eye, Heart, LayoutDashboard, Send, Users, X } from 'lucide-react';
 import { Button } from '@/components/ui';
-import { Timeline } from '@/components/lab/disclosure';
+import { Accordion, Timeline } from '@/components/lab/disclosure';
 import {
   ActionCard,
   ActivityFeed,
   ChipToggleGroup,
   ChoiceTile,
+  ChoiceTileGroup,
   ColumnChart,
   DonutChart,
   FloatingHearts,
@@ -40,24 +41,59 @@ export default function CelebrationShowcase({ notify, dark }: { notify: Notify; 
   const [coming, setComing] = useState<Record<string, boolean>>({ Camille: true, Hugo: true });
   const [picked, setPicked] = useState<Diet[]>(['vegetarien']);
   const [current, setCurrent] = useState('cockpit');
+  const questionId = useId();
+  const [answer, setAnswer] = useState<'oui' | 'non' | null>(null);
+  const [answerError, setAnswerError] = useState('');
   return (
     <div
       className={designSystemClassName({ dark, scale: 'public', className: 'celebration-showcase' })}
       style={designSystemStyle({ preset: 'amour', dark })}
     >
       <section className="celebration-hero">
-        <FloatingHearts count={18} />
+        <FloatingHearts count={18} clearColumn="min(34rem, 100% - 3.5rem)" />
         <p className="celebration-kicker">Préréglage « amour » · échelle grand public</p>
-        <h3>
-          Mathilde <span>&amp;</span> Maxime
+        <h3 className="display-heading">
+          Mathilde <em>&amp;</em> Maxime
         </h3>
         <p>
-          <code>designSystemStyle(&#123; preset: &apos;amour&apos; &#125;)</code> et{' '}
-          <code>designSystemClassName(&#123; scale: &apos;public&apos; &#125;)</code>
+          <code>designSystemStyle(&#123; preset: &apos;amour&apos; &#125;)</code>,{' '}
+          <code>designSystemClassName(&#123; scale: &apos;public&apos; &#125;)</code> et{' '}
+          <code>className=&quot;display-heading&quot;</code>
         </p>
       </section>
 
       <div className="celebration-grid">
+        <div className="celebration-card">
+          <h4 id={questionId}>Serez-vous des nôtres ?</h4>
+          <ChoiceTileGroup
+            labelledBy={questionId}
+            required
+            options={[
+              { value: 'oui', label: 'Je viens', icon: Heart },
+              { value: 'non', label: 'Je ne viens pas', icon: X },
+            ]}
+            value={answer}
+            onChange={value => {
+              setAnswer(value);
+              setAnswerError('');
+            }}
+            error={answerError}
+          />
+          <Button
+            onClick={() =>
+              answer
+                ? notify(
+                    answer === 'oui'
+                      ? 'Réponse envoyée : vous venez.'
+                      : 'Réponse envoyée : vous ne venez pas.',
+                  )
+                : setAnswerError('Choisissez une réponse avant d’envoyer.')
+            }
+          >
+            <Send size={16} /> Envoyer ma réponse
+          </Button>
+        </div>
+
         <div className="celebration-card">
           <h4>Qui sera là ?</h4>
           {Object.keys(coming).map(name => (
@@ -116,6 +152,26 @@ export default function CelebrationShowcase({ notify, dark }: { notify: Notify; 
             items={[
               { id: 'c', title: 'Cérémonie · Saint-Remi', time: '14:30', status: 'past' },
               { id: 'r', title: 'Réception · Le Shed', time: '16:30', status: 'live' },
+            ]}
+          />
+        </div>
+
+        <div className="celebration-card">
+          <h4>Une hésitation ?</h4>
+          <Accordion
+            headingLevel={5}
+            defaultOpen={['modifier']}
+            items={[
+              {
+                id: 'modifier',
+                title: 'Puis-je modifier ma réponse ?',
+                content: 'Oui : rouvrez le lien de votre invitation et changez votre réponse.',
+              },
+              {
+                id: 'regime',
+                title: 'Où signaler une allergie ?',
+                content: 'Dans le champ « Une précision pour le traiteur ? » du formulaire.',
+              },
             ]}
           />
         </div>
