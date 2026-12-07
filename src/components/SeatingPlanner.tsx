@@ -1,4 +1,5 @@
-import { useState, type CSSProperties, type DragEvent } from 'react';
+import { useState, type CSSProperties } from 'react';
+import { useDragDrop } from '@/lib/useDragDrop';
 import { createId } from '@/components/createId';
 import { Armchair, Check, Pencil, Plus, Search, Trash2, Users, X } from 'lucide-react';
 import { Badge, Button, Modal } from '@/components/ui';
@@ -43,8 +44,6 @@ export default function SeatingPlanner({ couple, notify }: { couple: string; not
   const [newGuest, setNewGuest] = useState('');
   const [editor, setEditor] = useState<{ id: string | null; name: string; capacity: number } | null>(null);
   const [editorError, setEditorError] = useState('');
-  const [dragged, setDragged] = useState<string | null>(null);
-  const [over, setOver] = useState<string | null>(null);
   const currentGuest = guests.find(guest => guest.id === selected);
   const seated = guests.filter(guest => guest.tableId !== null).length;
   const seats = tables.reduce((sum, table) => sum + table.capacity, 0);
@@ -78,20 +77,19 @@ export default function SeatingPlanner({ couple, notify }: { couple: string; not
     );
     setSelected(null);
   };
-  const startDrag = (event: DragEvent, guestId: string) => {
-    event.dataTransfer.setData('application/x-design-system-guest', guestId);
-    event.dataTransfer.effectAllowed = 'move';
-    setDragged(guestId);
-    setSelected(guestId);
-  };
-  const dropGuest = (event: DragEvent, tableId: string, seat?: number) => {
-    event.preventDefault();
-    event.stopPropagation();
-    const id = event.dataTransfer.getData('application/x-design-system-guest');
-    if (guests.some(guest => guest.id === id)) assign(id, tableId, seat);
-    setDragged(null);
-    setOver(null);
-  };
+  // Glisser au pointeur (souris, stylet) ; au doigt, on touche l'invité puis la place.
+  // Cibles : « table:<id> » ou « seat:<id>:<place> » ; éléments : « list:<invité> » ou « seat:<invité> ».
+  const {
+    bind,
+    dragging,
+    over: overTarget,
+  } = useDragDrop((dragId, targetId) => {
+    const guestId = dragId.slice(dragId.indexOf(':') + 1);
+    const [kind, tableId, seat] = targetId.split(':');
+    if (!guests.some(guest => guest.id === guestId)) return;
+    assign(guestId, tableId, kind === 'seat' ? Number(seat) : undefined);
+  });
+  const over = overTarget?.split(':')[1] ?? null;
   const openEditor = (table?: DiningTable) => {
     setEditor(table ? { ...table } : { id: null, name: '', capacity: 6 });
     setEditorError('');
@@ -164,13 +162,8 @@ export default function SeatingPlanner({ couple, notify }: { couple: string; not
               return (
                 <li key={guest.id}>
                   <button
-                    className={`seating-guest ${selected === guest.id ? 'selected' : ''}`}
-                    draggable
-                    onDragStart={event => startDrag(event, guest.id)}
-                    onDragEnd={() => {
-                      setDragged(null);
-                      setOver(null);
-                    }}
+                    {...bind(`list:${guest.id}`)}
+                    className={`seating-guest ${selected === guest.id ? 'selected' : ''} ${dragging === `list:${guest.id}` ? 'dragging' : ''}`}
                     aria-pressed={selected === guest.id}
                     onClick={() => setSelected(selected === guest.id ? null : guest.id)}
                   >
@@ -231,18 +224,8 @@ export default function SeatingPlanner({ couple, notify }: { couple: string; not
                 <section
                   className={`seating-table-card ${over === table.id ? 'drop-active' : ''}`}
                   key={table.id}
+                  data-drop-id={`table:${table.id}`}
                   aria-label={`${table.name}, ${count} invités sur ${table.capacity} places`}
-                  onDragOver={event => {
-                    if (dragged) {
-                      event.preventDefault();
-                      setOver(table.id);
-                      event.dataTransfer.dropEffect = 'move';
-                    }
-                  }}
-                  onDragLeave={event => {
-                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOver(null);
-                  }}
-                  onDrop={event => dropGuest(event, table.id)}
                 >
                   <div className="seating-table-toolbar">
                     <span>
@@ -293,15 +276,8 @@ export default function SeatingPlanner({ couple, notify }: { couple: string; not
                           className={`seating-seat ${guest ? 'occupied' : ''} ${guest?.id === selected ? 'selected' : ''}`}
                           title={guest ? `${guest.name} · place ${seat + 1}` : `Place ${seat + 1} libre`}
                           aria-label={`${table.name}, place ${seat + 1} : ${guest ? guest.name : 'libre'}`}
-                          draggable={Boolean(guest)}
-                          onDragStart={event => {
-                            if (guest) startDrag(event, guest.id);
-                          }}
-                          onDragEnd={() => {
-                            setDragged(null);
-                            setOver(null);
-                          }}
-                          onDrop={event => dropGuest(event, table.id, seat)}
+                          {...(guest ? bind(`seat:${guest.id}`) : {})}
+                          data-drop-id={`seat:${table.id}:${seat}`}
                           onClick={() => {
                             if (guest && !selected) setSelected(guest.id);
                             else if (guest?.id === selected) setSelected(null);

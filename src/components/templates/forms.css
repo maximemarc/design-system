@@ -5,7 +5,7 @@
   display: grid;
   gap: 20px;
   min-width: 0;
-  animation: lab-fade var(--motion-duration) ease;
+  animation: lab-fade var(--motion-duration) var(--ease-out);
 }
 .tpl-f-grid {
   display: grid;
@@ -49,7 +49,7 @@
   background: var(--surface);
   color: var(--text);
   font: inherit;
-  font-size: 11px;
+  font-size: 0.6875rem;
   line-height: 1.5;
   outline: none;
   transition: border-color var(--motion-duration);
@@ -75,7 +75,7 @@
 }
 .tpl-f-count {
   flex: none;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -84,7 +84,7 @@
   align-items: flex-start;
   gap: 6px;
   margin-top: 6px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   line-height: 1.4;
   color: var(--danger);
 }
@@ -113,7 +113,7 @@
   justify-content: space-between;
   gap: 4px;
   margin-top: 4px;
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .tpl-f-scale span[data-active] {
@@ -133,7 +133,7 @@
   border-radius: calc(var(--radius) * 0.6);
   background: var(--muted-surface);
   color: var(--text);
-  font-size: 11px;
+  font-size: 0.6875rem;
   cursor: pointer;
   transition: border-color var(--motion-duration);
 }
@@ -141,7 +141,7 @@
   border-color: var(--accent-line);
 }
 .tpl-f-file:focus-within {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 4px;
 }
 .tpl-f-files {
@@ -159,7 +159,7 @@
   padding: 6px 6px 6px 10px;
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 0.5);
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .tpl-f-files li > span {
   flex: 1;
@@ -188,7 +188,7 @@
   gap: 12px;
   padding: 32px 16px;
   text-align: center;
-  animation: lab-pop calc(var(--motion-duration) * 1.5) ease;
+  animation: lab-pop var(--motion-duration) var(--ease-out);
 }
 .tpl-f-success-icon {
   display: grid;
@@ -200,14 +200,14 @@
   color: var(--success);
 }
 .tpl-f-success h4 {
-  font-family: 'Manrope', sans-serif;
-  font-size: 16px;
+  font-family: var(--font-title, 'DM Sans', system-ui, sans-serif);
+  font-size: 1rem;
   font-weight: 600;
   outline: none;
 }
 .tpl-f-success p {
   max-width: 36ch;
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -221,7 +221,7 @@
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 0.6);
   background: var(--muted-surface);
-  font-size: 11px;
+  font-size: 0.6875rem;
   text-align: left;
 }
 .tpl-f-summary dt {
@@ -243,8 +243,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Manrope', sans-serif;
-  font-size: 13px;
+  font-family: var(--font-title, 'DM Sans', system-ui, sans-serif);
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 .tpl-f-section-title svg {
@@ -258,12 +258,12 @@
 }
 .tpl-f-toggle strong {
   display: block;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
 }
 .tpl-f-toggle p {
   margin-top: 2px;
-  font-size: 10px;
+  font-size: 0.6875rem;
   line-height: 1.4;
   color: var(--muted);
 }
@@ -278,7 +278,7 @@
   border-radius: calc(var(--radius) * 0.6);
   background: var(--surface);
   color: var(--text);
-  font-size: 11px;
+  font-size: 0.6875rem;
   transition: filter var(--motion-duration);
 }
 .tpl-f-preview[data-theme='dark'] {
@@ -343,13 +343,13 @@
   text-align: center;
 }
 .tpl-f-auth-title h4 {
-  font-family: 'Manrope', sans-serif;
-  font-size: 15px;
+  font-family: var(--font-title, 'DM Sans', system-ui, sans-serif);
+  font-size: 0.9375rem;
   font-weight: 600;
 }
 .tpl-f-auth-title p {
   margin-top: 4px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .tpl-f-tabs {
@@ -366,7 +366,7 @@
   border-radius: calc(var(--radius) * 0.45);
   background: transparent;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 600;
   transition:
     background var(--motion-duration),
@@ -393,7 +393,7 @@
   display: grid;
   gap: 14px;
   min-width: 0;
-  animation: lab-fade var(--motion-duration) ease;
+  animation: lab-fade var(--motion-duration) var(--ease-out);
 }
 .tpl-f-auth-form fieldset {
   display: grid;
@@ -415,7 +415,7 @@
   border: 0;
   background: transparent;
   color: var(--accent-ink);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
 }
 .tpl-f-link:hover {

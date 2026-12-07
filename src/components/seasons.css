@@ -48,14 +48,14 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  font-size: 10px;
+  font-size: 0.6875rem;
 }
 .season-picker-heading strong {
   font-weight: 500;
 }
 .season-picker-heading > span {
   color: var(--accent-ink);
-  font-size: 9px;
+  font-size: 0.6875rem;
 }
 .season-options {
   display: grid;
@@ -66,14 +66,19 @@
 .season-options button {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--muted);
   border-radius: calc(var(--radius) * 0.6);
-  padding: 10px 8px;
-  font-size: 9px;
+  padding: 10px 6px;
+  font-size: 0.6875rem;
   text-align: left;
+  /* Colonnes étroites : un mot long (« Célébration ») se coupe avec un tiret, pas n'importe où. */
+  hyphens: auto;
+}
+.season-options button svg {
+  flex-shrink: 0;
 }
 .season-options button:first-child {
   grid-column: 1/-1;
@@ -84,7 +89,7 @@
   color: var(--accent-ink);
 }
 .season-picker > p {
-  font-size: 9px;
+  font-size: 0.6875rem;
   color: var(--muted);
   margin-top: 12px;
   line-height: 1.6;
@@ -95,7 +100,7 @@
   justify-content: space-between;
   gap: 12px;
   margin-top: 16px;
-  font-size: 9px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .content {
@@ -113,8 +118,9 @@
   position: absolute;
   color: var(--accent-ink);
   opacity: 0.07;
-  font-size: 120px;
-  animation: season-drift 12s ease-in-out infinite;
+  font-size: 7.5rem;
+  /* Fixe : un fond qui ondule sous toute la page, en boucle lente, gêne la lecture et les
+     personnes sensibles au mouvement. Les symboles restent un décor immobile. */
 }
 .dark .season-symbol {
   opacity: 0.09;
@@ -123,13 +129,13 @@
   right: 12%;
   top: 20px;
   rotate: 15deg;
-  font-size: 150px;
+  font-size: 9.375rem;
 }
 .season-symbol-1 {
   left: -35px;
   top: 240px;
   rotate: -30deg;
-  font-size: 110px;
+  font-size: 6.875rem;
   animation-delay: -3s;
 }
 .season-symbol-2 {
@@ -175,7 +181,7 @@
   border: 1px solid var(--border);
   border-radius: 5px;
   padding: 4px 8px;
-  font-size: 9px;
+  font-size: 0.6875rem;
   white-space: nowrap;
 }
 .intro-meta {
@@ -208,10 +214,10 @@
     max-width: 240px;
   }
   .season-symbol {
-    font-size: 90px;
+    font-size: 5.625rem;
   }
   .season-symbol-0 {
-    font-size: 120px;
+    font-size: 7.5rem;
   }
 }
 @media (max-width: 600px) {
@@ -225,7 +231,7 @@
     opacity: 0.045;
   }
   .season-badge {
-    font-size: 8px;
+    font-size: 0.6875rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -32,7 +32,16 @@
   background: var(--surface);
   color: var(--text);
   box-shadow: var(--elevated-shadow);
-  animation: ov-pop var(--motion-duration) cubic-bezier(0.3, 0.7, 0.2, 1);
+  /* Transitions : ouvrir puis refermer aussitôt repart de l'état affiché, sans saut. */
+  transition:
+    opacity var(--motion-duration) var(--ease-out),
+    transform var(--motion-duration) var(--ease-out);
+}
+@starting-style {
+  .ov-menu {
+    opacity: 0;
+    transform: scale(0.96);
+  }
 }
 .ov-menu-group {
   display: grid;
@@ -40,8 +49,8 @@
 }
 .ov-menu-label {
   padding: 6px 8px 4px;
-  font-size: 10px;
-  letter-spacing: 0.6px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -60,7 +69,7 @@
   border-radius: calc(var(--radius) * 0.4);
   background: transparent;
   color: var(--text);
-  font-size: 12px;
+  font-size: 0.75rem;
   text-align: left;
   outline: none;
 }
@@ -101,12 +110,12 @@
   min-width: 0;
 }
 .ov-menu-text small {
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .ov-menu-item kbd {
   font-family: inherit;
-  font-size: 10px;
+  font-size: 0.6875rem;
   padding: 1px 5px;
   border: 1px solid var(--border);
   border-radius: 4px;
@@ -139,6 +148,37 @@
 .ov-dropdown-menu.align-end {
   right: 0;
 }
+/* Menus et cartes naissent de leur déclencheur : origine du côté du bouton, décalage vers lui. */
+.ov-menu,
+.ov-hovercard-card {
+  transform-origin: var(--ov-origin-x, left) var(--ov-origin-y, top);
+}
+.ov-dropdown-menu.side-top,
+.ov-hovercard-card.side-top {
+  --ov-origin-y: bottom;
+  --ov-shift: 4px;
+}
+.ov-dropdown-menu.align-end,
+.ov-hovercard-card.align-end {
+  --ov-origin-x: right;
+}
+.ov-hovercard-card.align-center {
+  --ov-origin-x: center;
+}
+.ov-menu[data-closing],
+.ov-hovercard-card[data-closing] {
+  pointer-events: none;
+}
+.ov-menu[data-closing] {
+  opacity: 0;
+  transform: scale(0.96);
+  transition-duration: calc(var(--motion-duration) * 0.8);
+}
+.ov-hovercard-card[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--ov-shift, -4px));
+  transition-duration: calc(var(--motion-duration) * 0.8);
+}
 
 /* Menu contextuel : couche supérieure (popover) en position fixe dans la fenêtre. */
 .ov-context-menu {
@@ -165,11 +205,11 @@
     background var(--motion-duration);
 }
 .ov-context-zone span:not(.sr-only) {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .ov-context-zone:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 3px;
 }
 .ov-context-zone.ov-open {
@@ -179,7 +219,7 @@
 
 /* ─── Carte au survol ─── */
 .ov-demo-text {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 .ov-link {
@@ -208,7 +248,15 @@
   color: var(--text);
   box-shadow: var(--elevated-shadow);
   text-align: left;
-  animation: ov-fade var(--motion-duration) ease;
+  transition:
+    opacity var(--motion-duration) var(--ease-out),
+    transform var(--motion-duration) var(--ease-out);
+}
+@starting-style {
+  .ov-hovercard-card {
+    opacity: 0;
+    transform: translateY(var(--ov-shift, -4px));
+  }
 }
 /* Pont invisible : le pointeur traverse l'espace sans refermer la carte. */
 .ov-hovercard-card::before {
@@ -256,7 +304,7 @@
 .ov-profile-head .avatar {
   width: 38px;
   height: 38px;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 .ov-profile-head > span:last-child {
@@ -265,7 +313,7 @@
 .ov-profile-head small,
 .ov-profile-bio,
 .ov-profile-foot > span {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .ov-profile-bio {
@@ -293,7 +341,17 @@
   box-shadow: var(--elevated-shadow);
 }
 .ov-alert[open] {
-  animation: ov-pop calc(var(--motion-duration) * 1.2) cubic-bezier(0.3, 0.7, 0.2, 1);
+  animation: ov-pop calc(var(--motion-duration) * 1.2) var(--ease-out);
+}
+.ov-alert[open]::backdrop {
+  animation: ds-fade-in var(--motion-duration) var(--ease-out);
+}
+.ov-alert[data-closing] {
+  pointer-events: none;
+  animation: ov-pop-out calc(var(--motion-duration) * 0.8) var(--ease-out) forwards;
+}
+.ov-alert[data-closing]::backdrop {
+  animation: ds-fade-out calc(var(--motion-duration) * 0.8) var(--ease-out) forwards;
 }
 .ov-alert::backdrop {
   background: color-mix(in srgb, var(--text) 35%, transparent);
@@ -328,10 +386,10 @@
   gap: 6px;
 }
 .ov-alert-text h2 {
-  font-size: 17px;
+  font-size: 1.0625rem;
 }
 .ov-alert-description {
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.6;
   color: var(--muted);
 }
@@ -339,7 +397,7 @@
   display: grid;
   gap: 8px;
   margin-top: 18px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .ov-alert-confirm-field strong {
@@ -347,7 +405,7 @@
   font-family: ui-monospace, monospace;
 }
 .ov-alert-confirm-field input {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .ov-alert-actions {
   display: flex;
@@ -379,7 +437,7 @@
   list-style: none;
 }
 .ov-tree {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .ov-tree-group {
   position: relative;
@@ -403,7 +461,7 @@
   background: var(--muted-surface);
 }
 .ov-tree-item:focus-visible > .ov-tree-row {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: -2px;
 }
 .ov-tree-item.selected > .ov-tree-row {
@@ -439,7 +497,7 @@
   white-space: nowrap;
 }
 .ov-tree-row small {
-  font-size: 10px;
+  font-size: 0.6875rem;
   font-weight: 400;
   color: var(--muted);
 }
@@ -459,7 +517,7 @@
   border-radius: calc(var(--radius) * 0.35);
   background: transparent;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .ov-segment button[aria-pressed='true'] {
   background: var(--soft-accent);
@@ -481,7 +539,7 @@
   padding: 7px 8px 7px 14px;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .ov-code-title {
   font-family: ui-monospace, monospace;
@@ -492,7 +550,7 @@
   border-radius: 4px;
   background: var(--muted-surface);
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.6875rem;
 }
 .ov-code-copy {
   display: inline-flex;
@@ -504,7 +562,7 @@
   border-radius: calc(var(--radius) * 0.4);
   background: var(--surface);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .ov-code-copy:hover {
   color: var(--text);
@@ -523,12 +581,12 @@
   padding: 12px 0;
   overflow-x: auto;
   font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  font-size: 11.5px;
+  font-size: 0.71875rem;
   line-height: 1.65;
   color: var(--text);
 }
 .ov-code pre:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: -2px;
 }
 .ov-code code {
@@ -623,7 +681,7 @@
 .ov-terminal-title {
   flex: 1;
   text-align: center;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .ov-terminal-replay {
@@ -643,12 +701,12 @@
   overflow-y: auto;
   padding: 12px 14px;
   font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  font-size: 11.5px;
+  font-size: 0.71875rem;
   line-height: 1.7;
   color: var(--text);
 }
 .ov-terminal-screen:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: -2px;
 }
 .ov-terminal-line {
@@ -728,15 +786,15 @@
   border-radius: calc(var(--radius) * 0.8);
   background: var(--muted-surface);
   transition:
-    width calc(var(--motion-duration) * 0.6) ease-out,
-    height calc(var(--motion-duration) * 0.6) ease-out;
+    width calc(var(--motion-duration) * 0.6) var(--ease-out),
+    height calc(var(--motion-duration) * 0.6) var(--ease-out);
 }
 .ov-dock-item:hover .ov-dock-icon {
   background: var(--soft-accent);
   color: var(--accent-ink);
 }
 .ov-dock-item:focus-visible .ov-dock-icon {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
 .ov-dock-badge {
@@ -750,7 +808,7 @@
   border-radius: 999px;
   background: var(--danger-dot);
   color: var(--surface);
-  font-size: 9px;
+  font-size: 0.6875rem;
   font-weight: 600;
   line-height: 13px;
   text-align: center;
@@ -774,7 +832,7 @@
   background: var(--surface);
   color: var(--text);
   box-shadow: var(--elevated-shadow);
-  font-size: 11px;
+  font-size: 0.6875rem;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -799,10 +857,10 @@
     transform: none;
   }
 }
-@keyframes ov-fade {
-  from {
+@keyframes ov-pop-out {
+  to {
     opacity: 0;
-    transform: translateY(4px);
+    transform: scale(0.96);
   }
 }
 @keyframes ov-blink {
@@ -812,9 +870,22 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Superpositions : fondu court au lieu d'un changement d'échelle ou d'un glissement. */
   .ov-menu,
-  .ov-alert,
+  .ov-menu[data-closing],
   .ov-hovercard-card,
+  .ov-hovercard-card[data-closing] {
+    transform: none !important;
+    transition: opacity 150ms var(--ease-out) !important;
+  }
+  .ov-alert[open],
+  .ov-alert[open]::backdrop {
+    animation: ds-fade-in 150ms var(--ease-out) !important;
+  }
+  .ov-alert[data-closing],
+  .ov-alert[data-closing]::backdrop {
+    animation: ds-fade-out 120ms var(--ease-out) forwards !important;
+  }
   .ov-terminal-cursor,
   .ov-dock-icon,
   .ov-dock-tip {

@@ -1,19 +1,11 @@
 import './workflow.css';
-import {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type DragEvent,
-  type KeyboardEvent,
-  type ReactNode,
-} from 'react';
+import { useDialog } from '@/lib/presence';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useDragDrop } from '@/lib/useDragDrop';
 import { ArrowLeft, ArrowRight, CornerDownLeft, GripVertical, Search } from 'lucide-react';
 
 export type KanbanColumn = { id: string; title: string };
 export type KanbanCard = { id: string; title: string; columnId: string; tag?: string };
-
-const cardMime = 'application/x-design-system-card';
 
 export function KanbanBoard({
   columns,
@@ -24,15 +16,10 @@ export function KanbanBoard({
   cards: KanbanCard[];
   onMove: (cardId: string, columnId: string) => void;
 }) {
-  const [over, setOver] = useState<string | null>(null);
-  const [dragging, setDragging] = useState<string | null>(null);
-  const onDrop = (event: DragEvent, columnId: string) => {
-    event.preventDefault();
-    const cardId = event.dataTransfer.getData(cardMime);
-    setOver(null);
-    setDragging(null);
+  // Glisser au pointeur ; les boutons flèches restent l'alternative au clavier.
+  const { bind, dragging, over } = useDragDrop((cardId, columnId) => {
     if (cards.some(card => card.id === cardId && card.columnId !== columnId)) onMove(cardId, columnId);
-  };
+  });
   return (
     <div
       className="lab-kanban"
@@ -44,16 +31,8 @@ export function KanbanBoard({
           <section
             key={column.id}
             aria-label={column.title}
+            data-drop-id={column.id}
             className={`lab-kanban-column ${over === column.id ? 'over' : ''}`}
-            onDragOver={event => {
-              if (!dragging) return;
-              event.preventDefault();
-              setOver(column.id);
-            }}
-            onDragLeave={event => {
-              if (!event.currentTarget.contains(event.relatedTarget as Node)) setOver(null);
-            }}
-            onDrop={event => onDrop(event, column.id)}
           >
             <header>
               <strong>{column.title}</strong>
@@ -63,19 +42,12 @@ export function KanbanBoard({
               {items.map(card => (
                 <li
                   key={card.id}
-                  draggable
+                  {...bind(card.id)}
                   className={`lab-kanban-card ${dragging === card.id ? 'dragging' : ''}`}
-                  onDragStart={event => {
-                    event.dataTransfer.setData(cardMime, card.id);
-                    event.dataTransfer.effectAllowed = 'move';
-                    setDragging(card.id);
-                  }}
-                  onDragEnd={() => {
-                    setDragging(null);
-                    setOver(null);
-                  }}
                 >
-                  <GripVertical size={14} aria-hidden="true" />
+                  <span className="lab-kanban-grip" data-drag-handle aria-hidden="true">
+                    <GripVertical size={14} />
+                  </span>
                   <div>
                     <span>{card.title}</span>
                     {card.tag && <small>{card.tag}</small>}
@@ -141,11 +113,10 @@ export function CommandPalette({
       setHighlight(0);
     }
   }
+  // Ouverte au clavier, des dizaines de fois par jour : ni animation ni attente à la fermeture.
+  useDialog(ref, open, false);
   useEffect(() => {
-    if (open) {
-      ref.current?.showModal();
-      inputRef.current?.focus();
-    } else ref.current?.close();
+    if (open) inputRef.current?.focus();
   }, [open]);
   const matches = commands.filter(command =>
     `${command.label} ${command.group}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()),
@@ -174,7 +145,10 @@ export function CommandPalette({
       ref={ref}
       className="lab-command"
       aria-label="Palette de commandes"
-      onCancel={onClose}
+      onCancel={event => {
+        event.preventDefault();
+        onClose();
+      }}
       onClick={event => {
         if (event.target === event.currentTarget) onClose();
       }}

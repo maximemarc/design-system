@@ -107,27 +107,102 @@ export function SpotlightCard({ children, className = '' }: { children: ReactNod
 
 export type Slide = { id: string; title: string; description: string; tone: string };
 
+/** Distance que parcourrait un élément lancé à `velocity` px/s, avec la décélération du défilement d'Apple. */
+function project(velocity: number, rate = 0.998) {
+  return ((velocity / 1000) * rate) / (1 - rate);
+}
+
+/** Résistance progressive au-delà d'un bord : plus on tire, moins l'élément suit. */
+function rubberband(overshoot: number, dimension: number, constant = 0.55) {
+  return (overshoot * dimension * constant) / (dimension + constant * Math.abs(overshoot));
+}
+
+type CarouselGesture = { pointerId: number; startX: number; samples: { x: number; t: number }[] };
+
 export function Carousel({ slides, label }: { slides: Slide[]; label: string }) {
   const [index, setIndex] = useState(0);
-  const startX = useRef<number | null>(null);
-  const go = (next: number) => setIndex((next + slides.length) % slides.length);
+  // Décalage en px pendant le geste (null hors geste) et durée du retour, calée sur la vitesse du doigt.
+  const [drag, setDrag] = useState<number | null>(null);
+  const [settle, setSettle] = useState<number | null>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const gesture = useRef<CarouselGesture | null>(null);
+  const last = slides.length - 1;
   const current = slides[index];
   if (!current) return null;
+  const width = () => viewportRef.current?.clientWidth || 1;
+  const go = (next: number) => {
+    setSettle(null);
+    setIndex(Math.max(0, Math.min(last, next)));
+  };
+  // Aux deux bouts, la piste résiste au lieu de boucler vers l'autre extrémité.
+  const resist = (dx: number) => {
+    if (index === 0 && dx > 0) return rubberband(dx, width());
+    if (index === last && dx < 0) return -rubberband(-dx, width());
+    return dx;
+  };
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    // Un second doigt posé pendant le geste est ignoré : sinon la piste saute sous lui.
+    if (event.button !== 0 || gesture.current) return;
+    const track = trackRef.current;
+    if (!track) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    // Saisie en plein mouvement : on repart de la position affichée, sans saut.
+    const shown = new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
+    const caught = shown + index * width();
+    gesture.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX - caught,
+      samples: [{ x: event.clientX, t: event.timeStamp }],
+    };
+    setSettle(null);
+    setDrag(caught);
+  };
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const active = gesture.current;
+    if (!active || active.pointerId !== event.pointerId) return;
+    active.samples = [...active.samples, { x: event.clientX, t: event.timeStamp }].filter(
+      sample => event.timeStamp - sample.t <= 100,
+    );
+    setDrag(resist(event.clientX - active.startX));
+  };
+  const release = (event: PointerEvent<HTMLDivElement>, cancelled: boolean) => {
+    const active = gesture.current;
+    if (!active || active.pointerId !== event.pointerId) return;
+    gesture.current = null;
+    const dx = event.clientX - active.startX;
+    const first = active.samples[0];
+    const elapsed = first ? event.timeStamp - first.t : 0;
+    const velocity = !cancelled && first && elapsed > 0 ? ((event.clientX - first.x) / elapsed) * 1000 : 0;
+    // Cible choisie d'après le point où le geste mènerait, pas d'après le point de relâche.
+    const step = cancelled ? 0 : Math.max(-1, Math.min(1, Math.round(-(dx + project(velocity)) / width())));
+    const target = Math.max(0, Math.min(last, index + step));
+    // Passage de relais : la courbe --ease-out démarre à environ 4,5 fois sa vitesse moyenne ;
+    // on choisit la durée pour qu'elle reparte à la vitesse du doigt.
+    const remaining = Math.abs((index - target) * width() - resist(dx));
+    const handoff = Math.abs(velocity) > 50 && !prefersReducedMotion();
+    setSettle(handoff ? Math.max(180, Math.min(500, ((4.5 * remaining) / Math.abs(velocity)) * 1000)) : null);
+    setIndex(target);
+    setDrag(null);
+  };
   return (
     <section className="lab-carousel" aria-roledescription="carrousel" aria-label={label}>
       <div
-        className="lab-carousel-viewport"
-        onPointerDown={event => {
-          startX.current = event.clientX;
-        }}
-        onPointerUp={event => {
-          if (startX.current === null) return;
-          const delta = event.clientX - startX.current;
-          startX.current = null;
-          if (Math.abs(delta) > 40) go(index + (delta < 0 ? 1 : -1));
-        }}
+        ref={viewportRef}
+        className={`lab-carousel-viewport ${drag !== null ? 'is-dragging' : ''}`}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={event => release(event, false)}
+        onPointerCancel={event => release(event, true)}
       >
-        <div className="lab-carousel-track" style={{ transform: `translateX(-${index * 100}%)` }}>
+        <div
+          ref={trackRef}
+          className="lab-carousel-track"
+          style={{
+            transform: `translateX(calc(${-index * 100}% + ${drag ?? 0}px))`,
+            transition: drag !== null ? 'none' : settle ? `transform ${settle}ms var(--ease-out)` : undefined,
+          }}
+        >
           {slides.map((slide, slideIndex) => (
             <div
               key={slide.id}
@@ -149,6 +224,7 @@ export function Carousel({ slides, label }: { slides: Slide[]; label: string }) 
           type="button"
           className="icon-button"
           aria-label="Diapositive précédente"
+          disabled={index === 0}
           onClick={() => go(index - 1)}
         >
           <ChevronLeft size={18} />
@@ -161,7 +237,7 @@ export function Carousel({ slides, label }: { slides: Slide[]; label: string }) 
               aria-label={`Aller à la diapositive ${dotIndex + 1}`}
               aria-current={dotIndex === index}
               className={dotIndex === index ? 'active' : ''}
-              onClick={() => setIndex(dotIndex)}
+              onClick={() => go(dotIndex)}
             />
           ))}
         </div>
@@ -169,6 +245,7 @@ export function Carousel({ slides, label }: { slides: Slide[]; label: string }) 
           type="button"
           className="icon-button"
           aria-label="Diapositive suivante"
+          disabled={index === last}
           onClick={() => go(index + 1)}
         >
           <ChevronRight size={18} />

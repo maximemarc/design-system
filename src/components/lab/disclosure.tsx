@@ -1,4 +1,5 @@
 import './disclosure.css';
+import { useDialog } from '@/lib/presence';
 import {
   useEffect,
   useId,
@@ -6,6 +7,7 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type PointerEvent,
   type ReactNode,
 } from 'react';
 import { Check, ChevronDown, X } from 'lucide-react';
@@ -69,13 +71,21 @@ export type TabItem = { id: string; label: string; content: ReactNode };
 
 export function AnimatedTabs({ tabs, label }: { tabs: TabItem[]; label: string }) {
   const [active, setActive] = useState(tabs[0]?.id);
-  const [indicator, setIndicator] = useState({ left: 0, width: 0 });
+  // Indicateur : bord gauche et bord droit en px, dessinés par un clip-path (pas de `width`
+  // animée, qui recalcule la mise en page à chaque image). Changement au clavier : sans animation.
+  const [indicator, setIndicator] = useState({ left: 0, right: 0 });
+  const [instant, setInstant] = useState(true);
   const refs = useRef(new Map<string, HTMLButtonElement>());
   const baseId = useId();
   useLayoutEffect(() => {
     const measure = () => {
       const element = active ? refs.current.get(active) : undefined;
-      if (element) setIndicator({ left: element.offsetLeft, width: element.offsetWidth });
+      const list = element?.parentElement;
+      if (element && list)
+        setIndicator({
+          left: element.offsetLeft,
+          right: list.clientWidth - element.offsetLeft - element.offsetWidth,
+        });
     };
     measure();
     window.addEventListener('resize', measure);
@@ -85,6 +95,7 @@ export function AnimatedTabs({ tabs, label }: { tabs: TabItem[]; label: string }
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
     const index = tabs.findIndex(tab => tab.id === active);
     const next = tabs[(index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+    setInstant(true);
     setActive(next.id);
     refs.current.get(next.id)?.focus();
   };
@@ -94,7 +105,10 @@ export function AnimatedTabs({ tabs, label }: { tabs: TabItem[]; label: string }
       <div className="lab-tablist" role="tablist" aria-label={label} onKeyDown={onKeyDown}>
         <span
           className="lab-tab-indicator"
-          style={{ transform: `translateX(${indicator.left}px)`, width: indicator.width }}
+          data-instant={instant || undefined}
+          style={{
+            clipPath: `inset(0 ${indicator.right}px 0 ${indicator.left}px round calc(var(--radius) * 0.45))`,
+          }}
           aria-hidden="true"
         />
         {tabs.map(tab => (
@@ -110,7 +124,10 @@ export function AnimatedTabs({ tabs, label }: { tabs: TabItem[]; label: string }
             aria-selected={tab.id === active}
             aria-controls={`${baseId}-panel`}
             tabIndex={tab.id === active ? 0 : -1}
-            onClick={() => setActive(tab.id)}
+            onClick={() => {
+              setInstant(false);
+              setActive(tab.id);
+            }}
           >
             {tab.label}
           </button>
@@ -131,6 +148,11 @@ export function AnimatedTabs({ tabs, label }: { tabs: TabItem[]; label: string }
   );
 }
 
+/** Délai avant la première bulle, et fenêtre pendant laquelle les suivantes s'ouvrent aussitôt. */
+const tooltipDelay = 500;
+const tooltipWarmWindow = 400;
+let tooltipWarmUntil = 0;
+
 export function Tooltip({
   label,
   children,
@@ -142,26 +164,63 @@ export function Tooltip({
   align?: 'start' | 'center' | 'end';
 }) {
   const [visible, setVisible] = useState(false);
+  const [instant, setInstant] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
   const id = useId();
+  useEffect(() => {
+    const pending = timer;
+    return () => window.clearTimeout(pending.current);
+  }, []);
+  // Au survol : délai avant la première bulle (pas d'ouverture accidentelle), puis ouverture
+  // immédiate et sans animation si une autre bulle vient de se fermer. Au clavier : immédiate.
+  const show = (immediate: boolean) => {
+    window.clearTimeout(timer.current);
+    if (immediate || performance.now() < tooltipWarmUntil) {
+      setInstant(true);
+      setVisible(true);
+      return;
+    }
+    setInstant(false);
+    timer.current = window.setTimeout(() => setVisible(true), tooltipDelay);
+  };
+  const hide = () => {
+    window.clearTimeout(timer.current);
+    if (visible) tooltipWarmUntil = performance.now() + tooltipWarmWindow;
+    setVisible(false);
+  };
   return (
     <span
       className="lab-tooltip-anchor"
-      onMouseEnter={() => setVisible(true)}
-      onMouseLeave={() => setVisible(false)}
-      onFocus={() => setVisible(true)}
-      onBlur={() => setVisible(false)}
+      onMouseEnter={() => show(false)}
+      onMouseLeave={hide}
+      onFocus={() => show(true)}
+      onBlur={hide}
       onKeyDown={event => {
-        if (event.key === 'Escape') setVisible(false);
+        if (event.key === 'Escape') hide();
       }}
       aria-describedby={visible ? id : undefined}
     >
       {children}
-      <span id={id} role="tooltip" className={`lab-tooltip lab-tooltip-${align} ${visible ? 'visible' : ''}`}>
+      <span
+        id={id}
+        role="tooltip"
+        data-instant={instant || undefined}
+        className={`lab-tooltip lab-tooltip-${align} ${visible ? 'visible' : ''}`}
+      >
         {label}
       </span>
     </span>
   );
 }
+
+type DrawerSwipe = {
+  pointerId: number;
+  startX: number;
+  startY: number;
+  dx: number;
+  t: number;
+  horizontal: boolean | null;
+};
 
 export function Drawer({
   open,
@@ -175,20 +234,91 @@ export function Drawer({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const swipe = useRef<DrawerSwipe | null>(null);
+  const swiped = useRef(false);
   const titleId = useId();
-  useEffect(() => {
-    if (open) ref.current?.showModal();
-    else ref.current?.close();
+  useDialog(ref, open);
+  // Décalage laissé par un glissement de fermeture : effacé à la réouverture.
+  useLayoutEffect(() => {
+    if (open) ref.current?.style.removeProperty('translate');
   }, [open]);
+  // Glisser vers la droite pour fermer : un coup de doigt suffit (vitesse) ; vers la gauche,
+  // le tiroir résiste au lieu de buter. Le glissement vertical reste au défilement.
+  const onPointerDown = (event: PointerEvent<HTMLDialogElement>) => {
+    const target = event.target as HTMLElement;
+    if (swipe.current || event.button !== 0) return;
+    if (target.closest('button, a, input, select, textarea, label, [contenteditable]')) return;
+    swipe.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      dx: 0,
+      t: event.timeStamp,
+      horizontal: null,
+    };
+  };
+  const onPointerMove = (event: PointerEvent<HTMLDialogElement>) => {
+    const active = swipe.current;
+    const dialog = ref.current;
+    if (!active || active.pointerId !== event.pointerId || !dialog) return;
+    const dx = event.clientX - active.startX;
+    const dy = event.clientY - active.startY;
+    if (active.horizontal === null) {
+      if (Math.hypot(dx, dy) < 8) return;
+      active.horizontal = Math.abs(dx) > Math.abs(dy);
+      if (!active.horizontal) {
+        swipe.current = null;
+        return;
+      }
+      dialog.setPointerCapture(event.pointerId);
+    }
+    const width = dialog.offsetWidth;
+    active.dx = dx >= 0 ? dx : -(-dx * width * 0.55) / (width + 0.55 * -dx);
+    dialog.style.translate = `${active.dx}px 0`;
+  };
+  const onPointerEnd = (event: PointerEvent<HTMLDialogElement>) => {
+    const active = swipe.current;
+    const dialog = ref.current;
+    if (!active || active.pointerId !== event.pointerId || !dialog) return;
+    swipe.current = null;
+    if (!active.horizontal) return;
+    swiped.current = true;
+    const velocity = active.dx / Math.max(1, event.timeStamp - active.t);
+    if (
+      event.type === 'pointerup' &&
+      (active.dx > dialog.offsetWidth / 3 || (active.dx > 10 && velocity > 0.11))
+    ) {
+      onClose(); // la sortie repart de la position lâchée, vers la droite
+      return;
+    }
+    const from = `${active.dx}px 0`;
+    dialog.style.removeProperty('translate');
+    dialog.animate([{ translate: from }, { translate: '0 0' }], {
+      duration: 240,
+      easing: 'cubic-bezier(0.32, 0.72, 0, 1)',
+    });
+  };
   return (
     <dialog
       ref={ref}
       className="lab-drawer"
       aria-labelledby={titleId}
-      onCancel={onClose}
+      onCancel={event => {
+        event.preventDefault();
+        onClose();
+      }}
       onClick={event => {
+        // Le clic qui suit un glissement ne compte pas comme un clic sur le voile.
+        if (swiped.current) {
+          swiped.current = false;
+          return;
+        }
         if (event.target === event.currentTarget) onClose();
       }}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerEnd}
+      onPointerCancel={onPointerEnd}
     >
       <div className="lab-drawer-body">
         <div className="modal-heading">

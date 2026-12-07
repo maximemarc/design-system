@@ -28,9 +28,9 @@
 }
 .tpl-p-section h4,
 .tpl-p-panel h4 {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: -0.2px;
+  letter-spacing: -0.009em;
 }
 .tpl-p-panel {
   display: grid;
@@ -43,7 +43,7 @@
   background: var(--surface);
 }
 .tpl-p-muted {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -66,14 +66,14 @@
 }
 .tpl-p-hero h3 {
   max-width: 560px;
-  font-size: clamp(22px, 4vw, 32px);
+  font-size: clamp(1.375rem, 4vw, 2rem);
   line-height: 1.15;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.015em;
   font-weight: 650;
 }
 .tpl-p-hero > p {
   max-width: 460px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.6;
   color: var(--muted);
 }
@@ -81,7 +81,7 @@
   justify-content: center;
 }
 .tpl-p-hero .tpl-p-muted {
-  font-size: 10px;
+  font-size: 0.6875rem;
 }
 
 .tpl-p-logos {
@@ -95,9 +95,9 @@
 }
 .tpl-p-logos > p {
   text-align: center;
-  font-size: 10px;
+  font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 1.4px;
+  letter-spacing: 0.127em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -106,9 +106,9 @@
   align-items: center;
   gap: 6px;
   padding: 4px 8px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 650;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.014em;
   white-space: nowrap;
   color: var(--muted);
   transition: color var(--motion-duration);
@@ -133,11 +133,11 @@
   gap: 8px;
 }
 .tpl-p-feature h5 {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 .tpl-p-feature p {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .tpl-p-feature-icon {
   display: inline-flex;
@@ -168,7 +168,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 .tpl-p-billing .is-current {
@@ -207,7 +207,7 @@
     var(--elevated-shadow);
 }
 .tpl-p-plan h5 {
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 650;
 }
 .tpl-p-plan-head {
@@ -222,18 +222,18 @@
   gap: 4px 6px;
 }
 .tpl-p-price strong {
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 650;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.017em;
   font-variant-numeric: tabular-nums;
 }
 .tpl-p-price span {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .tpl-p-price small {
   flex-basis: 100%;
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .tpl-p-checks {
@@ -242,7 +242,7 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .tpl-p-checks li {
   display: flex;
@@ -273,7 +273,7 @@
   border: 0;
   padding: 6px 10px;
   font: inherit;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   background: transparent;
   border-radius: calc(var(--radius) * 0.45);
@@ -310,7 +310,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .tpl-p-kpi-label svg {
@@ -318,9 +318,9 @@
   color: var(--accent-ink);
 }
 .tpl-p-kpi-value {
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 650;
-  letter-spacing: -0.6px;
+  letter-spacing: -0.016em;
   overflow-wrap: anywhere;
 }
 .tpl-p-trend {
@@ -328,7 +328,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
 }
 .tpl-p-trend.is-good {
@@ -351,11 +351,11 @@
   margin: 0;
 }
 .tpl-p-chart-readout {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 .tpl-p-chart-readout strong {
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
@@ -392,7 +392,7 @@
   border-radius: 4px 4px 0 0;
   background: color-mix(in srgb, var(--accent) 45%, var(--surface));
   transition:
-    height var(--motion-duration) ease,
+    height var(--motion-duration) var(--ease-out),
     background var(--motion-duration);
 }
 .tpl-p-bar:hover .tpl-p-bar-fill {
@@ -410,7 +410,7 @@
   border-radius: 4px;
 }
 .tpl-p-bar-label {
-  font-size: 9px;
+  font-size: 0.6875rem;
   line-height: 1.2;
   text-align: center;
   white-space: nowrap;
@@ -435,11 +435,11 @@
 .tpl-p-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .tpl-p-table caption {
   text-align: left;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   padding-bottom: 6px;
 }
@@ -482,7 +482,7 @@
   gap: 4px 12px;
   padding: 12px 4px;
   border-top: 1px solid var(--border);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .tpl-p-activity li.is-unread {
   background: color-mix(in srgb, var(--soft-accent) 60%, transparent);
@@ -503,7 +503,7 @@
 }
 .tpl-p-activity p {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.6875rem;
   margin-top: 2px;
   overflow-wrap: anywhere;
 }
@@ -511,7 +511,7 @@
   display: grid;
   justify-items: end;
   gap: 4px;
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -523,13 +523,13 @@
   gap: 12px;
 }
 .tpl-p-article-head h3 {
-  font-size: clamp(20px, 3vw, 26px);
+  font-size: clamp(1.25rem, 3vw, 1.625rem);
   line-height: 1.2;
-  letter-spacing: -0.6px;
+  letter-spacing: -0.014em;
   font-weight: 650;
 }
 .tpl-p-lede {
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.6;
   color: var(--muted);
   max-width: 680px;
@@ -546,14 +546,14 @@
   align-items: center;
   gap: 10px;
   min-width: 0;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .tpl-p-author strong {
   display: block;
   font-weight: 600;
 }
 .tpl-p-author small {
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .tpl-p-avatar {
@@ -564,7 +564,7 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 650;
   background: var(--soft-accent);
   color: var(--accent-ink);
@@ -573,7 +573,7 @@
 .tpl-p-avatar.is-large {
   width: 48px;
   height: 48px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .tpl-p-toggle[aria-pressed='true'] {
   border-color: var(--accent-line);
@@ -603,7 +603,7 @@
   display: grid;
   gap: 18px;
   padding: 4px 16px 16px 2px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.7;
 }
 .tpl-p-reader:focus-visible {
@@ -612,14 +612,14 @@
   border-radius: 4px;
 }
 .tpl-p-reader h4 {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 650;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.011em;
   line-height: 1.3;
   scroll-margin-top: 12px;
 }
 .tpl-p-reader h5 {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   scroll-margin-top: 12px;
 }
@@ -642,7 +642,7 @@
 }
 .tpl-p-reader p code {
   font-family: ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 0.6875rem;
   padding: 1px 5px;
   border-radius: 4px;
   background: var(--muted-surface);
@@ -673,7 +673,7 @@
 }
 .tpl-p-quote footer {
   margin-top: 4px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .tpl-p-reactions {
@@ -705,7 +705,7 @@
 .tpl-p-comments li {
   display: flex;
   gap: 10px;
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.5;
 }
 .tpl-p-comments li > div {
@@ -715,7 +715,7 @@
   font-weight: 600;
 }
 .tpl-p-comments time {
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
   margin-left: 6px;
 }
@@ -732,7 +732,7 @@
   resize: vertical;
   padding: 10px;
   font: inherit;
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.5;
   color: var(--text);
   background: var(--surface);
@@ -761,7 +761,7 @@
   width: 100%;
   padding: 10px 12px;
   font: inherit;
-  font-size: 12px;
+  font-size: 0.75rem;
   text-align: left;
   color: var(--text);
   background: var(--muted-surface);
@@ -792,7 +792,7 @@
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .tpl-p-related button:hover .tpl-p-related-meta {
@@ -806,9 +806,9 @@
   top: 16px;
 }
 .tpl-p-aside .tpl-p-aside-title {
-  font-size: 10px;
+  font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 1px;
+  letter-spacing: 0.091em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -823,7 +823,7 @@
   display: block;
   padding: 5px 8px;
   border-left: 2px solid transparent;
-  font-size: 11px;
+  font-size: 0.6875rem;
   line-height: 1.4;
   color: var(--muted);
   text-decoration: none;
@@ -893,7 +893,7 @@
     grid-template-columns: 1fr;
   }
   .tpl-p-kpi-value {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   .tpl-p-bars {
     gap: 3px;

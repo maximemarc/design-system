@@ -23,17 +23,17 @@
 }
 .dashboard-controls .segmented button {
   padding: 8px 12px;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .dashboard-hero-title {
-  font-size: clamp(30px, 3vw, 44px);
-  letter-spacing: -1.6px;
+  font-size: clamp(1.875rem, 3vw, 2.75rem);
+  letter-spacing: -0.022em;
 }
 .dashboard-hero-title span {
   color: var(--accent-ink);
 }
 .dashboard-search input {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .dashboard-sr {
   position: absolute;
@@ -50,7 +50,7 @@
   gap: 8px;
 }
 .dashboard-pins-label {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 .dashboard-feature {
@@ -59,24 +59,24 @@
   gap: 8px;
 }
 .dashboard-feature h3 {
-  font-size: 30px;
-  letter-spacing: -1.1px;
+  font-size: 1.875rem;
+  letter-spacing: -0.022em;
 }
 .dashboard-feature p {
   color: var(--muted);
 }
 .dashboard-tile-title {
   display: block;
-  font-family: 'Manrope', sans-serif;
-  font-size: 18px;
+  font-family: var(--font-title, 'DM Sans', system-ui, sans-serif);
+  font-size: 1.125rem;
   font-weight: 600;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.01em;
 }
 .dashboard-tile-title.is-muted {
   color: var(--muted);
 }
 .dashboard-tile-text {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 .dashboard-launcher-tile,

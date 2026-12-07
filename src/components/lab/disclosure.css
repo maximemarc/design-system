@@ -6,7 +6,7 @@
 .lab-empty p,
 .lab-empty-line,
 .lab-hint {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -45,7 +45,7 @@
   background: none;
   border: 0;
   color: var(--text);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
   text-align: left;
   cursor: pointer;
@@ -63,10 +63,10 @@
 
 .lab-accordion-panel > div {
   padding: 0 12px 12px;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
   line-height: 1.5;
-  animation: lab-fade var(--motion-duration) ease;
+  animation: lab-fade var(--motion-duration) var(--ease-out);
 }
 
 /* Échelle grand public (FAQ d'un site invité) : 12 px se lit mal sur téléphone.
@@ -74,13 +74,13 @@
 .design-system.scale-public .lab-accordion-item button {
   min-height: 48px;
   padding: 14px 16px;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
 }
 .design-system.scale-public .lab-accordion-panel > div {
   padding: 0 16px 16px;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
 }
 
@@ -102,7 +102,7 @@
   border: 0;
   background: none;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.75rem;
   cursor: pointer;
   white-space: nowrap;
   transition: color var(--motion-duration);
@@ -113,25 +113,26 @@
   font-weight: 500;
 }
 
+/* Pleine largeur, découpé par clip-path sur l'onglet actif : seul le découpage s'anime. */
 .lab-tab-indicator {
   position: absolute;
   top: 4px;
   bottom: 4px;
   left: 0;
+  right: 0;
   background: var(--surface);
-  border-radius: calc(var(--radius) * 0.45);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition:
-    transform var(--motion-duration) cubic-bezier(0.3, 0.7, 0.2, 1),
-    width var(--motion-duration);
+  transition: clip-path var(--motion-duration) var(--ease-out);
+}
+.lab-tab-indicator[data-instant] {
+  transition: none;
 }
 
+/* Changement d'onglet (souvent au clavier) : le contenu change sans animation. */
 .lab-tab-panel {
   padding: 16px 4px 0;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
   line-height: 1.5;
-  animation: lab-fade var(--motion-duration) ease;
 }
 
 .lab-tooltip-anchor {
@@ -148,14 +149,18 @@
   border-radius: 6px;
   background: var(--text);
   color: var(--surface);
-  font-size: 11px;
+  font-size: 0.6875rem;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
   transition:
-    opacity var(--motion-duration),
-    transform var(--motion-duration);
+    opacity 125ms var(--ease-out),
+    transform 125ms var(--ease-out);
   z-index: 5;
+}
+/* Bulle voisine d'une bulle tout juste fermée, ou ouverte au clavier : sans animation. */
+.lab-tooltip[data-instant] {
+  transition-duration: 0ms;
 }
 
 .lab-tooltip.visible {
@@ -193,12 +198,28 @@
 }
 
 .lab-drawer[open] {
-  animation: lab-slide-in calc(var(--motion-duration) * 1.5) cubic-bezier(0.3, 0.7, 0.2, 1);
+  animation: lab-slide-in calc(var(--motion-duration) * 1.5) var(--ease-drawer);
 }
 
+/* Le glissement horizontal ferme le tiroir ; le vertical fait défiler son contenu. */
+.lab-drawer {
+  touch-action: pan-y;
+}
 .lab-drawer::backdrop {
   background: rgba(20, 24, 22, 0.4);
   backdrop-filter: blur(2px);
+}
+.lab-drawer[open]::backdrop {
+  animation: ds-fade-in var(--motion-duration) var(--ease-out);
+}
+/* Le tiroir repart par la droite, d'où il est venu. */
+.lab-drawer[data-closing] {
+  pointer-events: none;
+  /* Même durée que la minuterie de fermeture (80 %) : le tiroir sort entièrement avant close(). */
+  animation: lab-slide-out calc(var(--motion-duration) * 0.8) var(--ease-drawer) forwards;
+}
+.lab-drawer[data-closing]::backdrop {
+  animation: ds-fade-out calc(var(--motion-duration) * 0.8) var(--ease-out) forwards;
 }
 
 .lab-drawer-body {
@@ -221,7 +242,7 @@
   flex-direction: column;
   gap: 8px;
   position: relative;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   min-width: 0;
 }
@@ -250,7 +271,12 @@
   border: 2px solid var(--border);
   background: var(--surface);
   font-weight: 500;
-  transition: all var(--motion-duration);
+  transition:
+    background-color var(--motion-duration) var(--ease-out),
+    border-color var(--motion-duration) var(--ease-out),
+    color var(--motion-duration) var(--ease-out),
+    width var(--motion-duration) var(--ease-out),
+    transform var(--motion-duration) var(--ease-out);
 }
 
 .lab-stepper .current .lab-step-dot {
@@ -288,7 +314,20 @@
   grid-template-columns: 12px 1fr;
   gap: 12px;
   position: relative;
-  animation: lab-fade var(--motion-duration) ease;
+  animation: lab-fade var(--motion-duration) var(--ease-out) both;
+}
+/* Entrée en cascade, écarts non uniformes (50, 40, 30 ms), plafonnée au cinquième élément. */
+.lab-timeline li:nth-child(2) {
+  animation-delay: 50ms;
+}
+.lab-timeline li:nth-child(3) {
+  animation-delay: 90ms;
+}
+.lab-timeline li:nth-child(4) {
+  animation-delay: 120ms;
+}
+.lab-timeline li:nth-child(n + 5) {
+  animation-delay: 140ms;
 }
 
 .lab-timeline li:not(:last-child)::before {
@@ -324,7 +363,7 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .lab-timeline-head strong {
@@ -332,13 +371,13 @@
 }
 
 .lab-timeline time {
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
   white-space: nowrap;
 }
 
 .lab-timeline p {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   margin-top: 4px;
   line-height: 1.5;
@@ -356,6 +395,19 @@
   .lab-command {
     animation: none !important;
     transition: none !important;
+  }
+  /* Tiroir et palette : fondu court au lieu d'un glissement. */
+  .lab-drawer[open],
+  .lab-drawer[open]::backdrop,
+  .lab-command[open],
+  .lab-command[open]::backdrop {
+    animation: ds-fade-in 150ms var(--ease-out) !important;
+  }
+  .lab-drawer[data-closing],
+  .lab-drawer[data-closing]::backdrop,
+  .lab-command[data-closing],
+  .lab-command[data-closing]::backdrop {
+    animation: ds-fade-out 120ms var(--ease-out) forwards !important;
   }
 }
 
@@ -377,6 +429,11 @@
   }
 }
 
+@keyframes lab-slide-out {
+  to {
+    transform: translateX(100%);
+  }
+}
 @keyframes lab-slide-in {
   from {
     transform: translateX(100%);

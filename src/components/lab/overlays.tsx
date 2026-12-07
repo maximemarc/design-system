@@ -1,4 +1,5 @@
 import './overlays.css';
+import { useDialog, usePresence } from '@/lib/presence';
 import {
   Fragment,
   useEffect,
@@ -157,6 +158,7 @@ export function Dropdown({
     setOpen(false);
     if (restoreFocus) triggerRef.current?.focus();
   };
+  const menu = usePresence(open, menuRef);
   useEffect(() => {
     if (!open) return;
     const items = menuRef.current ? menuItems(menuRef.current) : [];
@@ -189,9 +191,10 @@ export function Dropdown({
         {label}
         <ChevronDown size={14} aria-hidden="true" className="ov-dropdown-chevron" />
       </Button>
-      {open && (
+      {menu.mounted && (
         <div
           ref={menuRef}
+          data-closing={menu.closing || undefined}
           id={`${baseId}-menu`}
           role="menu"
           aria-orientation="vertical"
@@ -232,6 +235,7 @@ export function ContextMenu({
   const zoneRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const hintId = useId();
+  const presence = usePresence(position !== null, menuRef);
   const close = (restoreFocus: boolean) => {
     setPosition(null);
     if (restoreFocus) zoneRef.current?.focus();
@@ -253,6 +257,9 @@ export function ContextMenu({
     const y = fitsBelow ? position.y : position.y - height;
     menu.style.left = `${Math.max(margin, Math.min(x, window.innerWidth - width - margin))}px`;
     menu.style.top = `${Math.max(margin, Math.min(y, window.innerHeight - height - margin))}px`;
+    // Le menu naît du point cliqué : origine du côté où il s'est ouvert.
+    menu.style.setProperty('--ov-origin-x', fitsRight ? 'left' : 'right');
+    menu.style.setProperty('--ov-origin-y', fitsBelow ? 'top' : 'bottom');
     menuItems(menu)[0]?.focus({ preventScroll: true });
     const dismiss = () => setPosition(null);
     const onPointerDown = (event: PointerEvent) => {
@@ -299,9 +306,10 @@ export function ContextMenu({
           Clic droit, touche Menu ou Maj+F10 pour ouvrir le menu.
         </span>
       </div>
-      {position && (
+      {presence.mounted && (
         <div
           ref={menuRef}
+          data-closing={presence.closing || undefined}
           popover="manual"
           role="menu"
           aria-orientation="vertical"
@@ -343,6 +351,8 @@ export function HoverCard({
 }) {
   const [open, setOpen] = useState(false);
   const timer = useRef<number | undefined>(undefined);
+  const cardRef = useRef<HTMLSpanElement>(null);
+  const card = usePresence(open, cardRef);
   const cardId = useId();
   const schedule = (next: boolean) => {
     window.clearTimeout(timer.current);
@@ -370,8 +380,13 @@ export function HoverCard({
       }}
     >
       {trigger}
-      {open && (
-        <span id={cardId} className={`ov-hovercard-card side-${side} align-${align}`}>
+      {card.mounted && (
+        <span
+          ref={cardRef}
+          id={cardId}
+          data-closing={card.closing || undefined}
+          className={`ov-hovercard-card side-${side} align-${align}`}
+        >
           {children}
         </span>
       )}
@@ -420,14 +435,10 @@ export function AlertDialog({
       setPending(false);
     }
   }
+  useDialog(ref, open);
   useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    if (open) {
-      if (!dialog.open) dialog.showModal();
-      // Action destructive : le focus part sur « Annuler », jamais sur la confirmation.
-      cancelRef.current?.focus();
-    } else if (dialog.open) dialog.close();
+    // Action destructive : le focus part sur « Annuler », jamais sur la confirmation.
+    if (open) cancelRef.current?.focus();
   }, [open]);
   const blocked = pending || (confirmText !== undefined && typed !== confirmText);
   const confirm = async () => {

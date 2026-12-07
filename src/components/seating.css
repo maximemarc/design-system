@@ -7,7 +7,7 @@
   gap: 8px;
 }
 .seating-instructions {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   line-height: 1.7;
   margin: 16px 0 24px;
@@ -33,7 +33,7 @@
   min-width: 0;
   width: 100%;
   padding: 9px 7px;
-  font-size: 10px;
+  font-size: 0.6875rem;
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--surface);
@@ -74,6 +74,11 @@
 .seating-guest:active {
   cursor: grabbing;
 }
+/* Invité ou place saisis : ils suivent le pointeur et se soulèvent au-dessus du reste. */
+.seating-guest.dragging {
+  position: relative;
+  box-shadow: var(--elevated-shadow);
+}
 .seating-guest.selected {
   border-color: var(--accent);
   background: var(--soft-accent);
@@ -88,7 +93,7 @@
   border-radius: 50%;
   background: var(--soft-accent);
   color: var(--accent-ink);
-  font-size: 9px;
+  font-size: 0.6875rem;
 }
 .seating-guest > span:nth-child(2) {
   flex: 1;
@@ -96,14 +101,14 @@
 }
 .seating-guest strong {
   display: block;
-  font-size: 10px;
+  font-size: 0.6875rem;
   font-weight: 500;
   overflow-wrap: anywhere;
 }
 .seating-guest small {
   display: block;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 0.6875rem;
   margin-top: 4px;
 }
 .seating-guest > svg {
@@ -121,7 +126,7 @@
   flex-wrap: wrap;
   gap: 8px;
   min-height: 40px;
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
   margin-bottom: 16px;
   padding: 10px 12px;
@@ -162,7 +167,7 @@
 .seating-table-toolbar > span {
   flex: 1;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.6875rem;
 }
 .seating-round-table {
   position: relative;
@@ -194,7 +199,7 @@
   color: var(--accent-ink);
 }
 .seating-table-center strong {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
   overflow-wrap: anywhere;
   line-height: 1.4;
@@ -203,7 +208,7 @@
   border: 0;
   background: transparent;
   color: var(--accent-ink);
-  font-size: 9px;
+  font-size: 0.6875rem;
   padding: 3px;
 }
 .seating-table-center button:disabled {
@@ -218,7 +223,7 @@
   border-radius: 50%;
   background: var(--surface);
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.6875rem;
   padding: 0;
 }
 .seating-seat:hover {
@@ -235,13 +240,13 @@
 .seating-seat.selected {
   background: var(--accent);
   color: var(--on-accent, white);
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 3px;
 }
 .seating-empty {
   padding: 24px 8px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.6875rem;
   text-align: center;
 }
 .seating-empty .button {
@@ -281,9 +286,15 @@
     height: 250px;
   }
   .seating-guest strong {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
   .seating-roster {
     padding: 12px;
+  }
+}
+/* Écrans tactiles : la place ne grossit pas au survol (il colle après le toucher). */
+@media (hover: none), (pointer: coarse) {
+  .seating-seat:hover {
+    transform: translate(-50%, -50%);
   }
 }

@@ -11,11 +11,11 @@
   margin-bottom: 24px;
 }
 .advanced-heading h3 {
-  font-size: 17px;
-  letter-spacing: -0.4px;
+  font-size: 1.0625rem;
+  letter-spacing: -0.014em;
 }
 .advanced-heading p {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   margin-top: 8px;
 }
@@ -32,7 +32,7 @@
   flex: 1;
 }
 .table-toolbar > span {
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .table-scroll {
@@ -45,7 +45,7 @@
   border-collapse: collapse;
   text-align: left;
   min-width: 470px;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .data-table th {
   background: var(--muted-surface);
@@ -94,18 +94,18 @@
 .table-member .avatar {
   width: 32px;
   height: 32px;
-  font-size: 9px;
+  font-size: 0.6875rem;
   flex-shrink: 0;
 }
 .table-member strong {
   display: block;
   font-weight: 500;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .table-member div > span {
   display: block;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.6875rem;
   margin-top: 4px;
 }
 .table-pagination {
@@ -115,7 +115,7 @@
   gap: 16px;
   margin-top: 16px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.6875rem;
 }
 .table-pagination > div {
   display: flex;
@@ -153,21 +153,21 @@
   border-radius: calc(var(--radius) * 0.7);
 }
 .dialog-examples h3 {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .dialog-examples p {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   flex: 1;
 }
 .dialog-examples .button {
-  font-size: 10px;
+  font-size: 0.6875rem;
   white-space: normal;
   text-align: left;
   padding: 9px 10px;
 }
 .demo-note {
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
   margin-top: 24px;
 }
@@ -175,7 +175,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
   padding: 20px 0;
   border-bottom: 1px solid var(--border);
@@ -190,14 +190,14 @@
 .dialog-form label {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
   margin: 16px 0 8px;
 }
 .dialog-form label span {
   font-weight: 400;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.6875rem;
 }
 .dialog-form input,
 .dialog-form textarea {
@@ -227,12 +227,12 @@
   margin: 24px 0 0;
 }
 .dialog-summary dt {
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .dialog-summary dd {
   margin: 0 0 12px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   overflow-wrap: anywhere;
 }
 .modal {
@@ -261,14 +261,14 @@
     flex-wrap: wrap;
   }
   .table-pagination {
-    font-size: 9px;
+    font-size: 0.6875rem;
     gap: 8px;
   }
   .table-pagination > div {
     gap: 8px;
   }
   .advanced-heading h3 {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
 }
 @media (max-width: 400px) {

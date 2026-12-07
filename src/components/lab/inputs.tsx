@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type ClipboardEvent, type CSSProperties, type KeyboardEvent } from 'react';
 import { Check, Copy, Star, X } from 'lucide-react';
 import { passwordCriteria, passwordScore } from '@/components/lab/password';
+import { accentContrast } from '@/lib/theme';
 
 export function Rating({
   value,
@@ -352,7 +353,7 @@ export function ColorPicker({
             type="button"
             aria-label={`Couleur ${color}`}
             aria-pressed={value.toLowerCase() === color}
-            style={{ background: color }}
+            style={{ background: color, color: accentContrast(color).onAccent }}
             onClick={() => commit(color)}
           >
             {value.toLowerCase() === color && <Check size={14} />}

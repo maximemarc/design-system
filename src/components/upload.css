@@ -27,14 +27,14 @@
   border-radius: calc(var(--radius) * 0.8);
 }
 .upload-dropzone h3 {
-  font-size: 16px;
+  font-size: 1rem;
 }
 .upload-dropzone p {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 .upload-limits {
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
   line-height: 1.6;
   margin-top: 4px;
@@ -45,7 +45,7 @@
   justify-content: space-between;
   gap: 16px;
   margin-top: 24px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .upload-list {
@@ -90,12 +90,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 .upload-file-info > span {
   display: block;
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
   margin-top: 5px;
 }
@@ -116,7 +116,6 @@
 }
 .upload-file-info progress::-webkit-progress-value {
   background: var(--accent);
-  transition: width var(--motion-duration);
 }
 .upload-file-info progress::-moz-progress-bar {
   background: var(--accent);
@@ -137,7 +136,7 @@
   padding: 16px;
   border-radius: calc(var(--radius) * 0.7);
   margin-top: 16px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--text);
   overflow-wrap: anywhere;
 }
@@ -145,7 +144,7 @@
   margin-top: 8px;
 }
 .upload-file-info > p {
-  font-size: 10px;
+  font-size: 0.6875rem;
   line-height: 1.6;
   color: var(--text);
   margin-top: 8px;
@@ -161,7 +160,7 @@
 }
 .upload-preview-caption {
   margin-top: 12px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   overflow-wrap: anywhere;
 }
@@ -181,9 +180,9 @@
     flex-direction: column;
   }
   .upload-file-info strong {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
   .upload-dropzone h3 {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 }

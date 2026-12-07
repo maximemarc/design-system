@@ -80,7 +80,13 @@ export function CustomChart() {
               stroke="var(--border)"
               strokeDasharray="4 4"
             />
-            <text x="34" y={194 - value * 150} textAnchor="end" fill="var(--muted)" fontSize="11">
+            <text
+              x="34"
+              y={194 - value * 150}
+              textAnchor="end"
+              fill="var(--muted)"
+              style={{ fontSize: '0.6875rem' }}
+            >
               {maximum * value}
             </text>
           </g>
@@ -113,7 +119,7 @@ export function CustomChart() {
                 strokeWidth="3"
               />
             )}
-            <text x={point.x} y="216" textAnchor="middle" fill="var(--muted)" fontSize="12">
+            <text x={point.x} y="216" textAnchor="middle" fill="var(--muted)" style={{ fontSize: '0.75rem' }}>
               {labels[index]}
             </text>
           </g>

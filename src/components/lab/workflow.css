@@ -6,7 +6,7 @@
 .lab-empty p,
 .lab-empty-line,
 .lab-hint {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -38,12 +38,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  font-size: 0.75rem;
   margin-bottom: 12px;
 }
 
 .lab-kanban-column header span {
-  font-size: 10px;
+  font-size: 0.6875rem;
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--surface);
@@ -67,9 +67,8 @@
   border-radius: calc(var(--radius) * 0.5);
   background: var(--surface);
   border: 1px solid var(--border);
-  font-size: 12px;
+  font-size: 0.75rem;
   cursor: grab;
-  animation: lab-pop var(--motion-duration) ease;
   transition:
     opacity var(--motion-duration),
     box-shadow var(--motion-duration);
@@ -79,13 +78,23 @@
   box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.35);
 }
 
+/* Carte saisie : elle suit le pointeur et se soulève (ombre), sans devenir translucide. */
 .lab-kanban-card.dragging {
-  opacity: 0.4;
+  position: relative;
+  cursor: grabbing;
+  box-shadow:
+    var(--elevated-shadow),
+    0 0 0 1px var(--accent-line);
 }
 
-.lab-kanban-card > svg {
-  color: var(--muted);
+/* Poignée : seule zone qui démarre un glissement au doigt (le reste laisse défiler la page). */
+.lab-kanban-grip {
+  display: flex;
   flex-shrink: 0;
+  padding: 8px;
+  margin: -8px -4px -8px -8px;
+  color: var(--muted);
+  touch-action: none;
 }
 
 .lab-kanban-card > div:first-of-type {
@@ -96,7 +105,7 @@
 }
 
 .lab-kanban-card small {
-  font-size: 9px;
+  font-size: 0.6875rem;
   color: var(--accent-ink);
   background: var(--soft-accent);
   padding: 2px 6px;
@@ -127,7 +136,7 @@
 }
 
 .lab-kanban-empty {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   text-align: center;
   padding: 16px 8px;
@@ -147,8 +156,12 @@
   overflow: hidden;
 }
 
-.lab-command[open] {
-  animation: lab-pop calc(var(--motion-duration) * 1.2) cubic-bezier(0.3, 0.7, 0.2, 1);
+/* Ouverte au clavier (⌘K) des dizaines de fois par jour : ni entrée ni sortie animées. */
+.lab-command[open],
+.lab-command[open]::backdrop,
+.lab-command[data-closing],
+.lab-command[data-closing]::backdrop {
+  animation: none;
 }
 
 .lab-command::backdrop {
@@ -170,13 +183,13 @@
   border: 0;
   background: none;
   color: var(--text);
-  font-size: 14px;
+  font-size: 0.875rem;
   outline: none;
 }
 
 .lab-command-search kbd,
 .lab-command-list kbd {
-  font-size: 10px;
+  font-size: 0.6875rem;
   padding: 2px 6px;
   border-radius: 4px;
   border: 1px solid var(--border);
@@ -191,11 +204,11 @@
 
 .lab-command-group {
   display: block;
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
   padding: 8px 8px 4px;
   text-transform: uppercase;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.055em;
 }
 
 .lab-command-list [role='option'] {
@@ -204,7 +217,7 @@
   gap: 12px;
   padding: 10px;
   border-radius: calc(var(--radius) * 0.5);
-  font-size: 13px;
+  font-size: 0.8125rem;
   cursor: pointer;
 }
 
@@ -230,5 +243,12 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+/* Mouvement réduit : la carte déposée ne glisse pas jusqu'à sa place (géré par useDragDrop),
+   et la colonne survolée change de couleur sans transition de forme. */
+@media (prefers-reduced-motion: reduce) {
+  .lab-kanban-card {
+    transition: opacity 150ms var(--ease-out);
   }
 }

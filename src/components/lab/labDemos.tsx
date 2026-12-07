@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Info, Moon, Palette, Plus, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui';
+import { accentContrast } from '@/lib/theme';
 import { type Notify } from '@/components/useToasts';
 import { Accordion, AnimatedTabs, Drawer, Stepper, Timeline, Tooltip } from '@/components/lab/disclosure';
 import {
@@ -195,7 +196,10 @@ export function ColorDemo() {
   return (
     <div className="lab-stack">
       <ColorPicker label="Couleur de marque" value={color} onChange={setColor} />
-      <span className="lab-color-preview" style={{ background: color }}>
+      <span
+        className="lab-color-preview"
+        style={{ background: color, color: accentContrast(color).onAccent }}
+      >
         Aperçu
       </span>
     </div>

@@ -545,7 +545,7 @@ export function ProgressBar({
       >
         <span
           className={`pr-progress-fill${determinate ? '' : ' pr-progress-indeterminate'}`}
-          style={determinate ? { width: `${percent}%` } : undefined}
+          style={determinate ? ({ '--pr-value': `${percent}%` } as CSSProperties) : undefined}
         />
       </div>
     </div>

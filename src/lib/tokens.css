@@ -7,9 +7,9 @@
    valeur par défaut ici ; `designSystemStyle()` (src/lib/theme.ts) les recalcule et
    les pose en style en ligne, qui l'emporte.
 
-   Polices : DM Sans (texte) et Manrope (titres). Le paquet ne les télécharge
-   pas : la vitrine les charge depuis Google Fonts, une application peut les
-   auto-héberger (@fontsource-variable/dm-sans et /manrope).
+   Police : DM Sans (texte et titres). Le paquet ne la télécharge pas : la
+   vitrine la charge depuis Google Fonts, une application peut l'auto-héberger
+   (@fontsource-variable/dm-sans, axe opsz compris).
    ========================================================================== */
 
 .design-system {
@@ -19,7 +19,9 @@
   --motion-duration: 220ms;
   --card-padding: 24px;
   --font-text: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
-  --font-title: 'Manrope Variable', 'Manrope', 'DM Sans', system-ui, sans-serif;
+  /* Une seule famille sans-serif : les titres se distinguent par la graisse et la taille.
+     DM Sans variable a un axe de taille optique (opsz), appliqué automatiquement. */
+  --font-title: var(--font-text);
   /* Police d'apparat (noms, grands chiffres) : chargée par l'application, Georgia sinon. */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   font-family: var(--font-text);
@@ -39,8 +41,15 @@
 .design-system :where(button, input, select, textarea) {
   font: inherit;
 }
-.design-system :where(button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible) {
-  outline: 2px solid var(--accent);
+.design-system
+  :where(
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible
+  ) {
+  outline: 2px solid var(--accent-ink);
   outline-offset: 4px;
 }
 
@@ -80,11 +89,20 @@
   --chart-3: #eda100;
   --chart-rest: #d6dbd3;
   --chart-grid: var(--border);
+  /* Courbes : --ease-out pour ce qui arrive, répond ou s'en va (jamais d'ease-in : il démarre
+     lentement, pile quand on regarde), --ease-in-out pour ce qui se déplace d'un point à un
+     autre de l'écran, --ease-drawer (courbe iOS d'Ionic) pour les tiroirs et feuilles. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   background: var(--bg);
   color: var(--text);
+  /* Contrôles natifs (barres de défilement, listes, dates) accordés au thème. */
+  color-scheme: light;
 }
 .app.dark,
 .design-system.dark {
+  color-scheme: dark;
   --bg: #171c19;
   --surface: #1d2420;
   --muted-surface: #252e28;
@@ -112,4 +130,54 @@
   --chart-2: #9085e9;
   --chart-3: #c98500;
   --chart-rest: #46524a;
+}
+
+/* Durée par défaut aussi sur la racine de la vitrine, qui n'a pas la classe .design-system. */
+.app {
+  --motion-duration: 220ms;
+}
+
+/* Réglages du système, appliqués par le paquet lui-même (la vitrine a aussi sa règle globale).
+   Mouvement réduit : les transitions qui lisent --motion-duration tombent à zéro. */
+@media (prefers-reduced-motion: reduce) {
+  .design-system,
+  .app {
+    --motion-duration: 0ms;
+  }
+}
+/* Transparence réduite : plus de flou derrière les modales ni sous les panneaux translucides ;
+   le voile s'épaissit pour garder la séparation avec le contenu. */
+@media (prefers-reduced-transparency: reduce) {
+  .design-system *,
+  .design-system ::backdrop,
+  .app *,
+  .app ::backdrop {
+    backdrop-filter: none !important;
+  }
+  .design-system .modal::backdrop,
+  .app .modal::backdrop {
+    background: #102019b3;
+  }
+  .design-system .ov-dock,
+  .app .ov-dock {
+    background: var(--surface);
+  }
+}
+/* Contraste renforcé : texte secondaire et traits recalculés à partir de --text et --surface,
+   donc justes pour le thème de base, le sombre et les préréglages. `!important` parce que
+   designSystemStyle() pose ces jetons en style en ligne (préréglages), qui l'emporterait. */
+@media (prefers-contrast: more) {
+  .design-system,
+  .app {
+    --muted: color-mix(in srgb, var(--text) 82%, var(--surface)) !important;
+    --border: color-mix(in srgb, var(--text) 55%, var(--surface)) !important;
+    --border-strong: color-mix(in srgb, var(--text) 65%, var(--surface)) !important;
+    --border-control: color-mix(in srgb, var(--text) 70%, var(--surface)) !important;
+  }
+}
+/* Bascule de thème par switchTheme() : fondu enchaîné de toute la page, sans déplacement. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: var(--ease-in-out, ease-in-out);
 }

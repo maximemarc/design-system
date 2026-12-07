@@ -1,5 +1,6 @@
-import { forwardRef, useEffect, useId, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, useId, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { useDialog } from '@/lib/presence';
 
 export const Button = forwardRef<
   HTMLButtonElement,
@@ -72,16 +73,17 @@ export function Modal({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  useEffect(() => {
-    if (open) ref.current?.showModal();
-    else ref.current?.close();
-  }, [open]);
+  useDialog(ref, open);
   return (
     <dialog
       ref={ref}
       className="modal"
       aria-labelledby={titleId}
-      onCancel={onClose}
+      onCancel={event => {
+        // Échap : on garde la main pour animer la sortie.
+        event.preventDefault();
+        onClose();
+      }}
       onClick={event => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -102,13 +104,14 @@ export function SectionHeading({
   title,
   description,
 }: {
-  eyebrow: string;
+  /** Catégorie de la section. Facultatif : à omettre quand il n'apprend rien que le titre ne dise. */
+  eyebrow?: string;
   title: string;
   description: string;
 }) {
   return (
     <div className="section-heading">
-      <span className="eyebrow">{eyebrow}</span>
+      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
       <h2>{title}</h2>
       <p>{description}</p>
     </div>
