@@ -37,8 +37,9 @@ import { Button, designSystemStyle } from '@maximemarc/design-system';
 </div>;
 ```
 
-Polices : DM Sans (texte) et Manrope (titres), à charger par l'application
-(par exemple `@fontsource-variable/dm-sans` et `@fontsource-variable/manrope`).
+Police : DM Sans, pour le texte comme pour les titres (depuis 2.3.0), à charger
+par l'application avec son axe de taille optique (par exemple
+`@fontsource-variable/dm-sans/opsz.css`). Manrope n'est plus utilisée.
 Cormorant Garamond (`--font-display`, noms et grands chiffres) est facultative :
 Georgia la remplace si l'application ne la charge pas.
 
@@ -177,6 +178,115 @@ Publication : aligner `version` dans `package.json`, fusionner, puis pousser
 l'étiquette `vX.Y.Z` sur le commit de fusion. `.github/workflows/paquet.yml`
 publie le paquet, `image.yml` l'image de la vitrine. Une version publiée n'est
 jamais republiée.
+
+## Accessibilité (2.3.0)
+
+Aucune API retirée ni renommée ; `usePrefersDark()` et `prefersDark()` sont ajoutés,
+et le surtitre (`eyebrow`) de `SectionHeading` devient facultatif.
+Changements de rendu pour toutes les applications :
+
+- **taille de texte minimale de 11 px** : les textes de 6 à 10 px passent à 11 px,
+  et `.button` passe de 11 à 12 px pour rester au-dessus de `.button-small` ;
+- **tailles de police en `rem`** (1 rem = 16 px) : le rendu est le même avec le
+  réglage par défaut du navigateur, et le texte grandit maintenant quand la
+  personne augmente la taille du texte ;
+- **texte sur l'accent en `--on-accent`** (`.button-primary`, jour choisi du
+  calendrier) : un accent clair reçoit un texte sombre, comme l'a toujours calculé
+  `accentContrast()`, au lieu du blanc ;
+- **réglages du système respectés par le paquet** : `prefers-reduced-motion`
+  ramène `--motion-duration` à 0 et arrête le soulèvement des boutons au survol ;
+  `prefers-reduced-transparency` retire les flous (`backdrop-filter`) et épaissit
+  le voile des modales. `designSystemStyle()` ne pose plus `--motion-duration`
+  en style en ligne quand `motion` vaut `true` (le style en ligne l'emportait
+  sur le réglage du système) ; `motion: false` le force toujours à 0 ;
+- **`prefers-contrast: more`** renforce `--muted` et les traits (calculés depuis
+  `--text` et `--surface`, préréglages compris) ; en **couleurs forcées**,
+  l'interrupteur garde un contour et un bouton visibles ;
+- **interrupteur** : 36 × 22 px (51 × 31 px en échelle publique), rail éteint en
+  `--border-control` (3:1 au moins, clair et sombre ; surcharge possible par
+  `--switch-track`) au lieu d'un gris fixe ;
+- **champs** : contour en `--border-control`, et au focus un trait de 2 px à
+  l'encre d'accent plus un halo, porté par le cadre seul : le champ intérieur ne dessine
+  plus de second contour (`.input-wrap`, boîte d'étiquettes, recherche de l'en-tête de la
+  vitrine, qui n'avait aucun indicateur) ;
+- **encres d'accent** : `accentContrast()` tire `lightInk` et `darkInk` de l'accent
+  lui-même (assombri ou éclairci à 40 %) au lieu de couleurs sauge fixes ; un accent rose
+  garde une encre et un anneau de focus roses (contraste de 5,5 à 9,7:1) ;
+- **apparence** : `color-scheme` suit `.dark` (barres de défilement, listes et
+  dates natives) ; `usePrefersDark()` suit l'apparence du système, à prendre
+  comme valeur par défaut, le choix de la personne restant une surcharge
+  (`const dark = choix ?? usePrefersDark()`). Sans préférence enregistrée, la
+  vitrine part de l'apparence du système ;
+- **titres en DM Sans** (`--font-title` vaut `--font-text`) et espacement négatif
+  des titres réduit de 40 % en conséquence ;
+- `.badge-success` lit `--success-bg` et `--success`, et `.button` ne se soulève
+  plus au survol.
+- **anneau de focus** à l'encre d'accent (`--accent-ink`) au lieu de l'accent brut :
+  11,9:1 sur la surface sombre au lieu de 3,2:1 ;
+- `Carousel` : un voile sombre sous le texte garde le blanc lisible sur n'importe
+  quelle teinte ; `ColorPicker` : la coche des pastilles prend la couleur calculée
+  par `accentContrast()` ; libellés de `CustomChart` en rem.
+
+## Mouvement et gestes (2.3.0)
+
+Revue selon les principes des interfaces fluides d'Apple (WWDC, _Designing Fluid Interfaces_) :
+
+- **courbes en jetons** : `--ease-out` (arrivées et réponses, proche d'un ressort amorti
+  sans rebond), `--ease-in` (sorties), `--ease-in-out` (déplacements) ;
+- **retour à l'appui** : `.button` et `.icon-button` se resserrent à 97 % dès l'enfoncement
+  (`:active`), le contrôle segmenté à 95 % ;
+- **sorties animées sur le chemin de l'entrée** : `Modal`, `AlertDialog`, `Drawer` (repart
+  par la droite), `CommandPalette`, menus déroulants, `HoverCard` et toasts. Échap passe
+  par la même sortie. Les menus et cartes naissent de leur déclencheur (`transform-origin`
+  selon `side` et `align`). Les toasts ont enfin leur animation dans le paquet (l'image
+  clé ne vivait que dans la vitrine) ;
+- **mouvement réduit** : fondu court (150 ms à l'entrée, 120 ms à la sortie) au lieu de
+  couper net ;
+- **`Carousel`** : la piste suit le doigt à l'identique, se reprend en plein mouvement,
+  choisit la diapositive d'après la vitesse du geste (projection du défilement d'Apple) et
+  résiste aux bords au lieu de boucler ; les boutons précédent et suivant se désactivent
+  aux extrémités ;
+- **`KanbanBoard`** : glisser-déposer au pointeur (souris, stylet, et au doigt par la
+  poignée) au lieu du glisser-déposer HTML5 ; la carte suit le pointeur depuis l'endroit
+  saisi et glisse jusqu'à sa nouvelle colonne. Les boutons flèches restent l'alternative
+  au clavier ;
+- **espacement des lettres en `em`**, proportionnel à la taille du texte.
+- **menu contextuel** : sortie animée lui aussi, et origine du côté où il s'ouvre ;
+- **`switchTheme(update)`** (nouvel export) : bascule clair/sombre en fondu enchaîné de toute
+  la page (View Transitions), au lieu d'un passage brutal ; changement direct si le
+  navigateur ne les a pas ;
+- **barre latérale** (`Sidebar`) : la poignée se saisit sans saut, un geste vif replie ou
+  déplie d'après l'élan, et la largeur glisse vers sa valeur hors geste ;
+- **vitrine** : le fond saisonnier ne dérive plus en boucle sous la page, et la page des
+  effets a un bouton Pause (`ComponentLab` prend `pausable`).
+
+## Finitions de mouvement (2.3.0)
+
+Revue selon la grille de design engineering d'Emil Kowalski :
+
+- **courbes** : sorties en `--ease-out` (le jeton `--ease-in` est retiré : il démarre
+  lentement), `--ease-in-out` plus franc, `--ease-drawer` (courbe iOS) pour `Drawer` ;
+- **`CommandPalette`** : ouverte au clavier, ni animée ni retardée à la fermeture
+  (`useDialog(ref, open, false)`) ;
+- **toasts, menus, `HoverCard`** : transitions avec `@starting-style` au lieu d'images clés,
+  donc interruptibles ; les toasts se ferment d'un coup de doigt (vitesse > 0,11 px/ms ou
+  80 px) dans le sens du geste, et leur minuteur s'arrête quand l'onglet est caché ;
+- **`Drawer`** : glisser vers la droite pour fermer (élan ou un tiers de la largeur),
+  résistance vers la gauche ;
+- **`Tooltip`** : 500 ms avant la première bulle, puis bulles voisines immédiates et sans
+  animation ; immédiate au clavier ;
+- **`AnimatedTabs` et `ProgressBar`** : indicateur et remplissage découpés par `clip-path`
+  au lieu d'une largeur animée ; changement d'onglet au clavier sans animation ;
+- **détails** : plus de `transition: all`, point radio qui part de `scale(0.5)` et non de
+  zéro, effets de survol qui bougent neutralisés sur écran tactile, carrousel à 300 ms en
+  `ease-in-out` et protégé contre un second doigt, carte Kanban sans animation d'apparition
+  au dépôt, barre latérale sans animation au clavier.
+- **revue des animations restantes** : plus d'apparition rejouée à chaque frappe ou changement
+  d'onglet (cartes du labo, panneaux d'onglets, étiquettes, liste du combobox, favori),
+  succès ramenés sous 300 ms, frise chronologique en cascade (50/90/120/140 ms), poignée de
+  la barre latérale en `scaleY`, et mouvement réduit dans `primitives.css`, `lab.css` et
+  `workflow.css` : fondus, et indicateurs de chargement qui pulsent en opacité au lieu de
+  rebondir.
 
 ## Migration depuis `@maximemarc/forma` (2.0.0)
 

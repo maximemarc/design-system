@@ -30,7 +30,7 @@
   padding: 10px 12px;
   background: var(--surface);
   color: var(--text);
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 textarea.text-field-control {
@@ -40,13 +40,13 @@ textarea.text-field-control {
   color: var(--muted);
 }
 .text-field-control:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
   border-color: var(--accent);
 }
 .text-field-note {
   margin: 6px 0 0;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 .text-field.is-invalid .text-field-control {
@@ -58,7 +58,7 @@ textarea.text-field-control {
 }
 .design-system.scale-public .text-field-control {
   min-height: 48px;
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 /* Choix à bascule et puces --------------------------------------------------- */
@@ -78,7 +78,7 @@ textarea.text-field-control {
   border: 1.5px solid var(--border-control);
   background: var(--surface);
   color: var(--text);
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 500;
   cursor: pointer;
   transition:
@@ -123,7 +123,7 @@ textarea.text-field-control {
   border: 1px solid var(--border-control);
   background: var(--surface);
   color: var(--text);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
 }
@@ -134,7 +134,7 @@ textarea.text-field-control {
 }
 .choice-tile:focus-visible,
 .chip-toggle:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 3px;
 }
 
@@ -163,15 +163,15 @@ textarea.text-field-control {
   justify-content: center;
   background: var(--celebration-soft);
   color: var(--celebration-ink);
-  font: italic 600 20px var(--font-display);
+  font: italic 600 1.25rem var(--font-display);
 }
 .person-card-name {
   margin: 0;
-  font: 600 16px var(--font-title);
+  font: 600 1rem var(--font-title);
 }
 .person-card-role {
   margin: 2px 0 0;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 .person-card-actions {
@@ -198,16 +198,16 @@ textarea.text-field-control {
 /* Surtitre et sous-titre en pleine opacité : à 85 % et 90 %, le blanc tombait sous 4,5:1
    sur l'accent (4,18:1 sur le rose « amour », 4,34:1 sur la sauge). */
 .guest-pass-kicker {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 2px;
+  letter-spacing: 0.167em;
   text-transform: uppercase;
 }
 .guest-pass-title {
-  font: italic 500 32px/1.05 var(--font-display);
+  font: italic 500 2rem/1.05 var(--font-display);
 }
 .guest-pass-subtitle {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .guest-pass-perforation {
   margin: 0 14px;
@@ -227,12 +227,12 @@ textarea.text-field-control {
   margin: 0;
 }
 .guest-pass-body dt {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 .guest-pass-body dd {
   margin: 0;
-  font: 600 15px var(--font-title);
+  font: 600 0.9375rem var(--font-title);
 }
 .guest-pass-code {
   flex-shrink: 0;
@@ -263,7 +263,7 @@ textarea.text-field-control {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 .action-card.tone-priority .action-card-kicker {
@@ -283,11 +283,11 @@ textarea.text-field-control {
 }
 .action-card h3 {
   margin: 0;
-  font: 600 17px/1.35 var(--font-title);
+  font: 600 1.0625rem/1.35 var(--font-title);
 }
 .action-card p {
   margin: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -308,13 +308,13 @@ textarea.text-field-control {
 }
 .activity-feed-head h3 {
   margin: 0;
-  font: 600 18px var(--font-title);
+  font: 600 1.125rem var(--font-title);
 }
 .activity-feed-live {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--success);
 }
 .activity-feed-live span {
@@ -338,7 +338,7 @@ textarea.text-field-control {
 }
 .activity-feed li p {
   margin: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 .activity-feed-dot {
@@ -356,7 +356,7 @@ textarea.text-field-control {
   background: var(--danger-dot);
 }
 .activity-feed .activity-feed-meta {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
@@ -387,7 +387,7 @@ textarea.text-field-control {
   top: -9px;
   padding-right: 4px;
   background: var(--surface);
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -428,7 +428,7 @@ textarea.text-field-control {
   border-radius: 8px;
   background: var(--text);
   color: var(--bg);
-  font: 600 12px var(--font-title);
+  font: 600 0.75rem var(--font-title);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -441,7 +441,7 @@ textarea.text-field-control {
   border-radius: 999px;
   background: var(--celebration-soft);
   color: var(--celebration-ink);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -449,7 +449,7 @@ textarea.text-field-control {
   position: absolute;
   top: 100%;
   margin-top: 8px;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -481,13 +481,13 @@ textarea.text-field-control {
   pointer-events: none;
 }
 .donut-chart-center strong {
-  font: 700 30px/1 var(--font-title);
+  font: 700 1.875rem/1 var(--font-title);
   font-variant-numeric: tabular-nums;
 }
 .donut-chart-center span {
   max-width: 60%;
   margin-top: 4px;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 .donut-chart-legend {
@@ -505,7 +505,7 @@ textarea.text-field-control {
   gap: 10px;
   padding: 7px 10px;
   border-radius: 10px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .donut-chart-legend li.is-hover {
   background: var(--muted-surface);
@@ -520,13 +520,13 @@ textarea.text-field-control {
   flex: 1;
 }
 .donut-chart-legend strong {
-  font: 600 15px var(--font-title);
+  font: 600 0.9375rem var(--font-title);
   font-variant-numeric: tabular-nums;
 }
 .donut-chart-percent {
   width: 44px;
   text-align: right;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
@@ -547,6 +547,12 @@ textarea.text-field-control {
 }
 .ds-sidebar.is-dragging {
   user-select: none;
+}
+/* Hors geste, la largeur glisse vers sa valeur (repli, dépli, clavier) au lieu d'y sauter. */
+.ds-sidebar:not(.is-dragging) {
+  transition:
+    flex-basis var(--motion-duration) var(--ease-out),
+    width var(--motion-duration) var(--ease-out);
 }
 .ds-sidebar-grip {
   position: absolute;
@@ -570,12 +576,13 @@ textarea.text-field-control {
   border-radius: 6px;
   background: var(--border-strong);
   transition:
-    background var(--motion-duration),
-    height var(--motion-duration);
+    background-color var(--motion-duration) var(--ease-out),
+    transform var(--motion-duration) var(--ease-out);
 }
 .ds-sidebar-grip:hover span,
 .ds-sidebar-grip:focus-visible span {
-  height: 56px;
+  /* 44 → 56 px par transform (pas de recalcul de mise en page). */
+  transform: scaleY(1.27);
   background: var(--accent);
 }
 .ds-sidebar-toggle {
@@ -594,7 +601,7 @@ textarea.text-field-control {
   padding: 10px 14px;
   border-radius: 999px;
   border: 1px solid transparent;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -638,7 +645,7 @@ textarea.text-field-control {
   padding: 10px 12px;
   border-radius: 14px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
@@ -660,12 +667,12 @@ textarea.text-field-control {
   flex: 1;
 }
 .ds-sidebar-nav-badge {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .ds-sidebar-action:focus-visible,
 .ds-sidebar-nav a:focus-visible,
 .ds-sidebar-grip:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
 @media (max-width: 760px) {
@@ -694,12 +701,12 @@ textarea.text-field-control {
   width: 100%;
   min-width: 460px;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .permission-matrix caption {
   text-align: left;
   padding-bottom: 10px;
-  font: 600 16px var(--font-title);
+  font: 600 1rem var(--font-title);
 }
 .permission-matrix th,
 .permission-matrix td {
@@ -713,9 +720,9 @@ textarea.text-field-control {
   font-weight: 400;
 }
 .permission-matrix thead th {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 1px;
+  letter-spacing: 0.083em;
   text-transform: uppercase;
   color: var(--muted);
 }

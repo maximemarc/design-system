@@ -23,6 +23,9 @@ export {
   type ThemePreset,
 } from './theme';
 
+export { prefersDark, usePrefersDark } from './usePrefersDark';
+export { switchTheme } from './themeTransition';
+
 export { Badge, Button, Modal, SectionHeading, Switch, type BadgeTone } from '../components/ui';
 
 export {

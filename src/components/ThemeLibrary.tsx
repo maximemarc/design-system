@@ -62,7 +62,7 @@ export default function ThemeLibrary({
       <article className="specimen theme-current">
         <div className="theme-library-title">
           <div>
-            <span className="eyebrow">VOTRE SIGNATURE</span>
+            <span className="eyebrow">BIBLIOTHÈQUE DE THÈMES</span>
             <h3>Composez. Sauvegardez. Retrouvez.</h3>
             <p>
               Choisissez une ambiance et un symbole dans « À votre image », puis donnez un nom à votre

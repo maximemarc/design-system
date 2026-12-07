@@ -10,7 +10,7 @@
   padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -26,7 +26,7 @@
   background: var(--surface);
 }
 .tpl-w-card h4 {
-  font-size: 10px;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -82,7 +82,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--text);
 }
 .tpl-w-copy {
@@ -102,7 +102,7 @@
   gap: 12px;
   align-self: start;
   min-width: 0;
-  animation: lab-fade var(--motion-duration) ease;
+  animation: lab-fade var(--motion-duration) var(--ease-out);
 }
 .tpl-w-file-meta {
   display: flex;
@@ -112,7 +112,7 @@
   gap: 8px;
 }
 .tpl-w-file-meta small {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .tpl-w-file .ov-code,
@@ -128,11 +128,11 @@
   border-radius: var(--radius);
   background: var(--muted-surface);
   color: var(--text);
-  font-size: 11px;
+  font-size: 0.6875rem;
   line-height: 1.6;
 }
 .tpl-w-raw:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
 .tpl-w-file-rating {
@@ -159,10 +159,10 @@
   min-width: 0;
 }
 .tpl-w-launcher-text strong {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .tpl-w-launcher-text p {
-  font-size: 11px;
+  font-size: 0.6875rem;
   line-height: 1.8;
   color: var(--muted);
 }
@@ -182,7 +182,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   cursor: pointer;
 }
@@ -202,7 +202,7 @@
   background: var(--surface);
 }
 .tpl-w-shortcut-group h4 {
-  font-size: 10px;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -221,7 +221,7 @@
 }
 .tpl-w-shortcut-group dt {
   min-width: 0;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text);
 }
 .tpl-w-shortcut-group dd {
@@ -251,7 +251,7 @@
   color: var(--muted);
 }
 .tpl-w-feed-head strong {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--text);
 }
 .tpl-w-filters {
@@ -268,12 +268,12 @@
   border-radius: 999px;
   background: var(--surface);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.6875rem;
   cursor: pointer;
   transition:
-    background var(--motion-duration) ease,
-    border-color var(--motion-duration) ease,
-    color var(--motion-duration) ease;
+    background var(--motion-duration) var(--ease-out),
+    border-color var(--motion-duration) var(--ease-out),
+    color var(--motion-duration) var(--ease-out);
 }
 .tpl-w-filters button:hover {
   border-color: var(--border-strong);
@@ -289,7 +289,7 @@
   padding: 0 5px;
   border-radius: 999px;
   background: var(--muted-surface);
-  font-size: 10px;
+  font-size: 0.6875rem;
   text-align: center;
 }
 .tpl-w-filters button.selected span {
@@ -297,7 +297,7 @@
   color: var(--on-accent, white);
 }
 .tpl-w-filters button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
 
@@ -316,10 +316,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .tpl-w-person small {
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .tpl-w-avatar {
@@ -332,7 +332,7 @@
   border-radius: 50%;
   background: var(--soft-accent);
   color: var(--accent-ink);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 600;
 }
 .tpl-w-avatar[class*='presence-']::after {
@@ -354,7 +354,7 @@
 }
 .tpl-w-card blockquote {
   margin: 0;
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.6;
   color: var(--muted);
 }
@@ -362,7 +362,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--success);
 }
 .tpl-w-team {

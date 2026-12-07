@@ -19,8 +19,8 @@
   color: var(--text);
 }
 .eyebrow {
-  font-size: 9px;
-  letter-spacing: 1.8px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.164em;
   font-weight: 600;
   color: var(--accent-ink);
   display: inline-flex;
@@ -41,17 +41,31 @@
   border-radius: calc(var(--radius) * 0.6);
   border: 1px solid transparent;
   padding: 11px 15px;
-  font-size: 11px;
+  font-size: 0.75rem; /* 12 px : la petite taille garde le plancher de 11 px */
   font-weight: 500;
   white-space: nowrap;
   line-height: 1.4;
 }
-.button:hover:not(:disabled) {
-  transform: translateY(-1px);
+/* Retour à l'appui, dès l'enfoncement : léger rétrécissement, rapide, jamais un déplacement
+   (donc conservé en mouvement réduit). */
+.button,
+.icon-button,
+.segmented button {
+  transition:
+    transform 100ms var(--ease-out),
+    background-color var(--motion-duration) var(--ease-out),
+    color var(--motion-duration) var(--ease-out);
+}
+.button:active:not(:disabled),
+.icon-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.segmented button:active:not(.selected) {
+  transform: scale(0.95);
 }
 .button-primary {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent, #fff);
   box-shadow: 0 3px 5px #00000008;
 }
 .button-primary:hover {
@@ -80,18 +94,20 @@
 }
 .button-small {
   padding: 7px 10px;
-  font-size: 10px;
+  font-size: 0.6875rem;
 }
 .section-heading .eyebrow {
-  font-size: 8px;
+  font-size: 0.6875rem;
 }
 .section-heading h2 {
-  font-size: 21px;
-  letter-spacing: -0.6px;
+  font-size: 1.3125rem;
+  letter-spacing: -0.017em;
+}
+.section-heading .eyebrow + h2 {
   margin-top: 9px;
 }
 .section-heading p {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   margin-top: 8px;
 }
@@ -103,17 +119,13 @@
   background: var(--muted-surface);
   color: var(--muted);
   padding: 4px 7px;
-  font-size: 9px;
+  font-size: 0.6875rem;
   line-height: 1.3;
   white-space: nowrap;
 }
 .badge-success {
-  background: #edf6ef;
-  color: #407951;
-}
-.dark .badge-success {
-  background: #263d2f;
-  color: #9bc7a7;
+  background: var(--success-bg);
+  color: var(--success);
 }
 .badge-accent {
   background: var(--soft-accent);
@@ -136,7 +148,7 @@
 }
 .field-label {
   display: block;
-  font-size: 10px;
+  font-size: 0.6875rem;
   font-weight: 500;
   margin-bottom: 8px;
 }
@@ -144,13 +156,27 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control, var(--border));
   border-radius: calc(var(--radius) * 0.6);
   padding: 10px;
   color: var(--muted);
+  transition:
+    border-color var(--motion-duration),
+    box-shadow var(--motion-duration);
 }
+/* Focus : trait de 2 px à l'encre d'accent (3:1 au moins) et halo doux autour ; un simple
+   changement de couleur d'un trait de 1 px ne suffisait pas à repérer le champ actif.
+   Le cadre porte l'indicateur : le champ intérieur n'en dessine pas un second (la règle
+   globale `input:focus-visible` des jetons et des applications est neutralisée ici). */
 .input-wrap:focus-within {
   border-color: var(--accent-ink);
+  box-shadow:
+    0 0 0 1px var(--accent-ink),
+    0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.input-wrap input:focus-visible,
+.input-wrap select:focus-visible {
+  outline: none;
 }
 .input-wrap input,
 .input-wrap select {
@@ -160,7 +186,7 @@
   outline: none;
   background: transparent;
   color: var(--text);
-  font-size: 10px;
+  font-size: 0.6875rem;
 }
 .input-wrap input::placeholder {
   color: var(--muted);
@@ -183,28 +209,31 @@
   margin-top: 20px;
 }
 .switch {
-  width: 30px;
-  height: 18px;
-  background: #dfe3dc;
+  /* Rail éteint : --border-control, 3:1 au moins contre la surface et contre le bouton blanc,
+     en clair comme en sombre (l'ancien #dfe3dc fixe tombait à 1,3:1 et éblouissait en sombre). */
+  width: 36px;
+  height: 22px;
+  background: var(--switch-track, var(--border-control));
   border: 0;
-  border-radius: 20px;
+  border-radius: 999px;
   padding: 3px;
   flex-shrink: 0;
+  transition: background-color var(--motion-duration);
 }
 .switch span {
   display: block;
-  width: 12px;
-  height: 12px;
-  background: white;
+  width: 16px;
+  height: 16px;
+  background: #fff;
   border-radius: 50%;
-  box-shadow: 0 1px 3px #0002;
+  box-shadow: 0 1px 3px #0003;
   transition: transform var(--motion-duration);
 }
 .switch.checked {
   background: var(--accent);
 }
 .switch.checked span {
-  transform: translateX(12px);
+  transform: translateX(14px);
 }
 .segmented {
   display: flex;
@@ -220,7 +249,7 @@
   border-radius: 4px;
   background: transparent;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 0.6875rem;
   display: flex;
   justify-content: center;
   gap: 4px;
@@ -232,7 +261,7 @@
   box-shadow: 0 1px 3px #0001;
 }
 .segmented button span {
-  font-size: 7px;
+  font-size: 0.6875rem;
   color: var(--accent-ink);
 }
 .modal {
@@ -256,20 +285,20 @@
   gap: 12px;
 }
 .modal-heading h2 {
-  font-size: 21px;
-  letter-spacing: -0.5px;
+  font-size: 1.3125rem;
+  letter-spacing: -0.014em;
 }
 .modal-copy {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
   margin: 20px 0;
 }
 @media (max-width: 600px) {
   .section-heading h2 {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
   .section-heading p {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
   .modal {
     padding: 22px;
@@ -281,45 +310,134 @@
 .design-system.scale-public .button {
   min-height: 48px;
   padding: 12px 20px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .design-system.scale-public .button-small {
   min-height: 40px;
   padding: 8px 14px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .design-system.scale-public .icon-button {
   min-width: 44px;
   min-height: 44px;
 }
 .design-system.scale-public .eyebrow {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .design-system.scale-public .badge {
   padding: 5px 9px;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .design-system.scale-public .field-label {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .design-system.scale-public .input-wrap {
   min-height: 48px;
 }
 .design-system.scale-public .input-wrap input,
 .design-system.scale-public .input-wrap select {
-  font-size: 16px;
+  font-size: 1rem;
 }
 .design-system.scale-public .section-heading .eyebrow {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .design-system.scale-public .section-heading h2 {
-  font-size: 32px;
+  font-size: 2rem;
 }
 .design-system.scale-public .section-heading p,
 .design-system.scale-public .modal-copy {
-  font-size: 16px;
+  font-size: 1rem;
+}
+.design-system.scale-public .switch {
+  width: 51px;
+  height: 31px;
+}
+.design-system.scale-public .switch span {
+  width: 25px;
+  height: 25px;
+}
+.design-system.scale-public .switch.checked span {
+  transform: translateX(20px);
 }
 .design-system.scale-public .segmented button {
   min-height: 40px;
-  font-size: 13px;
+  font-size: 0.8125rem;
+}
+
+/* Couleurs forcées (contraste élevé de Windows) : les fonds disparaissent, l'interrupteur
+   garde un contour et un bouton visibles, et l'état « activé » prend la couleur système. */
+@media (forced-colors: active) {
+  .switch,
+  .switch span {
+    /* Sans ceci, le navigateur remplace les fonds et le bouton se fond dans le rail. */
+    forced-color-adjust: none;
+  }
+  .switch {
+    border: 1px solid ButtonText;
+    background: Canvas;
+  }
+  .switch span {
+    background: ButtonText;
+    box-shadow: none;
+  }
+  .switch.checked {
+    background: Highlight;
+  }
+  .switch.checked span {
+    background: HighlightText;
+  }
+}
+
+/* Entrées et sorties des superpositions : la sortie reprend le chemin de l'entrée, en plus
+   court et en accélérant (--ease-in). `data-closing` est posé par useDialog / usePresence
+   (src/lib/presence.ts) le temps de la sortie. */
+@keyframes ds-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ds-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ds-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes ds-dialog-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.modal[open] {
+  animation: ds-dialog-in var(--motion-duration) var(--ease-out);
+}
+.modal[open]::backdrop {
+  animation: ds-fade-in var(--motion-duration) var(--ease-out);
+}
+.modal[data-closing] {
+  pointer-events: none;
+  animation: ds-dialog-out calc(var(--motion-duration) * 0.8) var(--ease-out) forwards;
+}
+.modal[data-closing]::backdrop {
+  animation: ds-fade-out calc(var(--motion-duration) * 0.8) var(--ease-out) forwards;
+}
+/* Mouvement réduit : plus de changement d'échelle, un fondu court à la place. */
+@media (prefers-reduced-motion: reduce) {
+  .modal[open],
+  .modal[open]::backdrop {
+    animation: ds-fade-in 150ms var(--ease-out) !important;
+  }
+  .modal[data-closing],
+  .modal[data-closing]::backdrop {
+    animation: ds-fade-out 120ms var(--ease-out) forwards !important;
+  }
+}
+.icon-button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }

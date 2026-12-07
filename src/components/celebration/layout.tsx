@@ -26,7 +26,11 @@ export function Sidebar({
 }) {
   const [width, setWidthState] = useState(defaultWidth);
   const [dragging, setDragging] = useState(false);
-  const left = useRef(0);
+  // Changement de largeur au clavier : immédiat (une action au clavier ne s'anime pas).
+  const [instant, setInstant] = useState(false);
+  // Début du geste : bord gauche, écart entre le pointeur et le bord droit (pas de saut à la
+  // prise), et derniers points pour la vitesse au relâcher.
+  const grab = useRef({ left: 0, offset: 0, samples: [] as { x: number; t: number }[] });
   const collapsed = width < collapseBelow;
   const shown = collapsed ? minWidth : width;
   const setWidth = (value: number) => {
@@ -37,13 +41,37 @@ export function Sidebar({
   const toggle = () => setWidth(collapsed ? defaultWidth : minWidth);
   const onPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
     event.currentTarget.setPointerCapture(event.pointerId);
-    left.current = event.currentTarget.parentElement?.getBoundingClientRect().left ?? 0;
+    setInstant(false);
+    const left = event.currentTarget.parentElement?.getBoundingClientRect().left ?? 0;
+    grab.current = {
+      left,
+      offset: left + shown - event.clientX,
+      samples: [{ x: event.clientX, t: event.timeStamp }],
+    };
     setDragging(true);
   };
   const onPointerMove = (event: PointerEvent<HTMLButtonElement>) => {
-    if (dragging) setWidth(event.clientX - left.current);
+    if (!dragging) return;
+    const current = grab.current;
+    current.samples = [...current.samples, { x: event.clientX, t: event.timeStamp }].filter(
+      sample => event.timeStamp - sample.t <= 100,
+    );
+    setWidth(event.clientX - current.left + current.offset);
+  };
+  // Au relâcher, on décide d'après la largeur où mènerait l'élan, pas d'après le point de relâche :
+  // un geste vif vers la gauche replie, un geste vif vers la droite déplie.
+  const onPointerUp = (event: PointerEvent<HTMLButtonElement>) => {
+    if (!dragging) return;
+    setDragging(false);
+    const [first] = grab.current.samples;
+    const elapsed = first ? event.timeStamp - first.t : 0;
+    const velocity = first && elapsed > 0 ? ((event.clientX - first.x) / elapsed) * 1000 : 0;
+    const projected = width + ((velocity / 1000) * 0.99) / (1 - 0.99);
+    if (projected < collapseBelow) setWidth(minWidth);
+    else if (width < collapseBelow) setWidth(defaultWidth);
   };
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Enter') setInstant(true);
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       const next = shown + (event.key === 'ArrowRight' ? 16 : -16);
@@ -58,7 +86,7 @@ export function Sidebar({
   return (
     <SidebarContext.Provider value={{ collapsed, toggle }}>
       <aside
-        className={`ds-sidebar ${collapsed ? 'is-collapsed' : ''} ${dragging ? 'is-dragging' : ''}`}
+        className={`ds-sidebar ${collapsed ? 'is-collapsed' : ''} ${dragging || instant ? 'is-dragging' : ''}`}
         aria-label={label}
         style={{ flexBasis: shown, width: shown }}
       >
@@ -69,7 +97,7 @@ export function Sidebar({
           aria-label={`Redimensionner la barre latérale, ${shown} px. Flèches gauche et droite pour ajuster, Entrée pour replier ou déplier.`}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
-          onPointerUp={() => setDragging(false)}
+          onPointerUp={onPointerUp}
           onPointerCancel={() => setDragging(false)}
           onDoubleClick={toggle}
           onKeyDown={onKeyDown}

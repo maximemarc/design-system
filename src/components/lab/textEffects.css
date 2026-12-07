@@ -20,21 +20,21 @@
   text-align: center;
 }
 .tx-fx-demo-title {
-  font-family: 'Manrope', sans-serif;
-  font-size: 20px;
+  font-family: var(--font-title, 'DM Sans', system-ui, sans-serif);
+  font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.3;
   color: var(--text);
 }
 .tx-fx-demo-big {
-  font-family: 'Manrope', sans-serif;
-  font-size: 28px;
+  font-family: var(--font-title, 'DM Sans', system-ui, sans-serif);
+  font-size: 1.75rem;
   font-weight: 600;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.011em;
   line-height: 1.2;
 }
 .tx-fx-demo-hint {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .tx-fx-demo-row {
@@ -309,7 +309,7 @@
   border-radius: calc(var(--radius) * 0.5);
   border: 1px solid var(--border);
   background: var(--surface);
-  font-size: 12px;
+  font-size: 0.75rem;
   text-align: left;
 }
 .tx-fx-blur-item svg {
@@ -336,8 +336,8 @@
   flex-shrink: 0;
 }
 .tx-fx-velocity-item {
-  font-family: 'Manrope', sans-serif;
-  font-size: 22px;
+  font-family: var(--font-title, 'DM Sans', system-ui, sans-serif);
+  font-size: 1.375rem;
   font-weight: 600;
   color: var(--text);
 }
@@ -453,11 +453,11 @@
   text-align: left;
 }
 .tx-fx-card-body strong {
-  font-family: 'Manrope', sans-serif;
-  font-size: 14px;
+  font-family: var(--font-title, 'DM Sans', system-ui, sans-serif);
+  font-size: 0.875rem;
 }
 .tx-fx-card-body p {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -501,14 +501,14 @@
   border-radius: 50%;
   background: currentColor;
   opacity: 0;
-  transform: scale(0);
+  transform: scale(0.2);
   pointer-events: none;
   animation: tx-fx-ripple var(--tx-ripple-duration, 600ms) ease-out forwards;
 }
 @keyframes tx-fx-ripple {
   from {
     opacity: 0.32;
-    transform: scale(0);
+    transform: scale(0.2);
   }
   to {
     opacity: 0;
@@ -534,7 +534,7 @@
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .tx-fx-cursor-styles button[aria-pressed='true'] {
   border-color: var(--accent-line);
@@ -552,7 +552,7 @@
   border-radius: calc(var(--radius) * 0.75);
   border: 1px dashed var(--border-strong);
   background: var(--muted-surface);
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .tx-fx-cursor-zone[data-active],

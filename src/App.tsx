@@ -38,6 +38,8 @@ import {
 } from '@/components/lab/labCatalog';
 import { useSavedThemes } from '@/components/useSavedThemes';
 import { designSystemStyle } from '@/lib/theme';
+import { prefersDark } from '@/lib/usePrefersDark';
+import { switchTheme } from '@/lib/themeTransition';
 import {
   activeThemeStorageKey,
   readActiveTheme,
@@ -72,7 +74,8 @@ const accents = [
 function App() {
   const [page, setPage] = useState('Vue d’ensemble');
   const [restoredTheme] = useState(readActiveTheme);
-  const [dark, setDark] = useState(restoredTheme?.dark ?? false);
+  // Sans préférence enregistrée, la vitrine prend l'apparence du système.
+  const [dark, setDark] = useState(restoredTheme?.dark ?? prefersDark());
   const { savedThemes, saveThemes, storageError } = useSavedThemes();
   const { preferences, setPreferences } = useSeasonPreferences();
   const { season, motifs, backgroundIcon } = preferences;
@@ -347,7 +350,7 @@ function App() {
             <button
               className="icon-button"
               aria-label={dark ? 'Activer le thème clair' : 'Activer le thème sombre'}
-              onClick={() => setDark(!dark)}
+              onClick={() => switchTheme(() => setDark(!dark))}
             >
               {dark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
@@ -368,10 +371,6 @@ function App() {
                     {seasonalTheme.name}
                   </span>
                 )}
-                <span className="eyebrow">
-                  <span />
-                  DESIGN LESS. CREATE MORE.
-                </span>
                 <Badge>
                   <span className="status-dot" />
                   React + Tailwind
@@ -451,7 +450,6 @@ function App() {
             <section id="gallery" className="gallery-section">
               <div className="gallery-heading">
                 <SectionHeading
-                  eyebrow="LE TERRAIN DE JEU"
                   title={page === 'Vue d’ensemble' ? 'Petits détails. Grandes possibilités.' : page}
                   description={
                     page === 'Vue d’ensemble' || page === 'Composants'
@@ -567,6 +565,7 @@ function App() {
                   categories={['Effets']}
                   startNumber={effectsStartNumber}
                   eyebrow="Effets"
+                  pausable
                   title={`${effectsCatalog.length} effets pour donner du relief.`}
                   intro="Textes animés, cartes réactives et fonds vivants. Tous suivent votre couleur d’accent et se figent quand les animations sont coupées."
                 />
@@ -628,11 +627,11 @@ function App() {
             <div className="control-section">
               <label>Apparence</label>
               <div className="theme-options">
-                <button className={!dark ? 'selected' : ''} onClick={() => setDark(false)}>
+                <button className={!dark ? 'selected' : ''} onClick={() => switchTheme(() => setDark(false))}>
                   <Sun size={16} />
                   Clair
                 </button>
-                <button className={dark ? 'selected' : ''} onClick={() => setDark(true)}>
+                <button className={dark ? 'selected' : ''} onClick={() => switchTheme(() => setDark(true))}>
                   <Moon size={16} />
                   Sombre
                 </button>
@@ -702,7 +701,7 @@ function App() {
             </div>
             <div className="customizer-divider" />
             <div className="theme-preview">
-              <span className="eyebrow">VOTRE SIGNATURE</span>
+              <span className="eyebrow">APERÇU</span>
               <div className="preview-window">
                 <div className="window-dots">
                   <i />

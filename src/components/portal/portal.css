@@ -8,15 +8,15 @@
 }
 .network-tile-title,
 .health-tile-title {
-  font-family: 'Manrope', sans-serif;
-  font-size: 22px;
+  font-family: var(--font-title, 'DM Sans', system-ui, sans-serif);
+  font-size: 1.375rem;
   font-weight: 600;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.014em;
   line-height: 1.2;
 }
 .network-tile-text,
 .health-tile-text {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 .network-tile-text.tone-success {
@@ -34,10 +34,10 @@
   display: flex;
   align-items: baseline;
   gap: 10px;
-  font-family: 'Manrope', sans-serif;
-  font-size: 34px;
+  font-family: var(--font-title, 'DM Sans', system-ui, sans-serif);
+  font-size: 2.125rem;
   font-weight: 600;
-  letter-spacing: -1.4px;
+  letter-spacing: -0.025em;
   line-height: 1.2;
 }
 .health-tile-count .health-tile-text {

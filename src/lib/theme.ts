@@ -13,11 +13,22 @@ export function accentContrast(color: string) {
     channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4,
   );
   const luminance = linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
+  // Encres tirées de l'accent lui-même (éclairci ou assombri), et non d'une couleur fixe :
+  // un accent rose garde une encre rose, en texte comme dans l'anneau de focus.
   return {
     onAccent: luminance > 0.179 ? '#172019' : '#ffffff',
-    lightInk: luminance > 0.183 ? '#405047' : color,
-    darkInk: luminance < 0.24 ? '#cde5d5' : color,
+    lightInk: luminance > 0.183 ? mixHex(color, '#000000', 0.4) : color,
+    darkInk: luminance < 0.24 ? mixHex(color, '#ffffff', 0.4) : color,
   };
+}
+
+/** Mélange `color` et `other` : `weight` est la part de `color` (0 à 1). */
+function mixHex(color: string, other: string, weight: number) {
+  const channel = (hex: string, index: number) => parseInt(hex.slice(index, index + 2), 16);
+  return `#${[1, 3, 5]
+    .map(index => Math.round(channel(color, index) * weight + channel(other, index) * (1 - weight)))
+    .map(value => value.toString(16).padStart(2, '0'))
+    .join('')}`;
 }
 
 export type DesignSystemStyleOptions = {
@@ -125,7 +136,9 @@ export function designSystemStyle({
     '--on-accent': contrast.onAccent,
     '--accent-ink': dark ? contrast.darkInk : contrast.lightInk,
     '--radius': `${radius ?? values?.radius ?? 12}px`,
-    '--motion-duration': motion ? '220ms' : '0ms',
+    // Mouvement permis : on laisse la valeur de tokens.css, que le réglage « mouvement
+    // réduit » du système ramène à zéro (un style en ligne l'emporterait sur la requête média).
+    ...(motion ? {} : { '--motion-duration': '0ms' }),
     '--card-padding': density === 'Compact' ? '20px' : '24px',
     // Le préréglage n'impose son encre d'accent que si l'accent est le sien.
     ...(values

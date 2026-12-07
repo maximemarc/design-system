@@ -18,7 +18,7 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .pr-check-control {
   position: relative;
@@ -65,7 +65,7 @@
   transform: scale(0.92);
 }
 .pr-check-input:focus-visible + .pr-check-box {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 3px;
 }
 .pr-check[data-invalid] .pr-check-box {
@@ -82,12 +82,12 @@
   line-height: 1.45;
 }
 .pr-check-description {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   line-height: 1.5;
 }
 .pr-check-error {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--danger);
 }
 .pr-check[data-disabled] {
@@ -117,7 +117,7 @@
   align-items: flex-start;
   gap: 10px;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .pr-radio-cards .pr-radio-option {
   padding: 12px;
@@ -160,8 +160,11 @@
   inset: 3px;
   border-radius: 50%;
   background: var(--accent);
-  transform: scale(0);
-  transition: transform var(--motion-duration);
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    transform var(--motion-duration) var(--ease-out),
+    opacity var(--motion-duration) var(--ease-out);
 }
 .pr-radio-option:hover:not([data-disabled]) .pr-radio-dot {
   border-color: var(--accent);
@@ -170,14 +173,15 @@
   border-color: var(--accent);
 }
 .pr-radio-option[data-checked] .pr-radio-dot::after {
+  opacity: 1;
   transform: scale(1);
 }
 .pr-radio-input:focus-visible + .pr-radio-dot {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 3px;
 }
 .pr-radio-cards .pr-radio-option:has(.pr-radio-input:focus-visible) {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
 .pr-radio-cards .pr-radio-input:focus-visible + .pr-radio-dot {
@@ -193,7 +197,7 @@
   line-height: 1.45;
 }
 .pr-radio-description {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -211,7 +215,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .pr-breadcrumb li {
   display: inline-flex;
@@ -279,7 +283,7 @@ a.pr-crumb:hover {
   border-radius: calc(var(--radius) * 0.6);
   background: var(--surface);
   box-shadow: var(--elevated-shadow);
-  animation: pr-pop var(--motion-duration) ease both;
+  animation: pr-pop var(--motion-duration) var(--ease-out) both;
 }
 .pr-crumb-menu [role='menuitem'] {
   display: flex;
@@ -288,7 +292,7 @@ a.pr-crumb:hover {
   padding: 7px 10px;
   border-radius: calc(var(--radius) * 0.4);
   color: var(--text);
-  font-size: 12px;
+  font-size: 0.75rem;
   outline: none;
 }
 .pr-crumb-menu a[role='menuitem']:hover,
@@ -337,7 +341,7 @@ a.pr-crumb:hover {
 }
 .pr-divider-label {
   flex: none;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   color: var(--muted);
 }
@@ -361,17 +365,17 @@ a.pr-crumb:hover {
 .pr-kbd-sm {
   min-width: 18px;
   padding: 2px 5px;
-  font-size: 10px;
+  font-size: 0.6875rem;
 }
 .pr-kbd-md {
   min-width: 22px;
   padding: 4px 6px;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .pr-kbd-lg {
   min-width: 28px;
   padding: 5px 8px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .pr-kbd-combo {
   display: inline-flex;
@@ -380,7 +384,7 @@ a.pr-crumb:hover {
   font: inherit;
 }
 .pr-kbd-joiner {
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 
@@ -516,7 +520,7 @@ a.pr-crumb:hover {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .pr-progress-label {
   font-weight: 500;
@@ -544,7 +548,10 @@ a.pr-crumb:hover {
   height: 100%;
   border-radius: inherit;
   background: var(--pr-tone);
-  transition: width calc(var(--motion-duration) * 2) ease;
+  /* Remplissage découpé (clip-path) et non élargi : pas de recalcul de mise en page, et les
+     bouts restent arrondis quelle que soit la valeur. */
+  clip-path: inset(0 calc(100% - var(--pr-value, 100%)) 0 0 round 999px);
+  transition: clip-path 250ms var(--ease-out);
 }
 .pr-progress-indeterminate {
   width: 40%;
@@ -599,7 +606,7 @@ a.pr-crumb:hover {
   border-radius: inherit;
 }
 .pr-scrollarea:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: -2px;
 }
 .pr-scrollarea::-webkit-scrollbar {
@@ -661,16 +668,16 @@ a.pr-crumb:hover {
   max-width: 300px;
 }
 .pr-empty-title {
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .pr-empty-sm .pr-empty-title {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .pr-empty-lg .pr-empty-title {
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 .pr-empty-description {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
@@ -688,7 +695,7 @@ a.pr-crumb:hover {
   border: 1px solid var(--pr-tone-line);
   border-radius: calc(var(--radius) * 0.75);
   background: var(--surface);
-  animation: pr-pop var(--motion-duration) ease both;
+  animation: pr-pop var(--motion-duration) var(--ease-out) both;
 }
 .pr-notif[data-tone='default'] {
   --pr-tone: var(--muted);
@@ -740,7 +747,7 @@ a.pr-crumb:hover {
   gap: 8px;
 }
 .pr-notif-title {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.4;
   color: var(--muted);
@@ -751,12 +758,12 @@ a.pr-crumb:hover {
 }
 .pr-notif-time {
   flex: none;
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 .pr-notif-description {
   margin-top: 2px;
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -771,7 +778,7 @@ a.pr-crumb:hover {
   padding: 0;
   border: 0;
   background: none;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   color: var(--accent-ink);
 }
@@ -781,7 +788,7 @@ a.pr-crumb:hover {
 .pr-notif-link:focus-visible,
 .pr-notif-close:focus-visible,
 .pr-crumb-more:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
 .pr-notif-dot {
@@ -833,7 +840,7 @@ a.pr-crumb:hover {
   position: absolute;
   right: 0;
   top: calc(100% + 4px);
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -860,7 +867,7 @@ a.pr-crumb:hover {
   stroke-linecap: round;
 }
 .pr-scrollprogress-ring span {
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 600;
   color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
@@ -901,14 +908,14 @@ a.pr-crumb:hover {
   background: var(--surface);
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .pr-demo-article:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: -2px;
 }
 .pr-demo-article h3 {
-  font-size: 13px;
+  font-size: 0.8125rem;
   margin: 10px 0 4px;
 }
 .pr-demo-article h3:first-child {
@@ -928,7 +935,7 @@ a.pr-crumb:hover {
   gap: 12px;
   padding: 7px 10px;
   border-radius: calc(var(--radius) * 0.4);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .pr-demo-log li:nth-child(odd) {
   background: var(--muted-surface);
@@ -941,14 +948,14 @@ a.pr-crumb:hover {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
   min-height: 22px;
 }
 .pr-demo-shortcuts {
   display: grid;
   gap: 8px;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .pr-demo-shortcuts div {
   display: flex;
@@ -961,4 +968,31 @@ a.pr-crumb:hover {
 }
 .pr-demo-shortcuts dd {
   margin: 0;
+}
+/* Mouvement réduit : apparitions en fondu, indicateurs de chargement en pulsation d'opacité
+   (ils doivent continuer à dire « ça charge », sans rebondir ni glisser). */
+@keyframes pr-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-crumb-menu,
+  .pr-notif {
+    animation: ds-fade-in 150ms var(--ease-out) both !important;
+  }
+  .pr-spinner-dots .pr-spinner-shape i,
+  .pr-spinner-bars .pr-spinner-shape i,
+  .pr-spinner-pulse .pr-spinner-shape::after,
+  .pr-progress-indeterminate {
+    animation: pr-breathe 1.6s ease-in-out infinite !important;
+  }
+  .pr-progress-indeterminate {
+    width: 100%;
+    transform: none;
+  }
+  .pr-radio-dot::after,
+  .pr-progress-fill {
+    transition-property: opacity;
+  }
 }

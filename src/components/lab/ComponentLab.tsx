@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Check, Code2, Copy, FlaskConical, Search } from 'lucide-react';
-import { Badge } from '@/components/ui';
+import { Check, Code2, Copy, FlaskConical, Pause, Play, Search } from 'lucide-react';
+import { Badge, Button } from '@/components/ui';
 import { type Notify } from '@/components/useToasts';
 import { labCatalog, labStartNumber } from '@/components/lab/labCatalog';
 import { type LabCategory, type LabEntry } from '@/components/lab/labTypes';
@@ -72,6 +72,7 @@ export default function ComponentLab({
   title = `${entries.length} composants prêts à composer.`,
   intro = 'Chaque pièce suit vos couleurs, arrondis et animations. Testez-la, puis copiez son exemple.',
   id = 'lab',
+  pausable = false,
 }: {
   notify: Notify;
   entries?: LabEntry[];
@@ -81,7 +82,10 @@ export default function ComponentLab({
   title?: string;
   intro?: string;
   id?: string;
+  /** Ajoute un bouton Pause qui fige toutes les animations de la section (WCAG 2.2.2). */
+  pausable?: boolean;
 }) {
+  const [paused, setPaused] = useState(false);
   const categories: ('Tous' | LabCategory)[] = [
     'Tous',
     ...categoryList.filter(item => entries.some(entry => entry.category === item)),
@@ -97,7 +101,7 @@ export default function ComponentLab({
         `${entry.name} ${entry.description}`.toLocaleLowerCase().includes(normalized),
     );
   return (
-    <section className="lab-section" aria-labelledby={`${id}-title`}>
+    <section className={`lab-section ${paused ? 'fx-paused' : ''}`} aria-labelledby={`${id}-title`}>
       <div className="lab-header">
         <div>
           <span className="eyebrow">
@@ -106,6 +110,17 @@ export default function ComponentLab({
           <h2 id={`${id}-title`}>{title}</h2>
           <p>{intro}</p>
         </div>
+        {pausable && (
+          <Button
+            variant="secondary"
+            size="small"
+            aria-pressed={paused}
+            onClick={() => setPaused(value => !value)}
+          >
+            {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
+            {paused ? 'Reprendre les animations' : 'Mettre en pause'}
+          </Button>
+        )}
         <div className="lab-search input-wrap">
           <Search size={15} />
           <input

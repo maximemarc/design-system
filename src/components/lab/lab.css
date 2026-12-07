@@ -17,14 +17,14 @@
 }
 
 .lab-header h2 {
-  font-size: 22px;
-  letter-spacing: -0.6px;
+  font-size: 1.375rem;
+  letter-spacing: -0.016em;
   margin-top: 8px;
   line-height: 1.2;
 }
 
 .lab-header p {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
   margin-top: 8px;
   max-width: 560px;
@@ -37,7 +37,7 @@
 }
 
 .lab-search input {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .lab-filters {
@@ -56,13 +56,18 @@
   border-radius: 999px;
   background: var(--surface);
   color: var(--text);
-  font-size: 12px;
+  font-size: 0.75rem;
   cursor: pointer;
-  transition: all var(--motion-duration);
+  transition:
+    background-color var(--motion-duration) var(--ease-out),
+    border-color var(--motion-duration) var(--ease-out),
+    color var(--motion-duration) var(--ease-out),
+    width var(--motion-duration) var(--ease-out),
+    transform var(--motion-duration) var(--ease-out);
 }
 
 .lab-filters button span {
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
   background: var(--muted-surface);
   padding: 2px 7px;
@@ -90,10 +95,10 @@
   gap: 16px;
 }
 
+/* Pas d'apparition animée : les cartes sont remontées à chaque frappe dans le filtre. */
 .lab-card {
   display: flex;
   flex-direction: column;
-  animation: lab-rise calc(var(--motion-duration) * 2) ease both;
 }
 
 .lab-card:hover {
@@ -107,11 +112,11 @@
 
 .lab-card .specimen-label .badge {
   margin-left: auto;
-  font-size: 9px;
+  font-size: 0.6875rem;
 }
 
 .lab-card-description {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
   line-height: 1.5;
   margin-bottom: 16px;
@@ -143,7 +148,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   padding: 6px 10px;
   border-radius: calc(var(--radius) * 0.5);
   border: 1px solid var(--border);
@@ -163,7 +168,7 @@
   border-radius: calc(var(--radius) * 0.5);
   background: #1d211f;
   color: #e6ebe7;
-  font-size: 11px;
+  font-size: 0.6875rem;
   line-height: 1.5;
   overflow-x: auto;
   white-space: pre-wrap;
@@ -183,14 +188,14 @@
 .lab-empty p,
 .lab-empty-line,
 .lab-hint {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   line-height: 1.5;
 }
 
 .lab-error-text {
   color: #c0392b !important;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 
 .app.dark .lab-error-text {
@@ -211,7 +216,7 @@
 }
 
 .lab-kbd {
-  font-size: 10px;
+  font-size: 0.6875rem;
   padding: 2px 6px;
   border-radius: 4px;
   border: 1px solid var(--border);
@@ -261,14 +266,14 @@
 }
 
 .lab-rating label:has(input:focus-visible) {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
 .lab-rating-value {
   margin-left: 8px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 
@@ -283,9 +288,15 @@
   transition: border-color var(--motion-duration);
 }
 
+/* Même indicateur que .input-wrap : le cadre, pas le champ intérieur. */
 .lab-tag-box:focus-within {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--soft-accent);
+  border-color: var(--accent-ink);
+  box-shadow:
+    0 0 0 1px var(--accent-ink),
+    0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.lab-tag-box input:focus-visible {
+  outline: none;
 }
 
 .lab-tag-box input {
@@ -294,11 +305,12 @@
   border: 0;
   background: none;
   color: var(--text);
-  font-size: 12px;
+  font-size: 0.75rem;
   outline: none;
   padding: 4px;
 }
 
+/* Étiquette ajoutée au clavier (Entrée) : pas d'animation. */
 .lab-tag {
   display: inline-flex;
   align-items: center;
@@ -307,8 +319,7 @@
   border-radius: 999px;
   background: var(--soft-accent);
   color: var(--accent-ink);
-  font-size: 11px;
-  animation: lab-pop var(--motion-duration) ease;
+  font-size: 0.6875rem;
 }
 
 .lab-tag button {
@@ -337,7 +348,7 @@
 }
 
 .lab-range output {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--accent-ink);
 }
@@ -387,13 +398,18 @@
   flex: 1;
   max-width: 44px;
   text-align: center;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 0.5);
   background: var(--surface);
   color: var(--text);
-  transition: all var(--motion-duration);
+  transition:
+    background-color var(--motion-duration) var(--ease-out),
+    border-color var(--motion-duration) var(--ease-out),
+    color var(--motion-duration) var(--ease-out),
+    width var(--motion-duration) var(--ease-out),
+    transform var(--motion-duration) var(--ease-out);
 }
 
 .lab-otp input:focus {
@@ -416,7 +432,7 @@
 .lab-color-row input:not([type='color']) {
   width: 100%;
   padding: 10px 12px;
-  font-size: 12px;
+  font-size: 0.75rem;
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 0.5);
   background: var(--surface);
@@ -430,6 +446,7 @@
   box-shadow: 0 0 0 3px var(--soft-accent);
 }
 
+/* Liste ouverte en tapant : pas d'animation. */
 .lab-combobox ul {
   position: absolute;
   z-index: 10;
@@ -445,7 +462,6 @@
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 0.5);
   box-shadow: 0 16px 32px -16px rgba(0, 0, 0, 0.35);
-  animation: lab-fade var(--motion-duration) ease;
 }
 
 .lab-combobox li {
@@ -453,7 +469,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 8px 10px;
-  font-size: 12px;
+  font-size: 0.75rem;
   border-radius: calc(var(--radius) * 0.35);
   cursor: pointer;
 }
@@ -483,7 +499,6 @@
   box-shadow: 0 0 0 1px var(--border);
   display: grid;
   place-items: center;
-  color: #fff;
   cursor: pointer;
   transition: transform var(--motion-duration);
 }
@@ -522,11 +537,10 @@
   place-items: center;
   height: 40px;
   border-radius: calc(var(--radius) * 0.5);
-  color: #fff;
-  font-size: 12px;
+  /* Couleur du texte posée en ligne par accentContrast() : sombre sur une teinte claire. */
+  font-size: 0.75rem;
   font-weight: 500;
   transition: background var(--motion-duration);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 .lab-strength-bars {
@@ -559,7 +573,7 @@
 }
 
 .lab-strength p {
-  font-size: 12px;
+  font-size: 0.75rem;
   margin: 8px 0;
   color: var(--muted);
 }
@@ -581,7 +595,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 
@@ -603,7 +617,7 @@
 
 .lab-copy input {
   font-family: ui-monospace, monospace;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .lab-ring {
@@ -629,7 +643,7 @@
 .lab-ring-value {
   stroke: var(--accent);
   stroke-linecap: round;
-  transition: stroke-dashoffset calc(var(--motion-duration) * 3) cubic-bezier(0.3, 0.7, 0.2, 1);
+  transition: stroke-dashoffset calc(var(--motion-duration) * 3) var(--ease-out);
 }
 
 .lab-ring > span {
@@ -641,13 +655,13 @@
 }
 
 .lab-ring strong {
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.2;
 }
 
 .lab-ring small {
-  font-size: 9px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 
@@ -683,19 +697,19 @@
   display: flex;
   gap: 12px;
   align-items: center;
-  font-size: 12px;
-  animation: lab-fade var(--motion-duration) ease;
+  font-size: 0.75rem;
+  animation: lab-fade var(--motion-duration) var(--ease-out);
 }
 
 .lab-loaded p {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 
 .lab-big-number {
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 600;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.017em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -715,7 +729,7 @@
       transparent 70%
     ),
     var(--surface);
-  font-size: 12px;
+  font-size: 0.75rem;
   overflow: hidden;
   transition: border-color var(--motion-duration);
 }
@@ -735,11 +749,16 @@
   border-radius: calc(var(--radius) * 0.75);
   touch-action: pan-y;
   cursor: grab;
+  user-select: none;
+}
+.lab-carousel-viewport.is-dragging {
+  cursor: grabbing;
 }
 
 .lab-carousel-track {
   display: flex;
-  transition: transform calc(var(--motion-duration) * 2) cubic-bezier(0.3, 0.7, 0.2, 1);
+  /* Navigation par points ou boutons : déplacement à l'écran, donc ease-in-out, sous 300 ms. */
+  transition: transform 300ms var(--ease-in-out);
 }
 
 .lab-slide {
@@ -750,17 +769,20 @@
   flex-direction: column;
   justify-content: flex-end;
   color: #fff;
-  background: linear-gradient(135deg, var(--slide-tone), color-mix(in srgb, var(--slide-tone) 55%, #000));
+  /* Voile sombre sous le texte : le blanc reste lisible même sur une teinte claire. */
+  background:
+    linear-gradient(to top, #0009 0, #00000073 55%, transparent 100%),
+    linear-gradient(135deg, var(--slide-tone), color-mix(in srgb, var(--slide-tone) 55%, #000));
   user-select: none;
 }
 
 .lab-slide strong {
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
 }
 
 .lab-slide p {
-  font-size: 12px;
+  font-size: 0.75rem;
   opacity: 0.9;
   margin-top: 4px;
 }
@@ -785,7 +807,12 @@
   padding: 0;
   background: var(--border);
   cursor: pointer;
-  transition: all var(--motion-duration);
+  transition:
+    background-color var(--motion-duration) var(--ease-out),
+    border-color var(--motion-duration) var(--ease-out),
+    color var(--motion-duration) var(--ease-out),
+    width var(--motion-duration) var(--ease-out),
+    transform var(--motion-duration) var(--ease-out);
 }
 
 .lab-dots button.active {
@@ -835,7 +862,7 @@
   color: #333;
   display: grid;
   place-items: center;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .lab-compare input {
@@ -849,7 +876,7 @@
 }
 
 .lab-compare:has(input:focus-visible) {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
 
@@ -859,12 +886,12 @@
   flex-direction: column;
   justify-content: center;
   padding: 24px;
-  font-size: 12px;
+  font-size: 0.75rem;
   gap: 4px;
 }
 
 .lab-compare-sample strong {
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .lab-compare-sample.before {
@@ -903,7 +930,7 @@
 .lab-example-body {
   display: grid;
   gap: 24px;
-  animation: lab-fade var(--motion-duration) ease;
+  animation: lab-fade var(--motion-duration) var(--ease-out);
 }
 
 .lab-example-actions {
@@ -925,8 +952,8 @@
   padding: 16px;
   border: 2px solid;
   border-radius: var(--radius);
-  font-size: 12px;
-  animation: lab-pop calc(var(--motion-duration) * 1.5) ease;
+  font-size: 0.75rem;
+  animation: lab-pop var(--motion-duration) var(--ease-out);
 }
 
 .lab-success p {
@@ -942,14 +969,14 @@
 
 .lab-stats small {
   display: block;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 
 .lab-stats strong {
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 600;
-  letter-spacing: -0.6px;
+  letter-spacing: -0.015em;
 }
 
 .lab-project-layout {
@@ -965,7 +992,7 @@
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 0.75);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .lab-product {
@@ -987,18 +1014,18 @@
 }
 
 .lab-product-head h3 {
-  font-size: 20px;
+  font-size: 1.25rem;
   margin-top: 8px;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.012em;
 }
 
 .lab-price {
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 600;
 }
 
 .lab-price span {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
   font-weight: 400;
 }
@@ -1007,9 +1034,9 @@
   color: #c52c73;
 }
 
+/* Bascule fréquente : le retour d'appui du bouton suffit, pas d'éclosion à chaque clic. */
 .lab-favorite.active svg {
   fill: currentColor;
-  animation: lab-pop var(--motion-duration) ease;
 }
 
 @keyframes lab-fade {
@@ -1095,7 +1122,7 @@
     gap: 8px;
   }
   .lab-stats strong {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
 }
 
@@ -1106,5 +1133,31 @@
   .lab-example .advanced-heading {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+/* Bouton Pause de la page des effets : toutes les animations CSS de la section s'arrêtent sur
+   place ; les effets en JavaScript lisent .fx-paused via useMotionAllowed. */
+.lab-section.fx-paused *,
+.lab-section.fx-paused *::before,
+.lab-section.fx-paused *::after {
+  animation-play-state: paused !important;
+}
+/* Écrans tactiles : pas d'agrandissement au survol (il colle après le toucher). */
+@media (hover: none), (pointer: coarse) {
+  .lab-rating label:hover,
+  .lab-color-swatches button:hover {
+    transform: none;
+  }
+}
+/* Mouvement réduit : apparitions en fondu, sans déplacement ni changement d'échelle. */
+@media (prefers-reduced-motion: reduce) {
+  .lab-loaded,
+  .lab-example-body,
+  .lab-success,
+  .lab-timeline li {
+    animation: ds-fade-in 150ms var(--ease-out) both !important;
+  }
+  .lab-carousel-track {
+    transition-duration: 0ms;
   }
 }

@@ -16,7 +16,7 @@
   border-radius: calc(var(--radius) * 0.6);
   background: var(--surface);
   color: var(--text);
-  font-size: 12px;
+  font-size: 0.75rem;
   color-scheme: light;
 }
 .dark .countdown-time-field input {
@@ -24,7 +24,7 @@
 }
 .countdown-picker-help {
   grid-column: 1/-1;
-  font-size: 10px;
+  font-size: 0.6875rem;
   line-height: 1.6;
   color: var(--muted);
 }

@@ -47,7 +47,7 @@
   border-radius: calc(var(--radius) * 0.7);
 }
 .toast-position-control label {
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
 }
 .toast-position-control select {
@@ -56,11 +56,11 @@
   border-radius: calc(var(--radius) * 0.5);
   background: var(--surface);
   color: var(--text);
-  font-size: 11px;
+  font-size: 0.6875rem;
   max-width: 100%;
 }
 .toast-position-control > span {
-  font-size: 10px;
+  font-size: 0.6875rem;
   color: var(--muted);
   line-height: 1.6;
 }
@@ -77,7 +77,45 @@
   padding: 16px;
   box-shadow: 0 8px 32px #0002;
   pointer-events: auto;
-  animation: appear var(--motion-duration) ease-out;
+  /* Transitions et non images clés : un toast qui arrive pendant qu'un autre s'anime reprend
+     de sa position actuelle au lieu de repartir de zéro. */
+  transition:
+    opacity var(--motion-duration) var(--ease-out),
+    transform var(--motion-duration) var(--ease-out);
+  touch-action: pan-y;
+}
+@starting-style {
+  .toast-item {
+    opacity: 0;
+    transform: translateY(var(--toast-shift, 8px));
+  }
+}
+/* Le toast arrive depuis son bord et y repart. */
+.toast-viewport[class*='toast-position-top'] .toast-item {
+  --toast-shift: -8px;
+}
+.toast-item[data-closing] {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(var(--toast-shift, 8px));
+  transition-duration: calc(var(--motion-duration) * 0.8);
+}
+/* Fermé d'un glissement : il continue dans le sens du geste. */
+.toast-item[data-closing='left'] {
+  transform: translateX(-110%);
+}
+.toast-item[data-closing='right'] {
+  transform: translateX(110%);
+}
+.toast-item.is-swiping {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast-item,
+  .toast-item[data-closing] {
+    transform: none !important;
+    transition: opacity 150ms var(--ease-out) !important;
+  }
 }
 .toast-success {
   --tone: #39724b;
@@ -120,12 +158,12 @@
   min-width: 0;
 }
 .toast-message strong {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--tone);
 }
 .toast-message p {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text);
   margin-top: 5px;
   overflow-wrap: anywhere;
@@ -156,15 +194,15 @@
   background: var(--tone-bg);
 }
 .toast-examples h3 {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .toast-examples p {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
   flex: 1;
 }
 .toast-examples .button {
-  font-size: 10px;
+  font-size: 0.6875rem;
   white-space: normal;
 }
 @media (max-width: 800px) {
@@ -188,6 +226,6 @@
     padding: 12px;
   }
   .toast-message p {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
 }
