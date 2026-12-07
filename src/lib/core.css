@@ -4,6 +4,21 @@
    Classes partagées par la vitrine et par le paquet @maximemarc/design-system.
    ========================================================================== */
 
+/* Texte réservé aux lecteurs d'écran (tableaux de données des graphiques, états annoncés).
+   Même définition que l'utilitaire Tailwind : une application sans Tailwind n'avait pas la
+   classe, et ces textes s'affichaient. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
 .icon-button {
   border: 0;
   background: transparent;

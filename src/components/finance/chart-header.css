@@ -1,0 +1,52 @@
+/* En-tête de graphique : grande valeur, variation, date. */
+.chart-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.chart-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.chart-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chart-header-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.chart-header-figure p {
+  margin: 0;
+}
+.chart-header-date {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.chart-header-value {
+  font-size: 1.75rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
+}
+.chart-header-delta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.chart-header-delta-label {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+@media (max-width: 520px) {
+  .chart-header-actions {
+    flex: 1 1 100%;
+  }
+}

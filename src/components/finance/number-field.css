@@ -1,0 +1,70 @@
+/* Champ numérique avec unité et boutons − / + (NumberField). */
+.ds-number-field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ds-number-field-info {
+  display: inline-flex;
+  color: var(--muted);
+  cursor: help;
+}
+.ds-number-field-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.ds-number-field-control .text-field-control {
+  padding-right: 112px;
+  font-variant-numeric: tabular-nums;
+}
+.ds-number-field-unit {
+  position: absolute;
+  right: 84px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+.ds-number-field-steps {
+  position: absolute;
+  right: 4px;
+  display: flex;
+  gap: 2px;
+}
+.ds-number-field-steps .icon-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: calc(var(--radius) * 0.5);
+  color: var(--muted);
+}
+.ds-number-field-steps .icon-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Curseur de répartition entre deux postes (SplitSlider). */
+.ds-split-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ds-split-slider input[type='range'] {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--accent);
+  background: transparent;
+}
+.ds-split-slider-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.ds-split-slider-legend strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}

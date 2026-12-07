@@ -1,0 +1,164 @@
+/* DataTable : tableau triable ; défilement horizontal contenu, cartes sous 520 px. */
+.data-table {
+  /* Bloc de référence des textes masqués (sr-only, en absolu) : sinon ils échappent au défilement. */
+  position: relative;
+  min-width: 0;
+  overflow-x: auto;
+}
+.data-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.data-table-head {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.data-table-head.is-sortable {
+  padding: 0 2px;
+}
+.data-table .is-start {
+  text-align: left;
+}
+.data-table .is-end {
+  text-align: right;
+}
+.data-table-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.data-table-head[aria-sort='ascending'] .data-table-sort,
+.data-table-head[aria-sort='descending'] .data-table-sort {
+  background: var(--muted-surface);
+  color: var(--text);
+}
+.data-table-sort:hover {
+  color: var(--text);
+}
+.data-table-sort:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 0;
+}
+.data-table-sort-icon {
+  font-size: 0.75rem;
+}
+.data-table-cell {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+.data-table-cell.is-end {
+  white-space: nowrap;
+}
+.data-table tbody tr:last-child .data-table-cell {
+  border-bottom: 0;
+}
+.data-table-total .data-table-cell,
+.data-table-group .data-table-cell {
+  background: var(--muted-surface);
+  font-weight: 600;
+}
+.data-table-group .data-table-cell {
+  font-size: 0.8125rem;
+}
+.data-table-total .data-table-cell:first-child,
+.data-table-group .data-table-cell:first-child {
+  border-radius: 8px 0 0 8px;
+}
+.data-table-total .data-table-cell:last-child,
+.data-table-group .data-table-cell:last-child {
+  border-radius: 0 8px 8px 0;
+}
+.data-table-row:hover .data-table-cell {
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+/* Téléphone : une carte par ligne, chaque valeur précédée de son libellé. */
+@media (max-width: 520px) {
+  .data-table {
+    overflow-x: visible;
+  }
+  .data-table table,
+  .data-table tbody,
+  .data-table tr,
+  .data-table th,
+  .data-table td {
+    display: block;
+  }
+  .data-table thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .data-table-head {
+    padding: 0;
+    border: 0;
+  }
+  .data-table-head:not(.is-sortable) {
+    display: none;
+  }
+  .data-table-sort {
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding-inline: 12px;
+  }
+  .data-table tbody tr {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .data-table tbody tr + tr {
+    margin-top: 8px;
+  }
+  .data-table .data-table-cell {
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    white-space: normal;
+  }
+  .data-table .data-table-cell.is-empty {
+    display: none;
+  }
+  .data-table td[data-label] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: right;
+  }
+  .data-table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 0.75rem;
+    text-align: left;
+  }
+  .data-table-total,
+  .data-table-group {
+    background: var(--muted-surface);
+  }
+  .data-table .data-table-total .data-table-cell,
+  .data-table .data-table-group .data-table-cell {
+    background: none;
+  }
+}

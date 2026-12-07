@@ -83,10 +83,14 @@
   --celebration: #b08a3e;
   --celebration-ink: #7d5f22;
   --celebration-soft: #f6efe0;
-  /* Séries de graphiques : ordre fixe, validé daltonisme (rose, violet, ambre) ; --chart-rest pour « le reste ». */
+  /* Séries de graphiques : ordre fixe, validé daltonisme (rose, violet, ambre, bleu, vert d'eau) ;
+     --chart-rest pour « le reste ». --chart-4 et --chart-5 (2.4.0) servent les graphiques empilés
+     du kit Finance ; au-delà de trois séries, préférez d'abord regrouper en « Autres ». */
   --chart-1: #c52c73;
   --chart-2: #6250d6;
   --chart-3: #eda100;
+  --chart-4: #1f7fc4;
+  --chart-5: #0f9a7a;
   --chart-rest: #d6dbd3;
   --chart-grid: var(--border);
   /* Courbes : --ease-out pour ce qui arrive, répond ou s'en va (jamais d'ease-in : il démarre
@@ -129,6 +133,8 @@
   --chart-1: #e0558f;
   --chart-2: #9085e9;
   --chart-3: #c98500;
+  --chart-4: #3d97d9;
+  --chart-5: #1fae8a;
   --chart-rest: #46524a;
 }
 

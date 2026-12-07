@@ -1,0 +1,40 @@
+/* ScoreRing : piste neutre, arc teinté, note écrite au centre. */
+.score-ring {
+  --score-color: var(--accent);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.score-ring.is-bon {
+  --score-color: var(--success);
+}
+.score-ring.is-moyen {
+  --score-color: var(--warning);
+}
+.score-ring.is-faible {
+  --score-color: var(--danger);
+}
+.score-ring svg {
+  position: absolute;
+  inset: 0;
+}
+.score-ring-track {
+  fill: none;
+  stroke: var(--muted-surface);
+}
+.score-ring-value {
+  fill: none;
+  stroke: var(--score-color);
+  stroke-linecap: round;
+}
+.score-ring-text {
+  position: relative;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.score-ring-text strong {
+  color: var(--text);
+  font-size: 1.125rem;
+}

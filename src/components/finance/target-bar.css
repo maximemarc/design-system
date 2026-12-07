@@ -1,0 +1,85 @@
+/* TargetBar : barre réalisé jusqu'au repère, dépassement au-delà, repère en trait vertical. */
+.target-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.target-bar-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+}
+.target-bar-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--muted-surface);
+  color: var(--accent-ink);
+}
+.target-bar-label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.target-bar-value {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.target-bar-track {
+  position: relative;
+  display: flex;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: var(--muted-surface);
+}
+.target-bar-fill {
+  width: var(--target-fill);
+  border-radius: 999px 0 0 999px;
+  background: var(--accent);
+}
+.target-bar-item.is-proche .target-bar-fill {
+  background: var(--warning);
+}
+/* Dépassement : 2 px de fond le séparent du réalisé, coins arrondis au bout. */
+.target-bar-over {
+  width: var(--target-over);
+  margin-left: 0;
+  border-radius: 0 999px 999px 0;
+  background: var(--danger);
+}
+.target-bar-item.is-depasse .target-bar-fill {
+  border-radius: 999px 0 0 999px;
+}
+.target-bar-item:not(.is-depasse) .target-bar-fill {
+  border-radius: 999px;
+}
+.target-bar-mark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: var(--target-mark);
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--text);
+}
+.target-bar-message {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.target-bar-item.is-depasse .target-bar-message {
+  color: var(--danger);
+  font-weight: 600;
+}

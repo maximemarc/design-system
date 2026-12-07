@@ -90,7 +90,7 @@ export default function DataTable<T>({
       return next;
     });
   return (
-    <div className="data-table">
+    <div className="showcase-data-table">
       <div className="table-toolbar">
         <div className="input-wrap">
           <Search size={15} />
