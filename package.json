@@ -1,6 +1,6 @@
 {
   "name": "@maximemarc/design-system",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "design-system. — système de design React : jetons de thème clair et sombre, composants de base, tableau de bord.",
   "type": "module",
   "repository": {
