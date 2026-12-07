@@ -413,6 +413,13 @@ classe `.text-field` ; la classe `.segmented` du cœur (sans composant) fait le 
 `.data-table` (démonstration de tableau), renommée `.showcase-data-table` pour laisser la place au
 `DataTable` du kit.
 
+## Correctif de focus des tuiles (2.4.1)
+
+- `Tile` et `ServiceRow` ne s'entourent plus au focus de n'importe quel élément
+  intérieur : le contour n'apparaît que lorsque leur lien couvrant (`.tile-link`)
+  a le focus. Un champ ou un bouton placé dans une tuile garde son propre
+  indicateur, sans second contour autour de la tuile.
+
 ## Migration depuis `@maximemarc/forma` (2.0.0)
 
 Le design system s'appelait **forma.** jusqu'à la 1.4.1 (dépôt `Design-System-react`,
