@@ -78,11 +78,13 @@
   transform: translateY(-2px);
   box-shadow: var(--elevated-shadow);
 }
-.tile:focus-within {
+/* Contour de tuile seulement quand son lien couvrant a le focus : un champ ou un
+   bouton dans la tuile garde son propre indicateur, sans second contour. */
+.tile:has(.tile-link:focus-visible) {
   outline: 2px solid var(--accent-ink);
   outline-offset: 3px;
 }
-.tile:focus-within .tile-link:focus-visible {
+.tile .tile-link:focus-visible {
   outline: none;
 }
 .tile-link::after {
@@ -304,7 +306,8 @@ a.launcher-item:hover .app-icon {
 .service-row.is-interactive:hover {
   background: var(--muted-surface);
 }
-.service-row:focus-within {
+/* Même règle que la tuile : le bouton étoile garde son propre indicateur. */
+.service-row:has(.tile-link:focus-visible) {
   outline: 2px solid var(--accent-ink);
   outline-offset: -2px;
 }
