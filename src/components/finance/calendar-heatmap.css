@@ -1,0 +1,106 @@
+/*
+ * CalendarHeatmap : une teinte (--heat-color, --chart-2 par défaut) mêlée au fond en quatre
+ * niveaux, du plus clair au plus foncé ; en sombre, le fond étant foncé, « plus » est plus vif.
+ * Chiffre du jour : couleur du texte jusqu'au niveau 3, couleur du fond sur le niveau le plus plein
+ * (contraste ≥ 4,5:1 vérifié dans les deux thèmes).
+ */
+.calendar-heatmap {
+  --heat-color: var(--chart-2);
+  margin: 0;
+  max-width: 420px;
+}
+.calendar-heatmap-head,
+.calendar-heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.calendar-heatmap-head {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  text-align: center;
+}
+.calendar-heatmap-cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--muted-surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  cursor: default;
+}
+.calendar-heatmap-cell[aria-pressed] {
+  cursor: pointer;
+}
+.calendar-heatmap-cell[data-niveau='1'],
+.calendar-heatmap-key[data-niveau='1'] {
+  background: color-mix(in oklab, var(--heat-color) 18%, var(--surface));
+}
+.calendar-heatmap-cell[data-niveau='2'],
+.calendar-heatmap-key[data-niveau='2'] {
+  background: color-mix(in oklab, var(--heat-color) 38%, var(--surface));
+}
+.calendar-heatmap-cell[data-niveau='3'],
+.calendar-heatmap-key[data-niveau='3'] {
+  background: color-mix(in oklab, var(--heat-color) 62%, var(--surface));
+}
+.calendar-heatmap-cell[data-niveau='4'],
+.calendar-heatmap-key[data-niveau='4'] {
+  background: var(--heat-color);
+}
+.calendar-heatmap-cell[data-niveau='4'] {
+  color: var(--surface);
+  font-weight: 600;
+}
+.calendar-heatmap-cell:hover {
+  box-shadow: inset 0 0 0 2px var(--text);
+}
+.calendar-heatmap-cell:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+.calendar-heatmap-cell.is-selected {
+  box-shadow: inset 0 0 0 2px var(--accent-ink);
+}
+.calendar-heatmap-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 8px;
+  font-size: 0.75rem;
+}
+.calendar-heatmap-detail {
+  margin: 0;
+  min-height: 1.4em;
+}
+.calendar-heatmap-detail::first-letter {
+  text-transform: uppercase;
+}
+.calendar-heatmap-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0;
+  color: var(--muted);
+}
+.calendar-heatmap-legend span:first-child {
+  margin-right: 4px;
+}
+.calendar-heatmap-legend span:last-child {
+  margin-left: 4px;
+}
+.calendar-heatmap-key {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--muted-surface);
+}

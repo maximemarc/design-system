@@ -1,0 +1,30 @@
+/* Notification à action : bouton texte au ton de la notification, cible de 44 px. */
+.ds-action-toast {
+  align-items: center;
+}
+.ds-action-toast .toast-tone-icon {
+  align-self: flex-start;
+}
+.ds-action-toast > .icon-button {
+  align-self: flex-start;
+}
+.ds-action-toast-action {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.6);
+  background: var(--tone-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ds-action-toast-action:hover {
+  border-color: var(--tone);
+}
+.ds-action-toast-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

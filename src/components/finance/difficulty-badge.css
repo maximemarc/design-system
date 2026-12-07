@@ -1,0 +1,28 @@
+/* Pastille de difficulté : icône + mot ; la couleur double l'information, elle ne la porte pas seule. */
+.difficulty-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.difficulty-badge.is-atteint {
+  background: var(--success-bg);
+  color: var(--success);
+}
+.difficulty-badge.is-bonne-voie {
+  background: var(--soft-accent);
+  color: var(--accent-ink);
+}
+.difficulty-badge.is-atteignable {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+.difficulty-badge.is-difficile {
+  background: var(--danger-bg);
+  color: var(--danger);
+}

@@ -1,0 +1,105 @@
+/* StackedColumnChart : colonnes empilées en SVG, jetons du design system seulement. */
+.stacked-chart {
+  margin: 0;
+  min-width: 0;
+}
+.stacked-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+}
+.stacked-chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.stacked-chart-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.stacked-chart-plot {
+  position: relative;
+  border-radius: calc(var(--radius) * 0.6);
+}
+.stacked-chart-plot:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 4px;
+}
+.stacked-chart-plot svg {
+  display: block;
+  overflow: visible;
+}
+.stacked-chart-grid {
+  stroke: var(--chart-grid, var(--border));
+  stroke-width: 1;
+}
+.stacked-chart-baseline {
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+.stacked-chart-axis {
+  fill: var(--muted);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+}
+.stacked-chart-axis.is-active {
+  fill: var(--text);
+  font-weight: 600;
+}
+.stacked-chart-hover {
+  fill: var(--muted-surface);
+}
+.stacked-chart-tooltip {
+  position: absolute;
+  top: 4px;
+  z-index: 2;
+  transform: translateX(-50%);
+  min-width: 180px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.75);
+  background: var(--surface);
+  box-shadow: var(--elevated-shadow, 0 8px 24px #0002);
+  pointer-events: none;
+  font-size: 0.75rem;
+}
+.stacked-chart-tooltip p {
+  margin: 0;
+}
+.stacked-chart-tooltip .stacked-chart-tooltip-title {
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+.stacked-chart-tooltip-title::first-letter {
+  text-transform: uppercase;
+}
+.stacked-chart-tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stacked-chart-tooltip-row span:not(.stacked-chart-swatch) {
+  flex: 1;
+}
+.stacked-chart-tooltip .stacked-chart-tooltip-row + .stacked-chart-tooltip-row {
+  margin-top: 4px;
+}
+.stacked-chart-tooltip-row strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stacked-chart-tooltip .stacked-chart-tooltip-total {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+.stacked-chart-tooltip-empty {
+  color: var(--muted);
+}

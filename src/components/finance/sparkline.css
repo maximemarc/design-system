@@ -1,0 +1,27 @@
+/* Sparkline : trait de 2 px, aire à 10 %, point final ; couleur doublée par le texte voisin. */
+.sparkline {
+  --sparkline-color: var(--muted);
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+.sparkline.is-hausse {
+  --sparkline-color: var(--success);
+}
+.sparkline.is-baisse {
+  --sparkline-color: var(--danger);
+}
+.sparkline-line {
+  fill: none;
+  stroke: var(--sparkline-color);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.sparkline-area {
+  fill: var(--sparkline-color);
+  fill-opacity: 0.1;
+}
+.sparkline-dot {
+  fill: var(--sparkline-color);
+}

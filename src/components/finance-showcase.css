@@ -1,0 +1,92 @@
+/* Vitrine : page « Finance » (mise en page de démonstration seulement). */
+.finance-showcase {
+  /* Bloc de référence des textes masqués (sr-only, en absolu) des graphiques. */
+  position: relative;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.finance-intro,
+.finance-muted {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.finance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.finance-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.finance-showcase .finance-card h4 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.finance-wide {
+  grid-column: 1 / -1;
+}
+.finance-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.finance-filters,
+.finance-actions,
+.finance-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.finance-scores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 16px;
+}
+.finance-scores > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.finance-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 110px;
+  font-variant-numeric: tabular-nums;
+}
+.finance-share > :first-child {
+  flex: 1;
+}
+.finance-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.finance-panel {
+  min-width: 0;
+}
+@media (max-width: 520px) {
+  .finance-card {
+    padding: 16px;
+  }
+}

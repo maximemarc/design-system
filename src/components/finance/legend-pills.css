@@ -1,0 +1,30 @@
+/* Pastilles de légende chiffrées (LegendPills). */
+.ds-legend-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ds-legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--muted-surface);
+  font-size: 0.8125rem;
+}
+.ds-legend-pill strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ds-legend-pill-key {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}

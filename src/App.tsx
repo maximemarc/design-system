@@ -13,6 +13,7 @@ import {
   Heart,
   LayoutDashboard,
   LayoutGrid,
+  TrendingUp,
   Menu,
   Moon,
   Palette,
@@ -27,6 +28,7 @@ import {
 import Showcase from '@/components/Showcase';
 import DashboardShowcase from '@/components/DashboardShowcase';
 import CelebrationShowcase from '@/components/CelebrationShowcase';
+import FinanceShowcase from '@/components/FinanceShowcase';
 import ThemeLibrary from '@/components/ThemeLibrary';
 import LabExamples from '@/components/lab/LabExamples';
 import ComponentLab from '@/components/lab/ComponentLab';
@@ -58,6 +60,7 @@ const pages = [
   { name: 'Composants', icon: Component },
   { name: 'Tableau de bord', icon: LayoutGrid },
   { name: 'Célébration', icon: Heart },
+  { name: 'Finance', icon: TrendingUp },
   { name: 'Fondations', icon: Palette },
   { name: 'Thèmes', icon: Sparkles },
   { name: 'Animations', icon: Zap },
@@ -467,6 +470,7 @@ function App() {
               )}
               {page === 'Tableau de bord' && <DashboardShowcase notify={notify} />}
               {page === 'Célébration' && <CelebrationShowcase notify={notify} dark={dark} />}
+              {page === 'Finance' && <FinanceShowcase />}
               {page === 'Thèmes' && (
                 <ThemeLibrary
                   current={theme}

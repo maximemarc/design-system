@@ -1,0 +1,90 @@
+/* Contrôle segmenté (SegmentedControl, PeriodSelector) : un seul rendu pour ses trois variantes. */
+.segmented-control {
+  display: inline-flex;
+  max-width: 100%;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.75);
+  background: var(--muted-surface);
+  /* S'il ne tient pas, il défile dans son cadre : la page, jamais. */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.segmented-control.is-block {
+  display: flex;
+  width: 100%;
+}
+.segmented-control.is-block .segmented-control-option {
+  flex: 1 1 0;
+}
+.segmented-control-option {
+  flex: 0 0 auto;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: calc(var(--radius) * 0.5);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 100ms var(--ease-out),
+    background-color var(--motion-duration) var(--ease-out),
+    color var(--motion-duration) var(--ease-out);
+}
+.segmented-control-small .segmented-control-option {
+  min-height: 32px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.segmented-control-option:hover {
+  color: var(--text);
+}
+/* Retour à l'appui, comme `.segmented` du cœur. */
+.segmented-control-option:active:not([aria-pressed='true'], [aria-checked='true'], [aria-selected='true']) {
+  transform: scale(0.95);
+}
+.segmented-control-option[aria-pressed='true'],
+.segmented-control-option[aria-checked='true'],
+.segmented-control-option[aria-selected='true'] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px #0000001f;
+}
+.segmented-control-option:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -2px;
+}
+/* Écran tactile : cibles de 44 px. */
+@media (pointer: coarse) {
+  .segmented-control .segmented-control-option {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+/* Téléphone : toute la largeur, segments étirés à parts égales sans descendre sous leur texte. */
+@media (max-width: 520px) {
+  .segmented-control {
+    display: flex;
+    width: 100%;
+  }
+  .segmented-control .segmented-control-option {
+    flex: 1 0 auto;
+    min-height: 44px;
+    padding-inline: 10px;
+  }
+}
+@media (forced-colors: active) {
+  .segmented-control-option[aria-pressed='true'],
+  .segmented-control-option[aria-checked='true'],
+  .segmented-control-option[aria-selected='true'] {
+    outline: 2px solid CanvasText;
+  }
+}

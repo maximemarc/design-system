@@ -18,8 +18,8 @@ Contenu (`src/lib/index.ts`) : jetons de thème clair et sombre, composants de
 base (`Button`, `Badge`, `Switch`, `Modal`…), primitives (`Checkbox`,
 `Breadcrumb`, `Spinner`, `EmptyState`…), superpositions, kit de tableau de bord
 (`Tile`, `StatTile`, `TabBar`, `Callout`…), notifications, composants du labo
-(`Accordion`, `Stepper`, `Timeline`, `Tooltip`, `Drawer`, `CommandPalette`…), kit
-**Célébration** (voir plus bas), `designSystemStyle()` et `designSystemClassName()`.
+(`Accordion`, `Stepper`, `Timeline`, `Tooltip`, `Drawer`, `CommandPalette`…), kits
+**Célébration** et **Finance** (voir plus bas), `designSystemStyle()` et `designSystemClassName()`.
 
 ```bash
 # .npmrc du projet consommateur
@@ -287,6 +287,131 @@ Revue selon la grille de design engineering d'Emil Kowalski :
   la barre latérale en `scaleY`, et mouvement réduit dans `primitives.css`, `lab.css` et
   `workflow.css` : fondus, et indicateurs de chargement qui pulsent en opacité au lieu de
   rebondir.
+
+## Kit Finance (2.4.0)
+
+Repris de l'application Patrimoine (`src/components/ds/`), pour les tableaux de bord
+financiers : graphiques en SVG, chiffres clés, contrôles. Props seules, textes français par
+défaut (surchargeables), jetons du thème uniquement, utilisables au clavier ; chaque graphique
+porte un tableau de ses données pour les lecteurs d'écran. Page « Finance » de la vitrine.
+
+```tsx
+import '@maximemarc/design-system/design-system.css';
+import { ChartHeader, DeltaBadge, LineChart, PeriodSelector } from '@maximemarc/design-system';
+
+const euros = (v: number) => v.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+
+<ChartHeader
+  titre={<h2>Patrimoine net</h2>}
+  actions={
+    <PeriodSelector
+      options={[
+        { value: '1M', label: '1M', description: '1 mois' },
+        { value: '1A', label: '1A', description: '1 an' },
+      ]}
+      value={periode}
+      onChange={setPeriode}
+    />
+  }
+  valeur={euros(47120)}
+  variation={<DeltaBadge montant={5920} relative={0.1437} format={euros} />}
+  libelleVariation="depuis janvier 2026"
+/>;
+<LineChart
+  titre="Évolution du patrimoine net"
+  abscisses={[
+    { court: 'nov.', long: 'novembre 2026' },
+    { court: 'déc.', long: 'décembre 2026' },
+  ]}
+  series={[{ cle: 'net', label: 'Patrimoine net', valeurs: [46350, 47120], aire: true }]}
+  format={euros}
+/>;
+```
+
+| Composant                                                                                         | Rôle                                                                                                                                             |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `LineChart`                                                                                       | courbes sur un axe : aire, bande min/max, repère vertical, pointillés (projection), aires empilées (`empile`), sélection d'une abscisse, clavier |
+| `StackedColumnChart`                                                                              | colonnes empilées (cinq séries puis « Autres »), infobulle à la souris et au clavier                                                             |
+| `Sankey`                                                                                          | flux de gauche à droite, rubans proportionnels, flèches pour parcourir, défile dans son cadre sur petit écran                                    |
+| `CalendarHeatmap`                                                                                 | mois en calendrier, intensité par jour, flèches jour/semaine                                                                                     |
+| `Sparkline`                                                                                       | mini-courbe d'une ligne de tableau ou d'une carte                                                                                                |
+| `BarList`, `ShareBar`                                                                             | liste à barres de répartition (filtrable, liens possibles) ; barre de part seule                                                                 |
+| `TargetBar`                                                                                       | réalisé contre un repère (budgets), dépassement écrit en clair                                                                                   |
+| `ScoreRing`                                                                                       | anneau de note (6/10)                                                                                                                            |
+| `ChartHeader`                                                                                     | en-tête de graphique : titre, commandes, grande valeur, variation, date                                                                          |
+| `DeltaBadge`                                                                                      | variation signée + pourcentage, flèche et signe (jamais la couleur seule), `inverse` pour les dettes                                             |
+| `KeyFigures`                                                                                      | grille de chiffres clés                                                                                                                          |
+| `LegendPills`                                                                                     | légende en pastilles chiffrées                                                                                                                   |
+| `GoalCard`, `DifficultyBadge`                                                                     | carte d'objectif (progression, détails) ; pastille de difficulté (icône + mot)                                                                   |
+| `DeadlineTimeline`                                                                                | frise d'échéances numérotées                                                                                                                     |
+| `DataTable`                                                                                       | tableau triable, groupes avec résumé, ligne de total ; cartes sous 520 px                                                                        |
+| `FilterMenu`                                                                                      | filtre en pastille (« + Type ») à cases à cocher                                                                                                 |
+| `SegmentedControl`, `PeriodSelector`                                                              | contrôle segmenté (bascule, radio ou onglets) ; préréglage « Période » compact                                                                   |
+| `DateRangeNavigator`                                                                              | précédent / suivant autour de la plage, raccourcis, dates libres                                                                                 |
+| `TotalTabs`                                                                                       | onglets avec leur total (« Entrées 3 950 € »)                                                                                                    |
+| `NumberField`, `SplitSlider`                                                                      | champ numérique à unité, − / +, aide ⓘ ; curseur de répartition entre deux postes                                                                |
+| `IconPicker`                                                                                      | choix d'une icône (boutons radio)                                                                                                                |
+| `ActionToastViewport`, `useActionToasts`                                                          | notifications avec action (« Annuler »), au gabarit de `ToastViewport`                                                                           |
+| `exportSvg`, `exportPng`, `backgroundOf`                                                          | export d'un graphique SVG (fond du thème compris)                                                                                                |
+| `lireNombre`, `couleursEmpilees`, `segmentTabId`, `segmentPanelId`, `libellesDifficulteParDefaut` | aides : lecture d'un nombre saisi en français, ordre des couleurs, ids d'onglets, libellés par défaut                                            |
+
+**Jetons.** `--chart-4` (bleu, `#1f7fc4` clair / `#3d97d9` sombre) et `--chart-5` (vert d'eau,
+`#0f9a7a` / `#1fae8a`) rejoignent `tokens.css`. Palette `--chart-1..5` validée avec le script du
+skill dataviz : paires voisines, toutes les vérifications passent en clair (sur `#ffffff`) et en
+sombre (sur `#1d2420`) ; seul avertissement, l'ambre `--chart-3` à 2,2:1 sur blanc, compensé par les
+légendes et les tableaux. En revanche, comparées **deux à deux**, certaines paires non voisines se
+confondent (vert d'eau et rose en deutéranopie) : réservez `--chart-4` et `--chart-5` aux séries
+**ordonnées** (colonnes ou aires empilées, toujours légendées), pas à des courbes libres ; une courbe
+s'arrête à trois séries.
+
+**`DeltaBadge`** : l'encre est tirée de 20 % vers `--text` ; `--success` seul tombait à 4,0:1 sur sa
+pastille teintée posée sur `--muted-surface` (clair). Mesuré sur `--surface`, `--bg` et
+`--muted-surface` : vert 4,9:1 et rouge 5,9:1 au moins en clair, 5,9:1 au moins en sombre.
+
+**`.sr-only`** est maintenant défini par le paquet (`core.css`) : les tableaux masqués des graphiques
+du kit Célébration et du kit Finance s'affichaient dans une application sans Tailwind.
+
+### Migration depuis Patrimoine (`src/components/ds/`)
+
+- Imports : `@/components/ds/<Nom>` devient `@maximemarc/design-system` ; les feuilles par
+  composant disparaissent (tout est dans `design-system.css`), de même que les jetons `--chart-4` et
+  `--chart-5` posés par `stackedColumnChart.css`. Le paquet n'a pas de `'use client'` : n'importez ces
+  composants que depuis des composants client.
+- Toutes les API sont identiques (noms d'export, props, classes CSS), **sauf le contrôle segmenté**,
+  fusionné en un seul `SegmentedControl` :
+
+| Lot 1 (`PeriodSelector.tsx`)                | 2.4.0                                     |
+| ------------------------------------------- | ----------------------------------------- |
+| `libelle`                                   | `label`                                   |
+| `valeur`                                    | `value`                                   |
+| `onChange`                                  | `onChange` (inchangé)                     |
+| `options: { valeur, label, description? }`  | `options: { value, label, description? }` |
+| `className`                                 | `className` (inchangé)                    |
+| boutons `aria-pressed` dans un `role=group` | `variant="toggle"` (défaut)               |
+| rendu compact (32 px)                       | `size="small"`                            |
+
+| Lot 3 (`SegmentedControl.tsx`)                                                       | 2.4.0                                                   |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| `label`, `options: { value, label }`, `value`, `onChange`, `idBase`, `block`, `size` | inchangés                                               |
+| `variant` absent (radio par défaut)                                                  | `variant="radio"` à écrire (le défaut devient `toggle`) |
+| `variant="tabs"`                                                                     | inchangé                                                |
+| `segmentTabId`, `segmentPanelId`                                                     | inchangés (acceptent aussi un nombre)                   |
+
+- `PeriodSelector` reste le préréglage : nouvelle API ci-dessus, `label` vaut « Période » et `size`
+  `small` par défaut.
+- `DateRangeNavigator` : ses `raccourcis` prennent le nouveau `SegmentedOption`, donc `value` au
+  lieu de `valeur` (`{ value: '1M', label: '1M', description: '1 mois' }`). Ses autres props ne
+  changent pas.
+- Classe CSS : `.segmented-control` et `.segmented-control-option` (celles du lot 1) ; `.ds-segmented`
+  du lot 3 disparaît.
+
+**Doublons connus**, laissés en place : `BarList` et `ShareBar` recoupent `ProgressBar` (barre de
+progression du labo) ; `TargetBar` aussi ; `ActionToastViewport`/`useActionToasts` étendent
+`ToastViewport`/`useToasts` d'une action ; `TextField` (Célébration) et `NumberField` partagent la
+classe `.text-field` ; la classe `.segmented` du cœur (sans composant) fait le même travail que
+`SegmentedControl` ; `DeadlineTimeline` recoupe `Timeline`. La vitrine avait sa propre classe
+`.data-table` (démonstration de tableau), renommée `.showcase-data-table` pour laisser la place au
+`DataTable` du kit.
 
 ## Migration depuis `@maximemarc/forma` (2.0.0)
 

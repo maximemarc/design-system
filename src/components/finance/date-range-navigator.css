@@ -1,0 +1,108 @@
+/* DateRangeNavigator : flèches et plage, raccourcis, dates libres. */
+.date-range-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.date-range-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.date-range-nav-arrows {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.date-range-nav-arrow {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.date-range-nav-arrow:hover {
+  background: var(--muted-surface);
+}
+.date-range-nav-arrow:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+.date-range-nav-label {
+  margin: 0;
+  padding-inline: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.date-range-nav-custom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+}
+.date-range-nav-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8125rem;
+}
+.date-range-nav-field label {
+  color: var(--muted);
+  font-weight: 600;
+}
+.date-range-nav-field input {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-control);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  color-scheme: inherit;
+}
+.date-range-nav-field input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.date-range-nav-field input:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 1px;
+}
+.date-range-nav-error {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.8125rem;
+}
+@media (pointer: coarse), (max-width: 520px) {
+  .date-range-nav-arrow {
+    width: 44px;
+    height: 44px;
+  }
+  .date-range-nav-field input {
+    min-height: 44px;
+  }
+  .date-range-nav-arrows {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+/* Raccourcis de longueurs inégales (« 1M », « Personnalisé ») : largeur selon le texte. */
+@media (max-width: 520px) {
+  .date-range-nav .segmented-control-option {
+    flex: 1 1 auto;
+    padding-inline: 8px;
+  }
+}

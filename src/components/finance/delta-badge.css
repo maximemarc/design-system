@@ -1,0 +1,43 @@
+/* Pastille de variation : la couleur double le signe et la flèche, elle ne les remplace jamais. */
+.delta-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.delta-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+.delta-badge-pill [aria-hidden='true'] {
+  font-size: 0.625rem;
+}
+/* Encre tirée de 20 % vers --text : --success seul tombait à 4,0:1 sur sa pastille teintée posée sur
+   --muted-surface (clair). Mesuré sur --surface, --bg et --muted-surface : 4,9:1 au moins en clair
+   (vert), 5,9:1 (rouge) ; 5,9:1 au moins en sombre. */
+.delta-badge.is-bon {
+  color: color-mix(in srgb, var(--success) 80%, var(--text));
+}
+.delta-badge.is-bon .delta-badge-pill {
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+}
+.delta-badge.is-mauvais {
+  color: color-mix(in srgb, var(--danger) 80%, var(--text));
+}
+.delta-badge.is-mauvais .delta-badge-pill {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+}
+.delta-badge.is-neutre {
+  color: var(--muted);
+}
+.delta-badge.is-neutre .delta-badge-pill {
+  background: var(--muted-surface);
+}

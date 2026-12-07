@@ -123,3 +123,5 @@ export {
 } from '../components/lab/workflow';
 
 export * from '../components/celebration';
+
+export * from '../components/finance';

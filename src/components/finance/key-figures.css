@@ -1,0 +1,55 @@
+/* Chiffres clés : cases sur fond discret, valeurs en chiffres tabulaires. */
+.key-figures {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+.key-figures-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.key-figures-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.key-figures-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.key-figures div {
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--muted-surface);
+}
+.key-figures dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.key-figures dd {
+  margin: 4px 0 0;
+  font-size: 1.125rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.key-figures .is-principal dd {
+  font-size: 1.375rem;
+}
+.key-figures small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+@media (max-width: 900px) {
+  .key-figures-3,
+  .key-figures-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .key-figures-2,
+  .key-figures-3,
+  .key-figures-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

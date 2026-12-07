@@ -40,29 +40,29 @@
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 0.65);
 }
-.data-table table {
+.showcase-data-table table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
   min-width: 470px;
   font-size: 0.6875rem;
 }
-.data-table th {
+.showcase-data-table th {
   background: var(--muted-surface);
   font-weight: 500;
   color: var(--muted);
 }
-.data-table th,
-.data-table td {
+.showcase-data-table th,
+.showcase-data-table td {
   padding: 14px 16px;
   border-bottom: 1px solid var(--border);
 }
-.data-table th:first-child,
-.data-table td:first-child {
+.showcase-data-table th:first-child,
+.showcase-data-table td:first-child {
   width: 42px;
   padding-right: 0;
 }
-.data-table th button {
+.showcase-data-table th button {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -72,11 +72,11 @@
   font: inherit;
   color: inherit;
 }
-.data-table tr:last-child td {
+.showcase-data-table tr:last-child td {
   border-bottom: 0;
 }
-.data-table tbody tr:hover,
-.data-table tr[data-selected='true'] {
+.showcase-data-table tbody tr:hover,
+.showcase-data-table tr[data-selected='true'] {
   background: var(--soft-accent);
 }
 .table-checkbox {
