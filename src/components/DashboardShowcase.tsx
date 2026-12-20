@@ -10,9 +10,12 @@ import {
   HardDrive,
   House,
   KeyRound,
+  Landmark,
+  PiggyBank,
   Search,
   Smartphone,
   Star,
+  Wallet,
   type LucideIcon,
 } from 'lucide-react';
 import { Badge, Button } from '@/components/ui';
@@ -33,6 +36,7 @@ import {
   UserChip,
   type ServiceStatus,
 } from '@/components/dashboard';
+import { DeltaBadge } from '@/components/finance';
 import { HealthTile, NetworkTile, type NetworkState } from '@/components/portal';
 import { type Notify } from '@/components/useToasts';
 import '@/components/dashboard-showcase.css';
@@ -141,6 +145,9 @@ const services: DemoService[] = [
     auth: 'SSO admins',
   },
 ];
+
+const euros = (valeur: number) =>
+  valeur.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 
 const segment = <T extends string>(value: T, current: T, onPick: (value: T) => void, label: string) => (
   <button
@@ -343,6 +350,42 @@ export default function DashboardShowcase({ notify }: { notify: Notify }) {
           caption="latence moyenne (exemple)"
           state={statState('metriques')}
           lockedCaption="VPN requis"
+        />
+      </BentoGrid>
+
+      {/* Tendance (2.5.0) : courbe, variation écrite et note ; `inverse` quand une hausse est mauvaise. */}
+      <BentoGrid compact>
+        <StatTile
+          label="Patrimoine net"
+          icon={Wallet}
+          value={euros(47120)}
+          courbe={[41200, 42100, 41800, 43900, 45300, 46350, 47120]}
+          libelleCourbe={`Sur 7 mois : de ${euros(41200)} à ${euros(47120)}`}
+          variation={<DeltaBadge montant={770} relative={770 / 46350} format={euros} />}
+          libelleVariation="depuis novembre"
+          span={4}
+        />
+        <StatTile
+          label="Dettes"
+          icon={Landmark}
+          value={euros(18450)}
+          courbe={[16200, 16900, 17100, null, 17800, 18100, 18450]}
+          libelleCourbe={`Sur 7 mois : de ${euros(16200)} à ${euros(18450)}`}
+          inverse
+          variation={<DeltaBadge montant={350} relative={350 / 18100} format={euros} inverse />}
+          libelleVariation="depuis novembre"
+          note="Mois de septembre non relevé (exemple)"
+          span={4}
+        />
+        <StatTile
+          label="Épargne du mois"
+          icon={PiggyBank}
+          value={euros(380)}
+          courbe={[620, 540, 410, 450, 380, 380]}
+          variation={<DeltaBadge montant={0} relative={0} format={euros} />}
+          libelleVariation="comme en novembre"
+          note="Courbe décorative : pas de libellé (exemple)"
+          span={4}
         />
       </BentoGrid>
 

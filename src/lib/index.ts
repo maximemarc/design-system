@@ -81,6 +81,7 @@ export {
   UserChip,
   isNoteworthy,
   monogram,
+  sensDe,
   statusLabels,
   statusTones,
   type AppIconSize,
@@ -89,6 +90,7 @@ export {
   type ServiceRowProps,
   type ServiceStatus,
   type StatTileState,
+  type StatTileTrend,
   type TabBarItem,
   type TileTone,
 } from '../components/dashboard';

@@ -29,3 +29,13 @@ export function monogram(label: string) {
 }
 
 export type BentoSpan = 3 | 4 | 5 | 6 | 8 | 12;
+
+/** Sens d'une série, et teinte de sa courbe. */
+export type StatTileTrend = 'hausse' | 'baisse' | 'neutre';
+
+/** Sens d'une série : dernière valeur connue contre la première (trous ignorés). */
+export function sensDe(valeurs: (number | null)[]): StatTileTrend {
+  const connues = valeurs.filter((valeur): valeur is number => valeur !== null);
+  if (connues.length < 2 || connues[connues.length - 1] === connues[0]) return 'neutre';
+  return connues[connues.length - 1] > connues[0] ? 'hausse' : 'baisse';
+}
