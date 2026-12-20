@@ -420,6 +420,60 @@ classe `.text-field` ; la classe `.segmented` du cœur (sans composant) fait le 
   a le focus. Un champ ou un bouton placé dans une tuile garde son propre
   indicateur, sans second contour autour de la tuile.
 
+## Tendance des `StatTile` (2.5.0)
+
+`StatTile` sait afficher une tendance, pour remplacer le composant local `Indicateur` de
+Patrimoine. Les props existantes ne changent pas ; les nouvelles sont facultatives et ne
+s'affichent qu'à l'état `ok` (chargement, hors ligne et accès restreint restent inchangés).
+Section « Tendance » de la page Tableau de bord de la vitrine.
+
+```tsx
+import { DeltaBadge, StatTile } from '@maximemarc/design-system';
+
+<StatTile
+  label="Dettes"
+  icon={Landmark}
+  value={euros(18450)}
+  courbe={[16200, 16900, 17100, null, 17800, 18100, 18450]}
+  libelleCourbe="Sur 7 mois : de 16 200 € à 18 450 €"
+  inverse
+  variation={<DeltaBadge montant={350} relative={0.019} format={euros} inverse />}
+  libelleVariation="depuis novembre"
+  note="Mois de septembre non relevé"
+  span={4}
+/>;
+```
+
+| Prop               | Type                 | Rôle                                                                                              |
+| ------------------ | -------------------- | ------------------------------------------------------------------------------------------------- |
+| `courbe`           | `(number \| null)[]` | série de la `Sparkline` à droite de la valeur ; `null` coupe la courbe, moins de 2 valeurs : rien |
+| `libelleCourbe`    | `string`             | nom accessible de la courbe (début, fin) ; absent, la courbe est décorative                       |
+| `inverse`          | `boolean`            | une hausse est mauvaise (dettes, dépenses) : la courbe prend la teinte opposée                    |
+| `variation`        | `ReactNode`          | pastille de variation, en pratique un `DeltaBadge` (lui passer le même `inverse`)                 |
+| `libelleVariation` | `string`             | ce à quoi la variation se compare (« depuis novembre »)                                           |
+| `note`             | `ReactNode`          | note libre sous la variation                                                                      |
+
+- La teinte de la courbe (hausse, baisse, neutre) vient de `sensDe(courbe)`, exporté : dernière
+  valeur connue contre la première, trous ignorés. Elle ne porte jamais seule l'information :
+  la variation reste écrite (signe, flèche et pourcentage du `DeltaBadge`).
+- `inverse` ne s'applique qu'à la courbe : `variation` est un nœud libre, c'est au `DeltaBadge`
+  de recevoir son propre `inverse`.
+- Jetons seulement (`--muted` pour le libellé et la note, `--success`/`--danger` via `Sparkline`
+  et `DeltaBadge`), donc clair et sombre sans règle dédiée. Si la tuile est trop étroite pour la
+  valeur et la courbe, la courbe passe sous la valeur.
+- Classes ajoutées : `.stat-tile-figure`, `.stat-tile-sparkline`, `.stat-tile-delta`,
+  `.stat-tile-delta-label`, `.stat-tile-note`. Le paragraphe `.stat-tile-caption` n'est plus
+  rendu quand la légende est vide.
+
+### Migration depuis `Indicateur` (Patrimoine)
+
+`<Indicateur label icon valeur … />` devient `<StatTile label icon value … />` : seule `valeur`
+change de nom (`value`), les autres props (`courbe`, `libelleCourbe`, `inverse`, `variation`,
+`libelleVariation`, `note`, `span`) sont reprises telles quelles, et `sensDe` s'importe du paquet.
+L'icône passe par `AppIcon` (pastille du kit tableau de bord) au lieu de la pastille locale
+`.indicateur-icone`, et la valeur suit `.stat-tile-value` (1,75rem au lieu de 1,625rem). Les règles
+`.indicateur*` de `app.css` peuvent alors disparaître.
+
 ## Migration depuis `@maximemarc/forma` (2.0.0)
 
 Le design system s'appelait **forma.** jusqu'à la 1.4.1 (dépôt `Design-System-react`,

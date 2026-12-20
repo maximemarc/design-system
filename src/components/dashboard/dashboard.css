@@ -464,6 +464,40 @@ a.launcher-item:hover .app-icon {
   font-size: 0.8125rem;
   color: var(--muted);
 }
+/* Tendance (2.5.0) : courbe à droite de la valeur, variation écrite dessous, note libre.
+   Couleurs du thème seulement (Sparkline et DeltaBadge portent leurs teintes clair/sombre). */
+/* Tuile trop étroite pour les deux (valeur longue, colonne de 375 px) : la courbe passe dessous. */
+.stat-tile-figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.stat-tile-figure .stat-tile-value {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.stat-tile-sparkline {
+  margin-bottom: 4px;
+}
+.stat-tile-delta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 8px;
+}
+.stat-tile-delta-label,
+.stat-tile-note {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.stat-tile-note {
+  margin-top: 6px;
+}
 
 /* ---------- Skeleton ---------- */
 .skeleton {

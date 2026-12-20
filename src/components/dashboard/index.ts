@@ -13,8 +13,10 @@ export { TabBar, type TabBarItem } from './TabBar';
 export {
   isNoteworthy,
   monogram,
+  sensDe,
   statusLabels,
   statusTones,
   type BentoSpan,
   type ServiceStatus,
+  type StatTileTrend,
 } from './types';
