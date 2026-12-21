@@ -474,6 +474,13 @@ L'icône passe par `AppIcon` (pastille du kit tableau de bord) au lieu de la pas
 `.indicateur-icone`, et la valeur suit `.stat-tile-value` (1,75rem au lieu de 1,625rem). Les règles
 `.indicateur*` de `app.css` peuvent alors disparaître.
 
+## Correctif de centrage d'`AlertDialog` (2.5.1)
+
+- `AlertDialog` s'ouvre de nouveau au centre de l'écran : la préflight de Tailwind
+  (`margin: 0`) annulait le centrage natif du `<dialog>` modal, qui se collait en haut
+  à gauche. La boîte reprend `margin: auto` et, comme `Modal`, ne dépasse plus la
+  hauteur de l'écran (défilement interne au-delà).
+
 ## Migration depuis `@maximemarc/forma` (2.0.0)
 
 Le design system s'appelait **forma.** jusqu'à la 1.4.1 (dépôt `Design-System-react`,
