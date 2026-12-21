@@ -332,7 +332,11 @@
 
 /* ─── Dialogue de confirmation ─── */
 .ov-alert {
+  /* La préflight Tailwind met margin: 0 : on rend au <dialog> modal son centrage natif. */
+  margin: auto;
   width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
   padding: 22px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
