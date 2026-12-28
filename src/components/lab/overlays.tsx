@@ -521,17 +521,18 @@ export function AlertDialog({
         </div>
       )}
       <div className="ov-alert-actions">
-        <Button ref={cancelRef} variant="secondary" size="small" disabled={pending} onClick={onClose}>
+        <Button ref={cancelRef} variant="ghost" size="small" disabled={pending} onClick={onClose}>
           {cancelLabel}
         </Button>
         <Button
           size="small"
           className={`ov-alert-confirm tone-${tone}`}
           disabled={blocked}
-          aria-busy={pending || undefined}
+          pending={pending}
+          pendingLabel="Patientez…"
           onClick={() => void confirm()}
         >
-          {pending ? 'Patientez…' : confirmLabel}
+          {confirmLabel}
         </Button>
       </div>
     </dialog>

@@ -279,7 +279,7 @@ export function FileManagerTemplate({ notify }: { notify: Notify }) {
       <div className="tpl-w-file">
         <div className="tpl-w-file-meta">
           <div className="lab-row">
-            <Badge tone="accent">{extension.toUpperCase()}</Badge>
+            <Badge>{extension.toUpperCase()}</Badge>
             {extension === 'tsx' && <Badge>React</Badge>}
             {node.meta && <Badge>{node.meta}</Badge>}
           </div>
@@ -642,7 +642,7 @@ export function ActivityFeedTemplate({ notify }: { notify: Notify }) {
           <div className="tpl-w-feed-head">
             <Clock size={14} aria-hidden="true" />
             <strong id="tpl-w-feed-title">Activité récente</strong>
-            <Badge tone="accent">{activity.length} événements</Badge>
+            <Badge>{activity.length} événements</Badge>
           </div>
           <div className="tpl-w-filters" role="group" aria-label="Filtrer par état">
             {filters.map(option => {

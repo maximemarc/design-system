@@ -9,10 +9,8 @@ import {
   type ReactNode,
 } from 'react';
 import {
-  Activity,
   ArrowRight,
   Bell,
-  Blocks,
   Bookmark,
   ChartNoAxesCombined,
   Check,
@@ -23,24 +21,18 @@ import {
   Download,
   Eye,
   FileText,
-  FlaskConical,
   Globe,
   Layers,
-  Leaf,
   Lightbulb,
   Mail,
   MessageSquareText,
   Newspaper,
-  Orbit,
-  Palette,
   Rocket,
   Send,
   ShieldCheck,
   Sparkles,
-  Sun,
   Table2,
   Target,
-  ThumbsUp,
   TrendingDown,
   TrendingUp,
   Users,
@@ -53,9 +45,9 @@ import { createId } from '@/components/createId';
 import { Callout } from '@/components/dashboard';
 import { NumberTicker, SpotlightCard } from '@/components/lab/display';
 import { ProgressBar, ScrollProgress } from '@/components/lab/primitives';
+import { LikeButton } from '@/components/micro';
 import { CodeBlock } from '@/components/lab/tools';
 import { Tooltip } from '@/components/lab/disclosure';
-import { Marquee } from '@/components/lab/backgrounds';
 import { TextGradient } from '@/components/lab/textEffects';
 
 const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
@@ -69,17 +61,6 @@ const formatChange = (change: number) =>
 type Tone = 'accent' | 'success' | 'warning' | 'danger';
 
 /* Noms et marques inventés pour la démonstration. */
-const saasLogos: { name: string; icon: LucideIcon }[] = [
-  { name: 'Nébuleuse', icon: Orbit },
-  { name: 'Brique & Code', icon: Blocks },
-  { name: 'Atelier Coloris', icon: Palette },
-  { name: 'Datafjord', icon: Database },
-  { name: 'Héliotrope', icon: Sun },
-  { name: 'Quartzine', icon: Activity },
-  { name: 'Granit Labs', icon: FlaskConical },
-  { name: 'Ébène Studio', icon: Leaf },
-];
-
 const saasFeatures: { icon: LucideIcon; title: string; description: string; tone: Tone }[] = [
   {
     icon: Zap,
@@ -96,7 +77,7 @@ const saasFeatures: { icon: LucideIcon; title: string; description: string; tone
   {
     icon: Globe,
     title: 'Portée mondiale',
-    description: 'Plus de 30 régions, bascule automatique et 99,99 % de disponibilité garantie.',
+    description: 'Vos utilisateurs sont servis depuis la région la plus proche d’eux.',
     tone: 'accent',
   },
   {
@@ -108,7 +89,7 @@ const saasFeatures: { icon: LucideIcon; title: string; description: string; tone
   {
     icon: Database,
     title: 'Toutes vos données',
-    description: 'Bases SQL, stockage objet et plus de 150 connecteurs branchés en quelques minutes.',
+    description: 'Branchez vos bases SQL et votre stockage sans quitter la page.',
     tone: 'danger',
   },
   {
@@ -178,7 +159,7 @@ export function SaasLandingTemplate({ notify }: { notify: Notify }) {
       </div>
 
       <header className="tpl-p-hero">
-        <Badge tone="accent">
+        <Badge>
           <Sparkles size={12} aria-hidden="true" />
           Nouveau : assistant IA en bêta
         </Badge>
@@ -186,10 +167,7 @@ export function SaasLandingTemplate({ notify }: { notify: Notify }) {
           Construisez <TextGradient>plus vite</TextGradient>, livrez en toute{' '}
           <TextGradient>confiance</TextGradient>.
         </h3>
-        <p>
-          La plateforme fictive adoptée par plus de 12 000 équipes pour concevoir, déployer et faire grandir
-          leurs applications.
-        </p>
+        <p>Vous poussez votre code, il est en ligne. Votre équipe garde ses soirées.</p>
         <div className="lab-row">
           <Button onClick={() => notify('Compte de démonstration : aucune inscription n’est enregistrée.')}>
             Commencer gratuitement
@@ -205,18 +183,6 @@ export function SaasLandingTemplate({ notify }: { notify: Notify }) {
         </div>
         <p className="tpl-p-muted">Sans carte bancaire · Offre gratuite sans limite de durée</p>
       </header>
-
-      <div className="tpl-p-logos">
-        <p>Ils nous font confiance</p>
-        <Marquee label="Clients de référence (noms fictifs)" speed={30} gap={32}>
-          {saasLogos.map(({ name, icon: Icon }) => (
-            <span key={name} className="tpl-p-logo">
-              <Icon size={16} aria-hidden="true" />
-              {name}
-            </span>
-          ))}
-        </Marquee>
-      </div>
 
       <section className="tpl-p-section" aria-labelledby={featuresId}>
         <h4 id={featuresId}>Tout ce qu’il faut pour livrer</h4>
@@ -261,12 +227,12 @@ export function SaasLandingTemplate({ notify }: { notify: Notify }) {
               plan.monthly === 0
                 ? 'Gratuit, sans limite de durée'
                 : annual
-                  ? `soit ${euro.format(perMonth * 12)} HT facturés une fois par an`
+                  ? `${euro.format(perMonth * 12)} HT par an : vous économisez ${euro.format((plan.monthly - perMonth) * 12)}`
                   : 'Sans engagement, résiliable à tout moment';
             return (
               <li key={plan.id} className={`tpl-p-plan ${plan.highlight ? 'is-highlight' : ''}`}>
                 <div className="tpl-p-plan-head">
-                  {plan.highlight && <Badge tone="accent">Le plus choisi</Badge>}
+                  {plan.highlight && <Badge>Recommandé pour une équipe</Badge>}
                   <h5>{plan.name}</h5>
                   <p className="tpl-p-muted">{plan.description}</p>
                 </div>
@@ -678,9 +644,7 @@ export function AnalyticsTemplate({ notify }: { notify: Notify }) {
 
       <section className="tpl-p-panel" aria-labelledby={activityId}>
         <div className="tpl-p-section-head">
-          <h4 id={activityId}>
-            Activité récente {unread > 0 && <Badge tone="accent">{unread} non lue(s)</Badge>}
-          </h4>
+          <h4 id={activityId}>Activité récente {unread > 0 && <Badge>{unread} non lue(s)</Badge>}</h4>
           <Button
             variant="ghost"
             size="small"
@@ -901,9 +865,7 @@ export function BlogArticleTemplate({ notify }: { notify: Notify }) {
       <header className="tpl-p-article-head">
         <div className="lab-row">
           {blogTags.map(tag => (
-            <Badge key={tag} tone="accent">
-              {tag}
-            </Badge>
+            <Badge key={tag}>{tag}</Badge>
           ))}
         </div>
         <h3 id={titleId}>Bâtir un design system prêt pour la production</h3>
@@ -1040,15 +1002,7 @@ export function BlogArticleTemplate({ notify }: { notify: Notify }) {
             </section>
 
             <div className="tpl-p-reactions">
-              <Button
-                variant="secondary"
-                className="tpl-p-toggle"
-                aria-pressed={liked}
-                onClick={() => setLiked(!liked)}
-              >
-                <ThumbsUp size={15} aria-hidden="true" />
-                Utile · {(241 + (liked ? 1 : 0)).toLocaleString('fr-FR')}
-              </Button>
+              <LikeButton liked={liked} onChange={setLiked} count={241 + (liked ? 1 : 0)} />
               <p className="tpl-p-muted">
                 <span>
                   <Eye size={13} aria-hidden="true" /> 12 400 lectures

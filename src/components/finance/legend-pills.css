@@ -2,7 +2,7 @@
 .ds-legend-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-8);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -10,13 +10,13 @@
 .ds-legend-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-5);
   max-width: 100%;
-  padding: 4px 10px;
+  padding: var(--space-5) var(--space-13);
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--muted-surface);
-  font-size: 0.8125rem;
+  font-size: var(--type-body);
 }
 .ds-legend-pill strong {
   font-variant-numeric: tabular-nums;

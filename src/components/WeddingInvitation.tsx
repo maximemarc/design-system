@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { CalendarPlus, CircleCheck, Heart, Mail, Search } from 'lucide-react';
+import { CalendarPlus, Check, CircleCheck, Heart, Mail, Search } from 'lucide-react';
 import { Badge, Button, Modal } from '@/components/ui';
+import { SuccessMoment } from '@/components/flow';
 import { type Notify } from '@/components/useToasts';
 import { type WeddingReply, type WeddingSettings } from '@/components/useWeddingSettings';
 import '@/components/wedding.css';
@@ -23,7 +24,7 @@ export default function WeddingInvitation({
   );
   const formatCalendarDate = (date: Date) =>
     `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}T${String(date.getHours()).padStart(2, '0')}${String(date.getMinutes()).padStart(2, '0')}00`;
-  const [dialog, setDialog] = useState<'invitation' | 'reply' | 'agenda' | 'resend' | null>(null);
+  const [dialog, setDialog] = useState<'invitation' | 'reply' | 'thanks' | 'agenda' | 'resend' | null>(null);
   const [name, setName] = useState(reply?.name ?? '');
   const [attending, setAttending] = useState(reply?.attending ?? true);
   const [guests, setGuests] = useState(reply?.attending ? reply.guests : 1);
@@ -63,6 +64,8 @@ export default function WeddingInvitation({
     URL.revokeObjectURL(url);
     notify('L’événement de démonstration a été téléchargé. Ouvrez-le dans votre agenda.');
   };
+  // Une fois la réponse donnée, l'étape suivante est l'agenda ; avant, c'est la réponse.
+  const currentStep = reply ? 2 : 1;
   const steps = [
     {
       title: 'Votre invitation',
@@ -96,11 +99,11 @@ export default function WeddingInvitation({
         </header>
         <ol className="invitation-steps">
           {steps.map(({ title, description, icon: Icon, dialog: type }, index) => (
-            <li key={title}>
+            <li key={title} aria-current={index === currentStep ? 'step' : undefined}>
               <button onClick={() => setDialog(type)}>
                 <span className="invitation-step-icon">
                   <Icon size={25} />
-                  <span>{index + 1}</span>
+                  <span>{index < currentStep ? <Check size={12} aria-label="Fait" /> : index + 1}</span>
                 </span>
                 <strong>{title}</strong>
                 <p>{description}</p>
@@ -126,6 +129,7 @@ export default function WeddingInvitation({
           <h3>Vous avez perdu votre invitation ?</h3>
           <p>Essayez le formulaire de rappel d’invitation, sans envoi réel.</p>
           <Button
+            variant="ghost"
             onClick={() => {
               setResendDone(false);
               setEmail('');
@@ -166,8 +170,7 @@ export default function WeddingInvitation({
             event.preventDefault();
             if (!name.trim()) return;
             setReply({ name: name.trim(), attending, guests: attending ? guests : 0 });
-            close();
-            notify('Votre réponse de démonstration est affichée. Aucune réponse réelle envoyée.');
+            setDialog('thanks');
           }}
         >
           <label htmlFor="wedding-guest-name">Votre prénom</label>
@@ -216,12 +219,41 @@ export default function WeddingInvitation({
             Cette réponse est conservée uniquement dans ce navigateur, sans envoi réel.
           </p>
           <div className="dialog-footer">
-            <Button variant="secondary" onClick={close}>
+            <Button variant="ghost" onClick={close}>
               Annuler
             </Button>
             <Button type="submit">Confirmer l’exemple</Button>
           </div>
         </form>
+      </Modal>
+      <Modal open={dialog === 'thanks'} onClose={close} title="Votre réponse">
+        <SuccessMoment
+          headingLevel={3}
+          icon={Heart}
+          title={reply?.attending ? `On a hâte de vous voir, ${reply.name} !` : 'Vous allez nous manquer.'}
+          description={
+            reply?.attending
+              ? `${reply.guests} personne${reply.guests > 1 ? 's' : ''} · ${eventLabel}. Réponse de démonstration, gardée dans ce navigateur.`
+              : 'Merci de nous avoir prévenus. Vous pouvez changer d’avis à tout moment.'
+          }
+          action={
+            reply?.attending ? (
+              <Button onClick={calendar}>
+                <CalendarPlus size={16} />
+                Ajouter à mon agenda
+              </Button>
+            ) : (
+              <Button onClick={close}>Fermer</Button>
+            )
+          }
+          secondaryAction={
+            reply?.attending && (
+              <Button variant="ghost" onClick={close}>
+                Fermer
+              </Button>
+            )
+          }
+        />
       </Modal>
       <Modal open={dialog === 'agenda'} onClose={close} title="Votre agenda">
         <p className="modal-copy">
@@ -244,19 +276,13 @@ export default function WeddingInvitation({
       </Modal>
       <Modal open={dialog === 'resend'} onClose={close} title="Retrouver votre invitation">
         {resendDone ? (
-          <>
-            <div className="wedding-recovery-success" role="status">
-              <CircleCheck size={32} />
-              <h3>Demande de démonstration terminée</h3>
-              <p>
-                Dans une application réelle, un lien serait envoyé si cette adresse correspond à une
-                invitation. Aucun e-mail n’a été envoyé ici.
-              </p>
-            </div>
-            <div className="dialog-footer">
-              <Button onClick={close}>Fermer</Button>
-            </div>
-          </>
+          <SuccessMoment
+            headingLevel={3}
+            icon={Mail}
+            title="Regardez votre boîte mail"
+            description="Dans une application réelle, un lien partirait si cette adresse correspond à une invitation. Aucun e-mail n’a été envoyé ici."
+            action={<Button onClick={close}>Fermer</Button>}
+          />
         ) : (
           <form
             className="dialog-form"
@@ -277,7 +303,7 @@ export default function WeddingInvitation({
               onChange={event => setEmail(event.target.value)}
             />
             <div className="dialog-footer">
-              <Button variant="secondary" onClick={close}>
+              <Button variant="ghost" onClick={close}>
                 Annuler
               </Button>
               <Button type="submit">Tester le rappel</Button>

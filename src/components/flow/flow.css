@@ -1,0 +1,245 @@
+/* Kit Parcours : barre d'actions, avancement par étapes, écran de réussite. */
+
+/* Barre d'actions --------------------------------------------------- */
+
+.action-bar {
+  display: grid;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.action-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+.action-bar-primary {
+  display: flex;
+  min-width: 0;
+}
+.action-bar-hint {
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* Téléphone : l'action principale prend la place restante, donc la plus grande cible, et la
+   barre peut rester en bas de l'écran, là où le pouce arrive. */
+@media (max-width: 600px) {
+  .action-bar-primary {
+    flex: 1;
+  }
+  .action-bar .button {
+    min-height: 48px;
+  }
+  .action-bar-primary > :is(.button, .success-pulse) {
+    flex: 1;
+    font-size: var(--type-body);
+  }
+  .action-bar-hint {
+    text-align: left;
+  }
+  .action-bar[data-sticky] {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    padding: var(--space-13) 0 calc(var(--space-13) + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  /* Le champ qui prend le focus ne doit pas se retrouver caché derrière la barre. */
+  html:has(.action-bar[data-sticky]) {
+    scroll-padding-bottom: calc(var(--space-89) + var(--space-13));
+  }
+}
+
+/* Avancement par étapes --------------------------------------------- */
+
+.modal .step-progress {
+  margin-top: var(--space-21);
+}
+.step-progress {
+  display: grid;
+  gap: var(--space-8);
+  min-width: 0;
+  font-size: var(--type-body);
+  color: var(--muted);
+}
+.step-progress-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-13);
+}
+.step-progress-head strong {
+  margin-left: var(--space-8);
+  font-weight: 600;
+  color: var(--text);
+}
+.step-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--muted-surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+  overflow: hidden;
+}
+/* Même découpe que ProgressBar : pas de recalcul de mise en page, bouts toujours arrondis. */
+.step-progress-track > span {
+  display: block;
+  height: 100%;
+  background: var(--text);
+  clip-path: inset(0 calc(100% - var(--step-progress, 0%)) 0 0 round 999px);
+  transition: clip-path calc(var(--motion-duration) * 1.35) var(--ease-out);
+}
+.step-progress[data-finished] {
+  color: var(--success);
+  font-weight: 600;
+}
+.step-progress[data-finished] .step-progress-track > span {
+  background: var(--success-dot);
+}
+
+/* Écran de réussite ------------------------------------------------- */
+
+.success-moment {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-13);
+  padding: var(--space-34) var(--space-13);
+  text-align: center;
+  animation: ds-fade-in var(--motion-duration) var(--ease-out);
+}
+.success-moment-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: var(--space-13);
+  border-radius: 50%;
+  background: var(--success-bg);
+  color: var(--success);
+  animation: success-moment-pop calc(var(--motion-duration) * 1.35) var(--ease-out);
+}
+/* Éclats : douze traits qui partent de l'icône, une seule fois, puis disparaissent. */
+.success-moment-icon i {
+  position: absolute;
+  top: calc(50% - 5px);
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--success-dot);
+  opacity: 0;
+  transform: rotate(calc(var(--piece) * 30deg)) translateY(-46px);
+  animation: success-moment-burst calc(var(--motion-duration) * 1.35) var(--ease-out);
+}
+.success-moment-icon i:nth-child(odd) {
+  background: var(--border-strong);
+}
+.success-moment > :is(h2, h3, h4, h5, h6) {
+  max-width: 24ch;
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: var(--type-title);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.017em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+/* Focus posé par le code pour la lecture d'écran : le titre n'est pas un contrôle. */
+.success-moment > :is(h2, h3, h4, h5, h6):focus {
+  outline: none;
+}
+.success-moment > p {
+  max-width: 42ch;
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: 1.55;
+  color: var(--muted);
+}
+.success-moment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+@media (max-width: 600px) {
+  .success-moment-actions {
+    flex-direction: column;
+    align-self: stretch;
+    justify-self: stretch;
+  }
+  .success-moment-actions .button {
+    min-height: 48px;
+    font-size: var(--type-body);
+  }
+}
+@keyframes success-moment-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes success-moment-burst {
+  from {
+    opacity: 1;
+    transform: rotate(calc(var(--piece) * 30deg)) translateY(-30px);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(calc(var(--piece) * 30deg)) translateY(-72px);
+  }
+}
+
+/* Mouvement réduit : un fondu, sans éclats ni changement d'échelle. */
+@media (prefers-reduced-motion: reduce) {
+  .success-moment {
+    animation: ds-fade-in 150ms var(--ease-out);
+  }
+  .success-moment-icon,
+  .success-moment-icon i {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .success-moment-icon {
+    border: 2px solid ButtonText;
+  }
+  .step-progress-track {
+    border: 1px solid ButtonText;
+  }
+  .step-progress-track > span {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
+/* Groupe de champs d'une étape : reçoit le focus quand on change d'étape, pour la lecture. */
+.flow-step {
+  display: grid;
+  gap: var(--space-21);
+  min-width: 0;
+  outline: none;
+  animation: flow-wipe-in calc(var(--motion-duration) * 1.35) var(--ease-out);
+}
+/* Balayage de gauche à droite : le contenu entre, au lieu d'apparaître. Marges négatives pour ne
+   pas rogner les anneaux de focus. */
+@keyframes flow-wipe-in {
+  from {
+    clip-path: inset(-8px 100% -8px -8px);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-step {
+    animation: ds-fade-in 150ms var(--ease-out);
+  }
+}

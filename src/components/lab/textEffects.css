@@ -15,32 +15,33 @@
 /* Démos */
 .tx-fx-demo {
   display: grid;
-  gap: 10px;
+  gap: var(--space-13);
   justify-items: center;
   text-align: center;
 }
+/* Textes de démonstration des effets : leur taille fait partie de l'effet, hors des trois jetons. */
 .tx-fx-demo-title {
-  font-family: var(--font-title, 'DM Sans', system-ui, sans-serif);
+  font-family: var(--font-title);
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.3;
   color: var(--text);
 }
 .tx-fx-demo-big {
-  font-family: var(--font-title, 'DM Sans', system-ui, sans-serif);
+  font-family: var(--font-title);
   font-size: 1.75rem;
   font-weight: 600;
   letter-spacing: -0.011em;
   line-height: 1.2;
 }
 .tx-fx-demo-hint {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
 }
 .tx-fx-demo-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: var(--space-13);
   align-items: center;
   justify-content: center;
 }
@@ -50,15 +51,15 @@
   white-space: pre-wrap;
 }
 .tx-fx-typewriter-text {
-  color: var(--accent-ink);
+  color: var(--text);
 }
 .tx-fx-caret {
   display: inline-block;
   width: 2px;
   height: 1.05em;
-  margin-left: 2px;
+  margin-left: var(--space-2);
   vertical-align: -0.12em;
-  background: var(--accent);
+  background: var(--text);
   border-radius: 1px;
   animation: tx-fx-blink 1s steps(1, end) infinite;
 }
@@ -77,11 +78,11 @@
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
-  padding: 0 0.05em;
+  padding: 0 0.05em; /* suit le corps du texte : la jambe des italiques n'est pas rognée */
 }
 .tx-fx-rotate-word {
   display: inline-block;
-  color: var(--accent-ink);
+  color: var(--text);
   animation: tx-fx-word-in 300ms ease both;
 }
 .tx-fx-rotate-word[data-leaving] {
@@ -232,7 +233,7 @@
   }
 }
 .tx-fx-neon-plate {
-  padding: 14px 18px;
+  padding: var(--space-13) var(--space-21);
   border-radius: calc(var(--radius) * 0.75);
   border: 1px solid var(--accent-line);
   background: color-mix(in srgb, var(--accent) 6%, var(--muted-surface));
@@ -297,23 +298,23 @@
 }
 .tx-fx-blur-list {
   display: grid;
-  gap: 6px;
+  gap: var(--space-5);
   width: 100%;
   max-width: 240px;
 }
 .tx-fx-blur-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 10px;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-13);
   border-radius: calc(var(--radius) * 0.5);
   border: 1px solid var(--border);
   background: var(--surface);
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   text-align: left;
 }
 .tx-fx-blur-item svg {
-  color: var(--accent-ink);
+  color: var(--muted);
 }
 
 /* Bandeau à vitesse de défilement */
@@ -325,24 +326,24 @@
 }
 .tx-fx-velocity-track {
   display: flex;
-  gap: 16px;
+  gap: var(--space-13);
   width: max-content;
   white-space: nowrap;
   will-change: transform;
 }
 .tx-fx-velocity-group {
   display: flex;
-  gap: 16px;
+  gap: var(--space-13);
   flex-shrink: 0;
 }
 .tx-fx-velocity-item {
-  font-family: var(--font-title, 'DM Sans', system-ui, sans-serif);
+  font-family: var(--font-title);
   font-size: 1.375rem;
   font-weight: 600;
   color: var(--text);
 }
 .tx-fx-velocity-item[data-tone='accent'] {
-  color: var(--accent-ink);
+  color: var(--text);
 }
 
 /* Carte inclinable */
@@ -352,7 +353,6 @@
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--surface);
-  box-shadow: var(--elevated-shadow);
   transform: perspective(800px) rotateX(var(--tx-tilt-x, 0deg)) rotateY(var(--tx-tilt-y, 0deg))
     scale(var(--tx-tilt-scale, 1));
   transition: transform 150ms ease-out;
@@ -377,7 +377,7 @@
   --tx-mx: -9999px;
   --tx-my: -9999px;
   position: relative;
-  padding: 1px;
+  padding: var(--space-1);
   border-radius: var(--radius);
   background:
     radial-gradient(
@@ -387,10 +387,7 @@
       transparent 100%
     ),
     var(--border);
-  transition: box-shadow var(--motion-duration);
-}
-.tx-fx-magic:hover {
-  box-shadow: var(--elevated-shadow);
+  transition: box-shadow var(--motion-duration) var(--ease-out);
 }
 .tx-fx-magic-inner {
   height: 100%;
@@ -415,8 +412,8 @@
   border: 1px solid var(--border);
   background: var(--surface);
   transition:
-    border-color var(--motion-duration),
-    box-shadow var(--motion-duration);
+    border-color var(--motion-duration) var(--ease-out),
+    box-shadow var(--motion-duration) var(--ease-out);
 }
 .tx-fx-glow::before {
   content: '';
@@ -448,16 +445,16 @@
 /* Contenu commun des cartes de démo */
 .tx-fx-card-body {
   display: grid;
-  gap: 4px;
-  padding: 16px;
+  gap: var(--space-5);
+  padding: var(--space-13);
   text-align: left;
 }
 .tx-fx-card-body strong {
-  font-family: var(--font-title, 'DM Sans', system-ui, sans-serif);
-  font-size: 0.875rem;
+  font-family: var(--font-title);
+  font-size: var(--type-body);
 }
 .tx-fx-card-body p {
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   color: var(--muted);
   line-height: 1.5;
 }
@@ -466,10 +463,10 @@
   place-items: center;
   width: 30px;
   height: 30px;
-  margin-bottom: 6px;
+  margin-bottom: var(--space-8);
   border-radius: calc(var(--radius) * 0.5);
-  background: var(--soft-accent);
-  color: var(--accent-ink);
+  background: var(--muted-surface);
+  color: var(--text);
 }
 .tx-fx-card-demo {
   width: 100%;
@@ -477,17 +474,6 @@
 }
 
 /* Bouton magnétique */
-.tx-fx-magnet {
-  display: inline-flex;
-  padding: var(--tx-magnet-zone, 24px);
-}
-.tx-fx-magnet-button {
-  transform: translate(var(--tx-magnet-x, 0px), var(--tx-magnet-y, 0px));
-  transition:
-    transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
-    background var(--motion-duration),
-    box-shadow var(--motion-duration);
-}
 
 /* Onde au clic */
 .tx-fx-ripple {
@@ -519,22 +505,22 @@
 /* Curseur personnalisé (limité à sa zone) */
 .tx-fx-cursor-demo {
   display: grid;
-  gap: 8px;
+  gap: var(--space-8);
   width: 100%;
 }
 .tx-fx-cursor-styles {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--space-5);
   justify-content: center;
 }
 .tx-fx-cursor-styles button {
-  padding: 4px 9px;
+  padding: var(--space-5) var(--space-8);
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--muted);
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
 }
 .tx-fx-cursor-styles button[aria-pressed='true'] {
   border-color: var(--accent-line);
@@ -545,14 +531,14 @@
   position: relative;
   display: grid;
   place-items: center;
-  gap: 6px;
+  gap: var(--space-8);
   min-height: 116px;
-  padding: 12px;
+  padding: var(--space-13);
   overflow: hidden;
   border-radius: calc(var(--radius) * 0.75);
   border: 1px dashed var(--border-strong);
   background: var(--muted-surface);
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
 }
 .tx-fx-cursor-zone[data-active],
@@ -582,6 +568,7 @@
 .tx-fx-cursor-dot {
   width: 8px;
   height: 8px;
+  /* Ici et plus bas : la moitié de la taille, pour centrer la forme sur le pointeur. */
   margin: -4px 0 0 -4px;
   background: var(--accent);
 }

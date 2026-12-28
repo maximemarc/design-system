@@ -1,4 +1,5 @@
-import { useId } from 'react';
+import { useId, useRef } from 'react';
+import { usePresence } from '@/lib/presence';
 import { SegmentedControl, type SegmentedOption } from './SegmentedControl';
 
 /**
@@ -45,6 +46,8 @@ export function DateRangeNavigator<T extends string>({
   libellePlage?: string;
 }) {
   const id = useId();
+  const dates = useRef<HTMLDivElement>(null);
+  const presence = usePresence(raccourci === perso, dates);
   return (
     <div className="date-range-nav">
       <div className="date-range-nav-row">
@@ -78,8 +81,8 @@ export function DateRangeNavigator<T extends string>({
           size="small"
         />
       </div>
-      {raccourci === perso && (
-        <div className="date-range-nav-custom">
+      {presence.mounted && (
+        <div ref={dates} className="date-range-nav-custom" data-closing={presence.closing || undefined}>
           <div className="date-range-nav-field">
             <label htmlFor={`${id}-debut`}>{libelleDebut}</label>
             <input

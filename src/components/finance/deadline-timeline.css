@@ -2,12 +2,12 @@
 .deadline-timeline {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-8);
 }
 .deadline-timeline-track {
   position: relative;
   height: 28px;
-  margin-inline: 12px;
+  margin-inline: var(--space-13);
 }
 .deadline-timeline-line {
   position: absolute;
@@ -30,34 +30,34 @@
   place-items: center;
   width: 24px;
   height: 24px;
-  margin-left: -12px;
+  margin-left: -12px; /* la moitié du repère : son centre tombe sur la date */
   border: 2px solid var(--surface);
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 0.6875rem;
-  font-weight: 700;
+  background: var(--text);
+  color: var(--surface);
+  font-size: var(--type-body);
+  font-weight: 600;
 }
 .deadline-timeline-ends {
   display: flex;
   justify-content: space-between;
-  color: var(--muted);
-  font-size: 0.75rem;
+  color: var(--text);
+  font-size: var(--type-body);
 }
 .deadline-timeline-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 20px;
-  margin: 4px 0 0;
+  gap: var(--space-8) var(--space-21);
+  margin: var(--space-5) 0 0;
   padding: 0;
   list-style: none;
-  font-size: 0.8125rem;
+  font-size: var(--type-body);
 }
 .deadline-timeline-list li {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 6px;
+  gap: var(--space-5);
   min-width: 0;
 }
 .deadline-timeline-number {
@@ -66,15 +66,15 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--soft-accent);
-  color: var(--accent-ink);
-  font-size: 0.6875rem;
-  font-weight: 700;
+  background: var(--muted-surface);
+  color: var(--text);
+  font-size: var(--type-body);
+  font-weight: 600;
 }
 .deadline-timeline-label {
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 .deadline-timeline-date {
-  color: var(--muted);
+  color: var(--text);
 }

@@ -1,17 +1,17 @@
 /* Vitrine : page « Célébration » (mise en page de démonstration seulement). */
 .celebration-showcase {
-  margin-top: 24px;
-  padding: 24px;
+  margin-top: var(--space-21);
+  padding: var(--space-21);
   border-radius: var(--radius);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--space-21);
 }
 .celebration-hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: 48px 28px;
+  padding: var(--space-55) var(--space-21);
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -25,8 +25,8 @@
   margin-inline: auto;
 }
 .celebration-hero h3 {
-  margin: 10px 0;
-  font-size: 4rem;
+  margin: var(--space-13) 0;
+  font-size: var(--type-display);
   font-weight: 500;
   line-height: 1;
 }
@@ -36,34 +36,34 @@
 .celebration-hero p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--type-body);
 }
 .celebration-kicker {
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   font-weight: 600;
   letter-spacing: 0.167em;
   text-transform: uppercase;
-  color: var(--accent-ink) !important;
+  color: var(--muted) !important;
 }
 .celebration-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  gap: 16px;
+  gap: var(--space-21);
   align-items: start;
 }
 .celebration-card {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 20px;
+  gap: var(--space-13);
+  padding: var(--space-21);
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--border);
 }
 .celebration-card h4 {
   margin: 0;
-  font: 600 1.0625rem var(--font-title);
+  font: 600 var(--type-title) var(--font-title);
 }
 .celebration-wide {
   grid-column: span 2;
@@ -88,13 +88,13 @@
 .celebration-sidebar-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
 }
 .celebration-sidebar-hint {
   align-self: center;
   max-width: 260px;
-  padding: 16px;
-  font-size: 0.875rem;
+  padding: var(--space-21);
+  font-size: var(--type-body);
   color: var(--muted);
 }
 @media (max-width: 760px) {

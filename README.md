@@ -481,6 +481,80 @@ L'icône passe par `AppIcon` (pastille du kit tableau de bord) au lieu de la pas
   à gauche. La boîte reprend `margin: auto` et, comme `Modal`, ne dépasse plus la
   hauteur de l'écran (défilement interne au-delà).
 
+## Règles de design (3.0.0)
+
+Version majeure parce que **le rendu change dans toutes les applications**, pas les API : aucun
+composant publié n'est retiré ni renommé. Les règles viennent du skill `ux-ui`.
+
+**Ce qui change à l'écran**
+
+- **Espacements** : suite de Fibonacci, en jetons (`--space-1`, `-2`, `-3`, `-5`, `-8`, `-13`, `-21`,
+  `-34`, `-55`, `-89`). 8 entre deux petits éléments, 13 entre des groupes, 34 entre les sections.
+  `--card-padding` passe de 24 à 21 px (de 20 à 13 px en densité compacte).
+- **Texte** : trois tailles, dans la même suite : `--type-body` (13 px), `--type-title` (21 px),
+  `--type-display` (34 px). `scale: 'public'` les porte à 16, 26 et 42 px. Les textes de 11 et 12 px
+  passent donc à 13 px, et les grandes valeurs de `StatTile` de 28 à 21 px.
+- **Accent** : réservé à ce qui est cliquable, sélectionné ou actif. Surtitres, icônes décoratives,
+  barres et anneaux de progression, `Stepper`, `Callout` et `Badge tone="accent"` deviennent
+  neutres. Le bandeau de `GuestPass` passe de l'accent plein à `--celebration-soft`.
+- **Contraste** : `--muted` à 7:1 au moins sur les fonds de page et de carte (`#474f48` en clair, `#bac4bd` en sombre).
+- **Ombres** : aucune sur les cartes ; `--elevated-shadow`, très légère, sur ce qui flotte.
+- **Sombre** : plus un élément est proche, plus il est clair. Fond `#131714`, cartes `--surface`,
+  fenêtres et menus `--surface-overlay` (avec `--muted-surface-overlay` et `--border-overlay`).
+- **Icônes** : trait de 1,5 px quelle que soit la taille.
+- **Contrôles** : boutons d'environ 46 px de haut (41 avant), interrupteur de 40 × 24 px dont le rond
+  s'étire à l'appui. `.button-ghost` devient un lien lisible (`--text`, souligné au survol).
+- **Au doigt** (`pointer: coarse`) : boutons de 44 px, 40 px en petite taille ; bouton icône et
+  interrupteur gardent leur dessin, leur zone sensible passe à 44 px.
+- **Fenêtres** : elles grandissent depuis l'élément qui les ouvre. « Annuler » d'`AlertDialog` est
+  un lien discret : une seule action ressort.
+- **Police de repli** au gabarit de DM Sans (`DM Sans Repli`) : le texte ne saute plus au
+  chargement. Rien à faire côté application.
+
+**Nouveaux composants**
+
+| Élément                                             | Rôle                                                                                                                                |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `Button pending`, `pendingLabel`                    | retour immédiat, nouveaux clics ignorés, focus conservé                                                                             |
+| `ActionBar`                                         | une action principale, un repli ; `sticky` la garde en bas sur téléphone                                                            |
+| `StepProgress`, `goalProgress()`                    | avancement d'un parcours : part à 15 %, accélère vers la fin (dès quatre étapes), annonce le rang exact                             |
+| `SuccessMoment`                                     | dernier écran d'un parcours ; le titre reçoit le focus                                                                              |
+| `PasswordField`                                     | création de mot de passe : contour-jauge, mot de passe fort proposé, sans rouge ni confirmation ; `companion` et `sounds` en option |
+| `assessPassword()`, `generatePassword()`            | contrôle et tirage, utilisables seuls ; **le serveur doit refaire le contrôle**                                                     |
+| `ProgressButton`                                    | bouton qui devient sa barre de progression, puis revient                                                                            |
+| `LikeButton`, `MagneticButton`, `ExpandingSearch`   | micro-interactions, sobres en mouvement réduit                                                                                      |
+| `SuccessPulse`, `IconSwap`                          | réussite dite par une pulsation ; icône qui se transforme dans un léger flou                                                        |
+| `SkeletonReveal`, `DataTable chargement`            | attente à la forme du contenu                                                                                                       |
+| `ProgressiveImage`                                  | aperçu flou, AVIF et WebP, tailles adaptées                                                                                         |
+| `friendlyError()`                                   | panne technique traduite en phrase utile, avec quoi faire                                                                           |
+| `prefetchOn()`, `onIntent` (`TabBar`, `SidebarNav`) | précharge l'écran suivant avant le clic                                                                                             |
+
+```tsx
+<form onSubmit={envoyer}>
+  <StepProgress steps={['Vous', 'Votre demande']} current={etape} />
+  {/* une question par écran */}
+  <ActionBar
+    sticky
+    hint={manque}
+    primary={
+      <Button type="submit" pending={envoi} pendingLabel="Envoi…">
+        Envoyer ma demande
+      </Button>
+    }
+    secondary={<Button variant="ghost">Retour</Button>}
+  />
+</form>
+```
+
+**Choix assumés.** Les actions partent au `click`, pas au `pointerdown` : sinon un défilement au
+doigt en déclenche, et on ne peut plus annuler en glissant hors du bouton (WCAG 2.5.2, RGAA 13.11).
+Le `pointerdown` sert à répondre et à précharger. `goalProgress()` est réservé aux parcours par
+étapes : une quantité mesurée s'affiche telle quelle, avec `ProgressBar`.
+
+**Vitrine** : polices hébergées avec le site (plus d'appel à Google Fonts, retiré de la CSP), pages
+chargées à la demande, `PasswordStrength` remplacé par `PasswordField`, gabarits d'accueil (vingt
+écrans), de contact et de tarifs réécrits, faux clients et chiffres invérifiables retirés.
+
 ## Migration depuis `@maximemarc/forma` (2.0.0)
 
 Le design system s'appelait **forma.** jusqu'à la 1.4.1 (dépôt `Design-System-react`,

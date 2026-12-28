@@ -111,7 +111,7 @@ export default function SeatingPlanner({ couple, notify }: { couple: string; not
         </Button>
       </div>
       <div className="seating-stats">
-        <Badge tone="accent">
+        <Badge>
           <Users size={14} />
           {guests.length} invités
         </Badge>
@@ -367,7 +367,7 @@ export default function SeatingPlanner({ couple, notify }: { couple: string; not
               </p>
             )}
             <div className="dialog-footer">
-              <Button variant="secondary" onClick={() => setEditor(null)}>
+              <Button variant="ghost" onClick={() => setEditor(null)}>
                 Annuler
               </Button>
               <Button type="submit">Enregistrer la table</Button>

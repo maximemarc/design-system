@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, Layers, MousePointer2, RotateCcw, Sparkles, Zap } from 'lucide-react';
 import { Button } from '@/components/ui';
+import { MagneticButton } from '@/components/micro';
 import { type Notify } from '@/components/useToasts';
 import {
   BlurFade,
@@ -11,13 +12,7 @@ import {
   TypewriterText,
   WordRotate,
 } from '@/components/lab/textEffects';
-import {
-  GlowCard,
-  MagicCard,
-  MagneticButton,
-  RippleButton,
-  Tilt3DCard,
-} from '@/components/lab/textEffectsPointer';
+import { GlowCard, MagicCard, RippleButton, Tilt3DCard } from '@/components/lab/textEffectsPointer';
 import { CustomCursorZone, type CursorVariant } from '@/components/lab/textEffectsCursor';
 
 // Tableaux définis hors des composants : références stables pour les dépendances des effets.

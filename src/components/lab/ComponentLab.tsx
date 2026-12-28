@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useDeferredValue, useState } from 'react';
 import { Check, Code2, Copy, FlaskConical, Pause, Play, Search } from 'lucide-react';
 import { Badge, Button } from '@/components/ui';
 import { type Notify } from '@/components/useToasts';
@@ -92,7 +92,8 @@ export default function ComponentLab({
   ];
   const [category, setCategory] = useState<'Tous' | LabCategory>('Tous');
   const [query, setQuery] = useState('');
-  const normalized = query.trim().toLocaleLowerCase();
+  // Des dizaines de démonstrations à redessiner : la grille suit la frappe sans la ralentir.
+  const normalized = useDeferredValue(query).trim().toLocaleLowerCase();
   const visible = entries
     .map((entry, index) => ({ entry, number: startNumber + index }))
     .filter(

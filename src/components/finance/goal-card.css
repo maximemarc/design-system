@@ -2,8 +2,8 @@
 .goal-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px;
+  gap: var(--space-8);
+  padding: var(--space-21);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
@@ -12,43 +12,43 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-8);
 }
 .goal-card-title {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
+  gap: var(--space-8) var(--space-13);
   min-width: 0;
 }
 .goal-card-name {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: var(--type-body);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 .goal-card-actions {
   display: flex;
   flex-shrink: 0;
-  gap: 2px;
+  gap: var(--space-2);
 }
 .goal-card-subtitle,
 .goal-card-note {
   margin: 0;
   color: var(--muted);
-  font-size: 0.8125rem;
+  font-size: var(--type-body);
 }
 .goal-card-amounts {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-13);
   font-variant-numeric: tabular-nums;
 }
 .goal-card-current {
-  font-weight: 650;
+  font-weight: 600;
 }
 .goal-card-target {
-  color: var(--muted);
+  color: var(--text);
 }
 .goal-card-bar {
   position: relative;
@@ -61,21 +61,21 @@
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: inherit;
-  background: var(--accent);
+  background: var(--text);
 }
 .goal-card-details {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 8px 16px;
-  margin: 4px 0 0;
+  gap: var(--space-8) var(--space-13);
+  margin: var(--space-5) 0 0;
 }
 .goal-card-details dt {
-  color: var(--muted);
-  font-size: 0.75rem;
+  color: var(--text);
+  font-size: var(--type-body);
 }
 .goal-card-details dd {
-  margin: 2px 0 0;
-  font-size: 0.875rem;
+  margin: var(--space-2) 0 0;
+  font-size: var(--type-body);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }

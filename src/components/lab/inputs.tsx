@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type ClipboardEvent, type CSSProperties, type KeyboardEvent } from 'react';
 import { Check, Copy, Star, X } from 'lucide-react';
-import { passwordCriteria, passwordScore } from '@/components/lab/password';
+import { IconSwap } from '@/components/micro';
 import { accentContrast } from '@/lib/theme';
 
 export function Rating({
@@ -325,7 +325,7 @@ export function Combobox({
   );
 }
 
-const palette = ['#477b60', '#2676b8', '#b35435', '#59616e', '#c52c73', '#a76510', '#1f7a7a', '#2f2f2f'];
+const palette = ['#477b60', '#2270b0', '#b35435', '#59616e', '#c52c73', '#a76510', '#1f7a7a', '#2f2f2f'];
 
 export function ColorPicker({
   value,
@@ -388,36 +388,6 @@ export function ColorPicker({
   );
 }
 
-const criteria = passwordCriteria;
-const levels = ['Très faible', 'Faible', 'Moyen', 'Bon', 'Excellent'];
-
-export function PasswordStrength({ value }: { value: string }) {
-  const score = passwordScore(value);
-  return (
-    <div className="lab-strength" data-score={score}>
-      <div className="lab-strength-bars" aria-hidden="true">
-        {criteria.map((_, index) => (
-          <span key={index} className={index < score ? 'on' : ''} />
-        ))}
-      </div>
-      <p aria-live="polite">
-        Robustesse : <strong>{value ? levels[score] : '—'}</strong>
-      </p>
-      <ul>
-        {criteria.map(item => {
-          const passed = item.test(value);
-          return (
-            <li key={item.label} className={passed ? 'passed' : ''}>
-              {passed ? <Check size={12} /> : <X size={12} />}
-              {item.label}
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
-}
-
 export function CopyField({ value, label }: { value: string; label: string }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'error'>('idle');
   const id = useId();
@@ -438,7 +408,7 @@ export function CopyField({ value, label }: { value: string; label: string }) {
       <div className="input-wrap">
         <input id={id} value={value} readOnly onFocus={event => event.target.select()} />
         <button type="button" onClick={copy} aria-label={`Copier ${label}`}>
-          {status === 'copied' ? <Check size={16} /> : <Copy size={16} />}
+          <IconSwap active={status === 'copied'} from={<Copy size={16} />} to={<Check size={16} />} />
         </button>
       </div>
       <p className={`lab-hint ${status === 'error' ? 'lab-error-text' : ''}`} aria-live="polite">

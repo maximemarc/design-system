@@ -34,6 +34,7 @@ export function usePresence(open: boolean, ref: RefObject<Element | null>) {
  * sortie soit animée sur le même chemin que l'entrée. À la fermeture native (Échap),
  * le composant doit appeler `event.preventDefault()` dans `onCancel` puis son `onClose`.
  * `animated: false` ferme sur-le-champ (superposition ouverte au clavier, comme une palette).
+ * La fenêtre grandit depuis l'élément qui l'a ouverte et s'y referme (`transform-origin`).
  */
 export function useDialog(ref: RefObject<HTMLDialogElement | null>, open: boolean, animated = true) {
   useEffect(() => {
@@ -41,7 +42,15 @@ export function useDialog(ref: RefObject<HTMLDialogElement | null>, open: boolea
     if (!dialog) return;
     if (open) {
       delete dialog.dataset.closing;
-      if (!dialog.open) dialog.showModal();
+      if (dialog.open) return;
+      const opener = document.activeElement?.getBoundingClientRect();
+      dialog.showModal();
+      if (opener?.width) {
+        const { left, top } = dialog.getBoundingClientRect();
+        const x = opener.left + opener.width / 2 - left;
+        const y = opener.top + opener.height / 2 - top;
+        dialog.style.transformOrigin = `${x}px ${y}px`;
+      }
       return;
     }
     if (!dialog.open) return;

@@ -2,19 +2,19 @@
 .date-range-nav {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-13);
 }
 .date-range-nav-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 16px;
+  gap: var(--space-13);
 }
 .date-range-nav-arrows {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-5);
   min-width: 0;
 }
 .date-range-nav-arrow {
@@ -28,7 +28,7 @@
   background: var(--surface);
   color: var(--text);
   font: inherit;
-  font-size: 1.25rem;
+  font-size: var(--type-title);
   line-height: 1;
   cursor: pointer;
 }
@@ -41,8 +41,8 @@
 }
 .date-range-nav-label {
   margin: 0;
-  padding-inline: 8px;
-  font-size: 0.9375rem;
+  padding-inline: var(--space-8);
+  font-size: var(--type-body);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   text-align: center;
@@ -51,21 +51,37 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 8px 12px;
+  gap: var(--space-8) var(--space-13);
+  transform-origin: left top;
+  transition:
+    opacity var(--motion-duration) var(--ease-out),
+    transform var(--motion-duration) var(--ease-out);
+}
+@starting-style {
+  .date-range-nav-custom {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.date-range-nav-custom[data-closing] {
+  opacity: 0;
+  transform: scale(0.97);
+  pointer-events: none;
+  transition-duration: calc(var(--motion-duration) * 0.8);
 }
 .date-range-nav-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 0.8125rem;
+  gap: var(--space-5);
+  font-size: var(--type-body);
 }
 .date-range-nav-field label {
-  color: var(--muted);
+  color: var(--text);
   font-weight: 600;
 }
 .date-range-nav-field input {
   min-height: 40px;
-  padding: 6px 10px;
+  padding: var(--space-8) var(--space-13);
   border: 1px solid var(--border-control);
   border-radius: 10px;
   background: var(--surface);
@@ -84,7 +100,7 @@
   flex-basis: 100%;
   margin: 0;
   color: var(--danger);
-  font-size: 0.8125rem;
+  font-size: var(--type-body);
 }
 @media (pointer: coarse), (max-width: 520px) {
   .date-range-nav-arrow {
@@ -103,6 +119,6 @@
 @media (max-width: 520px) {
   .date-range-nav .segmented-control-option {
     flex: 1 1 auto;
-    padding-inline: 8px;
+    padding-inline: var(--space-8);
   }
 }

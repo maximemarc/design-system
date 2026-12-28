@@ -75,7 +75,12 @@ export default function ToastShowcase({
           <p>Reste visible jusqu’à sa fermeture pour ne pas être manquée.</p>
           <Button
             variant="secondary"
-            onClick={() => notify('Exemple : l’enregistrement a échoué. Veuillez réessayer.', 'error')}
+            onClick={() =>
+              notify(
+                'Vous êtes hors ligne : votre texte est gardé, il partira au retour du réseau. (Exemple)',
+                'error',
+              )
+            }
           >
             Tester l’erreur
           </Button>

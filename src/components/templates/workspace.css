@@ -5,12 +5,12 @@
 .tpl-w-pane-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   min-width: 0;
-  padding: 10px 12px;
+  padding: var(--space-13);
   border-bottom: 1px solid var(--border);
   color: var(--muted);
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -18,15 +18,14 @@
 
 .tpl-w-card {
   display: grid;
-  gap: 12px;
+  gap: var(--space-13);
   min-width: 0;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  padding: 0;
+  border: 0;
+  background: none;
 }
 .tpl-w-card h4 {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -37,7 +36,7 @@
 
 .tpl-w-files {
   display: grid;
-  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 13fr) minmax(0, 21fr);
   min-height: 360px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -56,7 +55,7 @@
   display: block;
   place-items: initial;
   min-height: 0;
-  padding: 6px 4px;
+  padding: var(--space-8) var(--space-5);
   min-width: 0;
   border: 0;
   border-radius: 0;
@@ -65,6 +64,10 @@
 }
 .tpl-w-explorer > .ov-context-zone.ov-open {
   background: var(--soft-accent);
+}
+.tpl-w-explorer .pr-scrollarea-frame {
+  border: 0;
+  background: none;
 }
 .tpl-w-preview {
   display: flex;
@@ -82,7 +85,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--text);
 }
 .tpl-w-copy {
@@ -95,11 +98,11 @@
   display: grid;
   align-content: center;
   min-width: 0;
-  padding: 16px;
+  padding: var(--space-21);
 }
 .tpl-w-file {
   display: grid;
-  gap: 12px;
+  gap: var(--space-13);
   align-self: start;
   min-width: 0;
   animation: lab-fade var(--motion-duration) var(--ease-out);
@@ -109,10 +112,10 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-8);
 }
 .tpl-w-file-meta small {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
 }
 .tpl-w-file .ov-code,
@@ -122,13 +125,13 @@
 }
 .tpl-w-raw {
   margin: 0;
-  padding: 12px 14px;
+  padding: var(--space-13);
   overflow-x: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--muted-surface);
   color: var(--text);
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   line-height: 1.6;
 }
 .tpl-w-raw:focus-visible {
@@ -136,7 +139,7 @@
   outline-offset: 2px;
 }
 .tpl-w-file-rating {
-  padding-top: 12px;
+  padding-top: var(--space-13);
   border-top: 1px solid var(--border);
 }
 
@@ -146,63 +149,61 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--muted-surface);
+  gap: var(--space-13);
+  padding: 0;
+  border: 0;
+  background: none;
 }
 .tpl-w-launcher-text {
   flex: 1 1 260px;
   display: grid;
-  gap: 6px;
+  gap: var(--space-8);
   min-width: 0;
 }
 .tpl-w-launcher-text strong {
-  font-size: 0.8125rem;
+  font-size: var(--type-body);
 }
 .tpl-w-launcher-text p {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   line-height: 1.8;
-  color: var(--muted);
+  color: var(--text);
 }
 .tpl-w-last {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-8);
   color: var(--success) !important;
 }
 .tpl-w-launcher-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-13);
 }
 .tpl-w-switch {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.6875rem;
+  gap: var(--space-8);
+  font-size: var(--type-body);
   color: var(--muted);
   cursor: pointer;
 }
 .tpl-w-shortcuts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
+  gap: var(--space-34);
 }
 .tpl-w-shortcut-group {
   display: grid;
-  gap: 12px;
+  gap: var(--space-13);
   align-content: start;
   min-width: 0;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  padding: 0;
+  border: 0;
+  background: none;
 }
 .tpl-w-shortcut-group h4 {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -210,18 +211,18 @@
 }
 .tpl-w-shortcut-group dl {
   display: grid;
-  gap: 10px;
+  gap: var(--space-13);
   margin: 0;
 }
 .tpl-w-shortcut-group dl > div {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-13);
 }
 .tpl-w-shortcut-group dt {
   min-width: 0;
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   color: var(--text);
 }
 .tpl-w-shortcut-group dd {
@@ -233,42 +234,42 @@
 
 .tpl-w-feed {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-34);
   align-items: start;
 }
 .tpl-w-feed-main,
 .tpl-w-feed-side {
   display: grid;
-  gap: 16px;
+  gap: var(--space-34);
   min-width: 0;
 }
 .tpl-w-feed-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   color: var(--muted);
 }
 .tpl-w-feed-head strong {
-  font-size: 0.8125rem;
+  font-size: var(--type-body);
   color: var(--text);
 }
 .tpl-w-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-5);
 }
 .tpl-w-filters button {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--space-13);
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
   color: var(--muted);
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   cursor: pointer;
   transition:
     background var(--motion-duration) var(--ease-out),
@@ -286,10 +287,10 @@
 }
 .tpl-w-filters button span {
   min-width: 18px;
-  padding: 0 5px;
+  padding: 0 var(--space-5);
   border-radius: 999px;
   background: var(--muted-surface);
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   text-align: center;
 }
 .tpl-w-filters button.selected span {
@@ -304,7 +305,7 @@
 .tpl-w-person {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-8);
   min-width: 0;
 }
 .tpl-w-person > div {
@@ -316,10 +317,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.75rem;
+  font-size: var(--type-body);
 }
 .tpl-w-person small {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
 }
 .tpl-w-avatar {
@@ -330,9 +331,9 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: var(--soft-accent);
-  color: var(--accent-ink);
-  font-size: 0.6875rem;
+  background: var(--muted-surface);
+  color: var(--text);
+  font-size: var(--type-body);
   font-weight: 600;
 }
 .tpl-w-avatar[class*='presence-']::after {
@@ -354,20 +355,20 @@
 }
 .tpl-w-card blockquote {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   line-height: 1.6;
-  color: var(--muted);
+  color: var(--text);
 }
 .tpl-w-thanks {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
+  gap: var(--space-8);
+  font-size: var(--type-body);
   color: var(--success);
 }
 .tpl-w-team {
   display: grid;
-  gap: 12px;
+  gap: var(--space-13);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -375,11 +376,6 @@
 
 /* ─── Adaptation aux petits écrans ─────────────────────────────────── */
 
-@media (max-width: 800px) {
-  .tpl-w-feed {
-    grid-template-columns: 1fr;
-  }
-}
 @media (max-width: 640px) {
   .tpl-w-files {
     grid-template-columns: 1fr;

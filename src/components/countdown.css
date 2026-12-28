@@ -1,22 +1,19 @@
 .countdown-picker-controls {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(130px, 1fr);
-  gap: 16px;
-  margin-bottom: 24px;
-  padding: 20px;
-  background: var(--muted-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  grid-template-columns: minmax(0, 21fr) minmax(0, 13fr);
+  gap: var(--space-21);
+  margin-bottom: var(--space-21);
+  padding: 0;
 }
 .countdown-time-field input {
   width: 100%;
   min-height: 43px;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
+  padding: var(--space-13);
+  border: 1px solid var(--border-control);
   border-radius: calc(var(--radius) * 0.6);
   background: var(--surface);
   color: var(--text);
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   color-scheme: light;
 }
 .dark .countdown-time-field input {
@@ -24,14 +21,13 @@
 }
 .countdown-picker-help {
   grid-column: 1/-1;
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   line-height: 1.6;
-  color: var(--muted);
+  color: var(--text);
 }
 @media (max-width: 600px) {
   .countdown-picker-controls {
     grid-template-columns: 1fr;
-    padding: 16px;
-    gap: 16px;
+    gap: var(--space-13);
   }
 }

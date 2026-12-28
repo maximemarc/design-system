@@ -2,24 +2,24 @@
 .ds-sankey {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-13);
   margin: 0;
   min-width: 0;
 }
 .ds-sankey-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 16px;
+  gap: var(--space-5) var(--space-13);
   margin: 0;
   padding: 0;
   list-style: none;
-  color: var(--muted);
-  font-size: 0.8125rem;
+  color: var(--text);
+  font-size: var(--type-body);
 }
 .ds-sankey-legend li {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-5);
 }
 .ds-sankey-legend-key {
   display: inline-block;
@@ -55,7 +55,7 @@
 }
 .ds-sankey-label {
   fill: var(--text);
-  font-family: var(--font-text, inherit);
+  font-family: var(--font-text);
   font-variant-numeric: tabular-nums;
 }
 /* Étiquettes posées sur les rubans : un liseré de la couleur du fond les garde lisibles. */
@@ -69,22 +69,22 @@
   position: absolute;
   transform: translate(-50%, -100%);
   min-width: 160px;
-  padding: 10px 12px;
+  padding: var(--space-8) var(--space-13);
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 0.75);
   background: var(--surface);
-  box-shadow: var(--elevated-shadow, 0 4px 16px rgb(0 0 0 / 0.12));
-  font-size: 0.8125rem;
+  box-shadow: var(--elevated-shadow);
+  font-size: var(--type-body);
   pointer-events: none;
 }
 .ds-sankey-tooltip-title {
-  margin: 0 0 4px;
+  margin: 0 0 var(--space-3);
   color: var(--muted);
 }
 .ds-sankey-tooltip-value {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-8);
   margin: 0;
 }
 .ds-sankey-tooltip-value strong {
@@ -96,7 +96,7 @@
 .ds-sankey-hint {
   margin: 0;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--type-body);
 }
 @media (prefers-reduced-motion: reduce) {
   .ds-sankey-link,

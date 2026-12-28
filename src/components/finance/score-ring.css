@@ -1,6 +1,6 @@
 /* ScoreRing : piste neutre, arc teinté, note écrite au centre. */
 .score-ring {
-  --score-color: var(--accent);
+  --score-color: var(--text);
   position: relative;
   display: inline-grid;
   place-items: center;
@@ -31,10 +31,10 @@
 .score-ring-text {
   position: relative;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   font-variant-numeric: tabular-nums;
 }
 .score-ring-text strong {
   color: var(--text);
-  font-size: 1.125rem;
+  font-size: var(--type-title);
 }

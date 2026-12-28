@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Blocks,
@@ -26,10 +26,6 @@ import {
   Zap,
 } from 'lucide-react';
 import Showcase from '@/components/Showcase';
-import DashboardShowcase from '@/components/DashboardShowcase';
-import CelebrationShowcase from '@/components/CelebrationShowcase';
-import FinanceShowcase from '@/components/FinanceShowcase';
-import ThemeLibrary from '@/components/ThemeLibrary';
 import LabExamples from '@/components/lab/LabExamples';
 import ComponentLab from '@/components/lab/ComponentLab';
 import {
@@ -54,6 +50,39 @@ import { ToastViewport } from '@/components/Toast';
 import { useToasts } from '@/components/useToasts';
 import { useMotionAllowed } from '@/components/lab/motion';
 import { Badge, Button, Modal, SectionHeading, Switch } from '@/components/ui';
+import { Skeleton } from '@/components/dashboard';
+import { prefetchOn } from '@/lib/prefetch';
+
+/** Pages chargées à la demande ; viser leur entrée de menu lance déjà le chargement. */
+const pageLoaders = {
+  'Tableau de bord': () => import('@/components/DashboardShowcase'),
+  Célébration: () => import('@/components/CelebrationShowcase'),
+  Finance: () => import('@/components/FinanceShowcase'),
+  Thèmes: () => import('@/components/ThemeLibrary'),
+};
+const DashboardShowcase = lazy(pageLoaders['Tableau de bord']);
+const CelebrationShowcase = lazy(pageLoaders['Célébration']);
+const FinanceShowcase = lazy(pageLoaders['Finance']);
+const ThemeLibrary = lazy(pageLoaders['Thèmes']);
+const prefetchPage = (name: string) =>
+  name in pageLoaders ? prefetchOn(pageLoaders[name as keyof typeof pageLoaders]) : {};
+
+/** Silhouette d'une page de la vitrine : deux colonnes de cartes, comme le contenu qui arrive. */
+function PageSkeleton() {
+  return (
+    <div className="foundation-grid" role="status">
+      <span className="sr-only">Chargement de la page</span>
+      {[180, 180, 240, 240].map((height, index) => (
+        <div key={index} className="specimen" aria-hidden="true">
+          <Skeleton width="45%" height={21} />
+          <div className="page-skeleton-body">
+            <Skeleton height={height} radius="var(--radius)" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 const pages = [
   { name: 'Vue d’ensemble', icon: LayoutDashboard },
@@ -68,7 +97,7 @@ const pages = [
 ];
 const accents = [
   { name: 'Sauge', color: '#477b60' },
-  { name: 'Océan', color: '#2676b8' },
+  { name: 'Océan', color: '#2270b0' },
   { name: 'Terracotta', color: '#b35435' },
   { name: 'Graphite', color: '#59616e' },
   { name: 'Rose amour', color: '#c52c73' },
@@ -199,7 +228,7 @@ function App() {
       );
       notify('Les variables du thème ont été copiées.');
     } catch {
-      notify('La copie est indisponible ici. Utilisez Exporter le thème.', 'error');
+      notify('Votre navigateur bloque la copie. Utilisez « Exporter le thème » à la place.', 'error');
     }
   };
   const navigate = (name: string) => {
@@ -239,7 +268,7 @@ function App() {
             navigate('Vue d’ensemble');
           }}
         >
-          <Component size={29} strokeWidth={1.8} />
+          <Component size={29} />
           <span>
             design-system<span className="brand-period">.</span>
           </span>
@@ -262,6 +291,7 @@ function App() {
               key={name}
               className={`nav-item ${page === name ? 'active' : ''}`}
               onClick={() => navigate(name)}
+              {...prefetchPage(name)}
             >
               <Icon size={18} />
               <span>{name}</span>
@@ -305,7 +335,8 @@ function App() {
           </div>
           <div className="sidebar-footer">
             <span className="version-dot" />
-            Version 1.0.0<span className="footer-shortcut">⌘ K</span>
+            Version {__DESIGN_SYSTEM_VERSION__}
+            <span className="footer-shortcut">⌘ K</span>
           </div>
         </div>
       </aside>
@@ -409,10 +440,10 @@ function App() {
                 <div className="orbit orbit-two" />
                 <div className="orbit orbit-three" />
                 <div className="floating-tile tile-one">
-                  <Component size={38} strokeWidth={1.3} />
+                  <Component size={38} />
                 </div>
                 <div className="floating-tile tile-two">
-                  <SlidersHorizontal size={27} strokeWidth={1.4} />
+                  <SlidersHorizontal size={27} />
                 </div>
                 <div className="floating-tile tile-three">
                   <Code2 size={22} />
@@ -468,21 +499,23 @@ function App() {
               {(page === 'Vue d’ensemble' || page === 'Composants') && (
                 <Showcase notify={notify} toastPosition={position} onToastPositionChange={setPosition} />
               )}
-              {page === 'Tableau de bord' && <DashboardShowcase notify={notify} />}
-              {page === 'Célébration' && <CelebrationShowcase notify={notify} dark={dark} />}
-              {page === 'Finance' && <FinanceShowcase />}
-              {page === 'Thèmes' && (
-                <ThemeLibrary
-                  current={theme}
-                  savedThemes={savedThemes}
-                  saveThemes={saveThemes}
-                  storageError={storageError}
-                  onApply={applyTheme}
-                  onAccentChange={color => setAccent({ name: 'Personnalisé', color })}
-                  onExport={exportTheme}
-                  notify={notify}
-                />
-              )}
+              <Suspense fallback={<PageSkeleton />}>
+                {page === 'Tableau de bord' && <DashboardShowcase notify={notify} />}
+                {page === 'Célébration' && <CelebrationShowcase notify={notify} dark={dark} />}
+                {page === 'Finance' && <FinanceShowcase />}
+                {page === 'Thèmes' && (
+                  <ThemeLibrary
+                    current={theme}
+                    savedThemes={savedThemes}
+                    saveThemes={saveThemes}
+                    storageError={storageError}
+                    onApply={applyTheme}
+                    onAccentChange={color => setAccent({ name: 'Personnalisé', color })}
+                    onExport={exportTheme}
+                    notify={notify}
+                  />
+                )}
+              </Suspense>
               {page === 'Fondations' && (
                 <div className="foundation-grid">
                   <article className="specimen">
@@ -502,22 +535,19 @@ function App() {
                     <span className="eyebrow">TYPOGRAPHIE</span>
                     <h1 className="type-sample">Aa</h1>
                     <h3>Claire. Expressive. Intemporelle.</h3>
-                    <p>
-                      Une hiérarchie lisible avec trois graisses, des titres resserrés et un texte
-                      généreusement espacé.
-                    </p>
+                    <p>Une seule police, trois tailles (13, 21 et 34 px) et trois graisses.</p>
                   </article>
                   <article className="specimen">
-                    <h3>Un rythme de 8 pixels</h3>
+                    <h3>La suite de Fibonacci</h3>
                     <div className="spacing-preview">
-                      {[8, 16, 24, 32, 48].map(size => (
+                      {[5, 8, 13, 21, 34, 55].map(size => (
                         <div key={size}>
                           <span style={{ width: size, height: size }} />
                           <small>{size}</small>
                         </div>
                       ))}
                     </div>
-                    <p>Des espacements réguliers donnent à vos écrans un équilibre naturel.</p>
+                    <p>8 entre deux éléments, 13 entre des groupes, 34 entre les sections.</p>
                   </article>
                   <article className="specimen">
                     <h3>Des formes flexibles</h3>

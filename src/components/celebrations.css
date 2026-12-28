@@ -14,40 +14,40 @@
   --border: #e9e0c5;
 }
 .app.dark[data-season='halloween'] {
-  --bg: #251b14;
+  --bg: #1d1510;
   --muted-surface: #392a1f;
   --border: #4d3a2a;
 }
 .app.dark[data-season='christmas'] {
-  --bg: #1b241e;
+  --bg: #151c17;
   --muted-surface: #29352d;
   --border: #3c493f;
 }
 .app.dark[data-season='celebration'] {
-  --bg: #242116;
+  --bg: #1c1a11;
   --muted-surface: #363122;
   --border: #48422e;
 }
 .background-icon-label {
   display: block;
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   font-weight: 500;
-  margin: 24px 0 8px;
+  margin: var(--space-21) 0 var(--space-8);
 }
 .background-icon-select {
   width: 100%;
-  padding: 9px;
-  border: 1px solid var(--border);
+  padding: var(--space-8);
+  border: 1px solid var(--border-control);
   background: var(--surface);
   color: var(--text);
   border-radius: calc(var(--radius) * 0.6);
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
 }
 .background-icon-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 6px;
-  margin-top: 12px;
+  gap: var(--space-5);
+  margin-top: var(--space-13);
 }
 .background-icon-grid button {
   display: flex;
@@ -57,7 +57,7 @@
   border-radius: 6px;
   background: var(--bg);
   color: var(--muted);
-  padding: 7px 2px;
+  padding: var(--space-8) var(--space-2);
 }
 .background-icon-grid button.selected {
   background: var(--soft-accent);

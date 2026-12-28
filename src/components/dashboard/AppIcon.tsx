@@ -42,7 +42,7 @@ export function AppIcon({
       {src ? (
         <img src={src} alt="" width={glyph} height={glyph} />
       ) : Icon ? (
-        <Icon size={Math.round(glyph * 0.85)} strokeWidth={1.8} />
+        <Icon size={Math.round(glyph * 0.85)} />
       ) : (
         monogram(label)
       )}

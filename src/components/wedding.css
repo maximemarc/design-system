@@ -1,5 +1,5 @@
 .wedding-invitation-card {
-  margin-top: 24px;
+  margin-top: var(--space-21);
 }
 .wedding-invitation-preview {
   --wedding-pink: #c52c73;
@@ -7,29 +7,29 @@
   color: #354c66;
   border: 1px solid #f1e4eb;
   border-radius: var(--radius);
-  padding: 40px 32px;
+  padding: var(--space-34);
   text-align: center;
 }
 .wedding-invitation-preview h2,
 .wedding-invitation-preview h3 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-display);
   font-weight: 400;
 }
 .wedding-invitation-preview header h2 {
-  font-size: 1.5625rem;
+  font-size: var(--type-title);
 }
 .wedding-invitation-preview header p {
-  font-size: 0.6875rem;
-  color: #68768a;
-  margin-top: 12px;
+  font-size: var(--type-body);
+  color: #485568;
+  margin-top: var(--space-13);
 }
 .invitation-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: var(--space-21);
   padding: 0;
   list-style: none;
-  margin: 32px 0 0;
+  margin: var(--space-34) 0 0;
 }
 .invitation-steps button {
   display: flex;
@@ -40,7 +40,7 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: 10px;
-  padding: 16px 12px;
+  padding: var(--space-13);
   color: inherit;
 }
 .invitation-steps button:hover {
@@ -50,85 +50,88 @@
 .invitation-step-icon {
   position: relative;
   display: flex;
-  color: var(--wedding-pink);
-  margin-bottom: 22px;
+  color: inherit;
+  margin-bottom: var(--space-21);
 }
 .invitation-step-icon > span {
   position: absolute;
   top: -8px;
   right: -10px;
   border: 2px solid #fff;
-  background: var(--wedding-pink);
+  background: #354c66;
   color: white;
   border-radius: 50%;
-  width: 19px;
-  height: 19px;
+  width: 21px;
+  height: 21px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
 }
 .invitation-steps strong {
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   font-weight: 500;
 }
 .invitation-steps p {
-  color: #68768a;
-  font-size: 0.6875rem;
+  color: #485568;
+  font-size: var(--type-body);
   line-height: 1.6;
   max-width: 190px;
-  margin-top: 9px;
+  margin-top: var(--space-8);
 }
 .invitation-recovery {
-  margin: 48px auto 0;
+  margin: var(--space-55) auto 0;
   max-width: 390px;
 }
 .invitation-recovery > svg {
-  color: var(--wedding-pink);
-  margin: 0 auto 12px;
+  margin: 0 auto var(--space-13);
 }
 .invitation-recovery h3 {
-  font-size: 1.125rem;
+  font-size: var(--type-title);
 }
 .invitation-recovery > p {
-  color: #68768a;
-  font-size: 0.6875rem;
+  color: #485568;
+  font-size: var(--type-body);
   line-height: 1.6;
-  margin-top: 12px;
+  margin-top: var(--space-13);
 }
 .invitation-recovery > .button {
-  margin-top: 18px;
-  background: var(--wedding-pink);
-  color: white;
+  margin-top: var(--space-21);
+  color: inherit;
+}
+/* L'étape à faire maintenant est la seule mise en avant ; les étapes faites portent une coche. */
+.invitation-steps li[aria-current='step'] button {
+  background: #fff5fa;
   border-color: var(--wedding-pink);
+}
+.invitation-steps li[aria-current='step'] .invitation-step-icon {
+  color: var(--wedding-pink);
+}
+.invitation-steps li[aria-current='step'] .invitation-step-icon > span {
+  background: var(--wedding-pink);
 }
 .wedding-signature {
   display: flex;
   align-items: center;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 64px;
+  gap: var(--space-13);
+  margin-top: var(--space-55);
   color: #354c66;
-  font:
-    400 1rem Georgia,
-    serif;
-}
-.wedding-signature svg {
-  color: var(--wedding-pink);
+  font: 400 var(--type-body) var(--font-display);
 }
 .wedding-reply-status {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 14px;
+  gap: var(--space-13);
+  padding: var(--space-13);
   background: #fff2f8;
   border: 1px solid #f2d9e5;
   border-radius: 8px;
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: #78344e;
   max-width: 560px;
-  margin: 24px auto 0;
+  margin: var(--space-21) auto 0;
   text-align: left;
 }
 .wedding-reply-status button {
@@ -136,42 +139,40 @@
   border: 0;
   color: #a0205a;
   text-decoration: underline;
-  padding: 4px;
-  font-size: 0.6875rem;
+  padding: var(--space-5);
+  font-size: var(--type-body);
 }
 .wedding-event-details {
   display: flex;
   align-items: center;
   flex-direction: column;
-  gap: 12px;
-  padding: 24px;
-  background: var(--soft-accent);
+  gap: var(--space-13);
+  padding: var(--space-21);
+  background: var(--muted-surface);
   border-radius: var(--radius);
 }
 .wedding-event-details svg {
-  color: var(--accent-ink);
+  color: var(--text);
 }
 .wedding-event-details strong {
-  font:
-    400 1.4375rem Georgia,
-    serif;
+  font: 400 var(--type-title) var(--font-display);
 }
 .wedding-event-details span {
-  font-size: 0.6875rem;
-  color: var(--muted);
+  font-size: var(--type-body);
+  color: var(--text);
 }
 .wedding-attendance {
   border: 0;
   padding: 0;
-  margin: 24px 0;
+  margin: var(--space-21) 0;
 }
 .wedding-attendance legend {
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   font-weight: 500;
 }
 .wedding-attendance label {
   justify-content: flex-start;
-  gap: 10px;
+  gap: var(--space-8);
   align-items: center;
   font-weight: 400;
 }
@@ -184,29 +185,11 @@
 }
 .dialog-form select {
   width: 100%;
-  padding: 12px;
-  background: var(--bg);
+  padding: var(--space-13);
+  background: var(--surface);
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: calc(var(--radius) * 0.6);
-}
-.wedding-recovery-success {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  text-align: center;
-  gap: 16px;
-  margin-top: 24px;
-}
-.wedding-recovery-success svg {
-  color: var(--accent-ink);
-}
-.wedding-recovery-success h3 {
-  font-size: 1.0625rem;
-}
-.wedding-recovery-success p {
-  font-size: 0.75rem;
-  color: var(--muted);
 }
 .app[data-season='love'] {
   --bg: #fff8fb;
@@ -214,7 +197,7 @@
   --border: #efd6e2;
 }
 .app.dark[data-season='love'] {
-  --bg: #261a23;
+  --bg: #1e141b;
   --muted-surface: #392631;
   --border: #503544;
 }
@@ -226,27 +209,27 @@
 }
 @media (max-width: 600px) {
   .wedding-invitation-preview {
-    padding: 32px 16px;
+    padding: var(--space-34) var(--space-13);
   }
   .invitation-steps {
     grid-template-columns: 1fr;
-    gap: 8px;
-    margin-top: 24px;
+    gap: var(--space-8);
+    margin-top: var(--space-21);
   }
   .invitation-steps button {
-    padding: 16px;
+    padding: var(--space-13);
   }
   .invitation-step-icon {
-    margin-bottom: 12px;
+    margin-bottom: var(--space-13);
   }
   .invitation-steps p {
     max-width: 250px;
   }
   .invitation-recovery {
-    margin-top: 32px;
+    margin-top: var(--space-34);
   }
   .wedding-signature {
-    margin-top: 40px;
+    margin-top: var(--space-34);
   }
   .wedding-reply-status {
     flex-wrap: wrap;

@@ -5,17 +5,45 @@ import { useDialog } from '@/lib/presence';
 export const Button = forwardRef<
   HTMLButtonElement,
   ButtonHTMLAttributes<HTMLButtonElement> & {
+    /** `primary` : une seule fois par écran, pour l'action attendue. */
     variant?: 'primary' | 'secondary' | 'ghost';
     size?: 'small' | 'normal';
+    /**
+     * Action en cours : indicateur affiché aussitôt, nouveaux clics ignorés (donc pas de double
+     * envoi, touche Entrée comprise), focus conservé.
+     */
+    pending?: boolean;
+    /** Libellé pendant l'attente (« Envoi… ») ; à défaut, celui du bouton. */
+    pendingLabel?: string;
   }
->(({ variant = 'primary', size = 'normal', className = '', ...props }, ref) => (
-  <button
-    type="button"
-    ref={ref}
-    className={`button button-${variant} ${size === 'small' ? 'button-small' : ''} ${className}`}
-    {...props}
-  />
-));
+>(
+  (
+    {
+      variant = 'primary',
+      size = 'normal',
+      className = '',
+      pending = false,
+      pendingLabel,
+      onClick,
+      children,
+      ...props
+    },
+    ref,
+  ) => (
+    <button
+      type="button"
+      ref={ref}
+      className={`button button-${variant} ${size === 'small' ? 'button-small' : ''} ${className}`}
+      aria-busy={pending || undefined}
+      aria-disabled={pending || undefined}
+      onClick={pending ? event => event.preventDefault() : onClick}
+      {...props}
+    >
+      {pending && <span className="button-spinner" aria-hidden="true" />}
+      {pending && pendingLabel ? pendingLabel : children}
+    </button>
+  ),
+);
 Button.displayName = 'Button';
 
 export function Switch({

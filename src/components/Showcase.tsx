@@ -149,7 +149,7 @@ export default function Showcase({
               <span className="status-dot" />
               Actif
             </Badge>
-            <Badge tone="accent">Nouveau</Badge>
+            <Badge>Nouveau</Badge>
             <Badge>En attente</Badge>
           </div>
         </article>
@@ -210,7 +210,7 @@ export default function Showcase({
               <h3>Alex Laurent</h3>
               <p>Product designer</p>
             </div>
-            <Badge tone="accent">Pro</Badge>
+            <Badge>Pro</Badge>
           </div>
           <p className="profile-description">
             Des idées aux interfaces. Toujours à la recherche du prochain détail qui fait la différence.

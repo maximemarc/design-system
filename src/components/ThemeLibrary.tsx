@@ -74,7 +74,7 @@ export default function ThemeLibrary({
           </span>
         </div>
         <div className="theme-current-details">
-          <Badge tone="accent">{currentSeason.name}</Badge>
+          <Badge>{currentSeason.name}</Badge>
           <Badge>{current.dark ? 'Sombre' : 'Clair'}</Badge>
           <Badge>{currentIcon?.name ?? 'Symbole du thème'}</Badge>
           <Badge>{current.motifs ? 'Motifs visibles' : 'Sans motifs'}</Badge>
@@ -260,7 +260,7 @@ export default function ThemeLibrary({
             </p>
           )}
           <div className="dialog-footer">
-            <Button type="button" variant="secondary" onClick={() => setEdit(null)}>
+            <Button type="button" variant="ghost" onClick={() => setEdit(null)}>
               Annuler
             </Button>
             <Button type="submit">Enregistrer</Button>

@@ -1,0 +1,41 @@
+/* Calendrier ancré à son bouton : il en naît et s'y referme. */
+.date-picker {
+  position: relative;
+}
+.date-picker-popover {
+  position: absolute;
+  top: calc(100% + var(--space-8));
+  left: 0;
+  z-index: 20;
+  width: min(340px, calc(100vw - var(--space-34)));
+  padding: var(--space-21);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--elevated-shadow);
+  transform-origin: left top;
+  transition:
+    opacity var(--motion-duration) var(--ease-out),
+    transform var(--motion-duration) var(--ease-out);
+}
+@starting-style {
+  .date-picker-popover {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.date-picker-popover[data-closing] {
+  opacity: 0;
+  transform: scale(0.97);
+  pointer-events: none;
+  transition-duration: calc(var(--motion-duration) * 0.8);
+}
+.date-picker-popover .calendar-heading {
+  margin-top: 0;
+}
+.dark .date-picker-popover {
+  --surface: var(--surface-overlay);
+  --muted-surface: var(--muted-surface-overlay);
+  --border: var(--border-overlay);
+}

@@ -1,117 +1,117 @@
 .theme-library {
   display: grid;
-  gap: 24px;
+  gap: var(--space-21);
 }
 .theme-library-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: var(--space-21);
 }
 .theme-library-title h3 {
-  font-size: 1.3125rem;
-  margin-top: 10px;
+  font-size: var(--type-title);
+  margin-top: var(--space-13);
   letter-spacing: -0.014em;
 }
 .theme-library-title p {
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   color: var(--muted);
-  margin-top: 12px;
+  margin-top: var(--space-13);
   max-width: 420px;
 }
 .theme-current-icon {
   display: flex;
-  padding: 20px;
-  color: var(--accent-ink);
-  background: var(--soft-accent);
+  padding: var(--space-21);
+  color: var(--text);
+  background: var(--muted-surface);
   border-radius: var(--radius);
 }
 .theme-current-details {
   display: flex;
-  gap: 8px;
+  gap: var(--space-8);
   flex-wrap: wrap;
-  margin-top: 20px;
+  margin-top: var(--space-21);
 }
 .theme-save-controls {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 24px;
+  grid-template-columns: minmax(0, 13fr) minmax(0, 21fr);
+  gap: var(--space-21);
   border-top: 1px solid var(--border);
-  margin-top: 24px;
-  padding-top: 24px;
+  margin-top: var(--space-21);
+  padding-top: var(--space-21);
 }
 .theme-color-control {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   flex-wrap: wrap;
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
 }
 .theme-color-control > input {
   height: 36px;
   width: 44px;
-  padding: 3px;
+  padding: var(--space-3);
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--surface);
   cursor: pointer;
 }
 .theme-color-control > span {
-  color: var(--muted);
-  font-size: 0.6875rem;
+  color: var(--text);
+  font-size: var(--type-body);
 }
 .theme-name-row {
   display: flex;
-  gap: 8px;
+  gap: var(--space-8);
 }
 .theme-name-row > input {
   width: 100%;
   min-width: 0;
-  border: 1px solid var(--border);
-  background: var(--bg);
+  border: 1px solid var(--border-control);
+  background: var(--surface);
   color: var(--text);
-  padding: 11px;
+  padding: var(--space-13);
   border-radius: calc(var(--radius) * 0.6);
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
 }
 .theme-library-error {
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   color: var(--text);
-  padding: 12px;
+  padding: var(--space-13);
   border: 1px solid var(--border);
   background: var(--muted-surface);
   border-radius: 8px;
-  margin-top: 16px;
+  margin-top: var(--space-13);
 }
 .saved-themes-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-13);
 }
 .saved-themes-heading h3 {
-  font-size: 1rem;
+  font-size: var(--type-title);
 }
 .saved-themes-heading h3 > span {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
-  margin-left: 8px;
+  margin-left: var(--space-8);
 }
 .saved-themes-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--space-21);
 }
 .saved-theme-preview {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: var(--space-21);
   position: relative;
   height: 108px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #f7f8f6;
-  padding: 20px;
+  padding: var(--space-21);
 }
 .saved-theme-preview.preview-dark {
   background: #222c26;
@@ -124,7 +124,7 @@
   height: 7px;
   background: #cbd3cd;
   border-radius: 4px;
-  margin: 8px 0;
+  margin: var(--space-8) 0;
   width: 100%;
 }
 .saved-theme-mini-lines span:last-child {
@@ -135,33 +135,33 @@
   position: absolute;
   width: 40px;
   height: 9px;
-  bottom: 18px;
-  right: 20px;
+  bottom: var(--space-21);
+  right: var(--space-21);
 }
 .saved-theme-title {
   display: flex;
-  gap: 8px;
+  gap: var(--space-8);
   align-items: center;
-  margin-top: 18px;
+  margin-top: var(--space-21);
   flex-wrap: wrap;
 }
 .saved-theme-title h3 {
-  font-size: 0.875rem;
+  font-size: var(--type-body);
   overflow-wrap: anywhere;
   flex: 1;
 }
 .saved-theme-card > p {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
-  margin-top: 8px;
+  margin-top: var(--space-8);
 }
 .saved-theme-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--space-8);
   align-items: center;
   border-top: 1px solid var(--border);
-  margin-top: 16px;
-  padding-top: 16px;
+  margin-top: var(--space-13);
+  padding-top: var(--space-13);
 }
 .saved-theme-actions > .button {
   margin-right: auto;
@@ -171,25 +171,25 @@
   align-items: center;
   flex-direction: column;
   text-align: center;
-  padding: 48px 24px;
+  padding: var(--space-55) var(--space-21);
   border: 1px dashed var(--border);
   border-radius: var(--radius);
   color: var(--muted);
 }
 .theme-empty > svg {
-  color: var(--accent-ink);
-  margin-bottom: 16px;
+  color: var(--muted);
+  margin-bottom: var(--space-13);
 }
 .theme-empty h3 {
-  font-size: 1rem;
+  font-size: var(--type-title);
   color: var(--text);
 }
 .theme-empty p {
-  font-size: 0.75rem;
-  margin-top: 8px;
+  font-size: var(--type-body);
+  margin-top: var(--space-8);
 }
 .countdown-specimen {
-  margin-top: 24px;
+  margin-top: var(--space-21);
 }
 .countdown-specimen .specimen-label > .button {
   margin-left: auto;
@@ -199,62 +199,52 @@
   text-align: center;
   border: 1px solid #f0e6ec;
   border-radius: var(--radius);
-  padding: 64px 24px;
+  padding: var(--space-55) var(--space-21);
   color: #374963;
 }
 .wedding-eyebrow {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
-  color: #69778a;
-  font-size: 0.75rem;
-}
-.wedding-eyebrow > svg {
-  color: #ba2e6b;
+  gap: var(--space-13);
+  color: #485568;
+  font-size: var(--type-body);
 }
 .wedding-preview h2 {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.75rem, 4vw, 3.25rem);
+  font-family: var(--font-display);
+  font-size: var(--type-display);
   font-weight: 400;
   letter-spacing: -0.012em;
-  margin: 32px 0 20px;
+  margin: var(--space-34) 0 var(--space-21);
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
-.wedding-preview h2 > span {
-  color: #ba2e6b;
-}
 .wedding-preview > p {
   text-transform: capitalize;
-  font-size: 0.9375rem;
-  color: #6a788c;
+  font-size: var(--type-body);
+  color: #485568;
 }
 .countdown-values {
   display: flex;
   justify-content: center;
-  gap: 36px;
-  margin-top: 40px;
+  gap: var(--space-34);
+  margin-top: var(--space-34);
 }
 .countdown-values > div {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-13);
 }
 .countdown-values strong {
-  font:
-    400 1.875rem Georgia,
-    serif;
-  color: #ba2e6b;
+  font: 400 var(--type-title) var(--font-display);
 }
 .countdown-values span {
-  font-size: 0.6875rem;
-  color: #69778a;
+  font-size: var(--type-body);
+  color: #485568;
 }
 .countdown-finished {
-  margin-top: 36px;
-  font-size: 1.375rem;
-  color: #ba2e6b;
+  margin-top: var(--space-34);
+  font-size: var(--type-title);
 }
 .app[data-season='wedding'] {
   --bg: #fcf8fb;
@@ -262,7 +252,7 @@
   --border: #eadce5;
 }
 .app.dark[data-season='wedding'] {
-  --bg: #241b22;
+  --bg: #1c151b;
   --muted-surface: #352831;
   --border: #493844;
 }
@@ -278,16 +268,13 @@
 @media (max-width: 800px) {
   .theme-save-controls {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: var(--space-13);
   }
   .saved-themes-heading {
     flex-wrap: wrap;
   }
-  .theme-library-title h3 {
-    font-size: 1.125rem;
-  }
   .theme-current-icon {
-    padding: 14px;
+    padding: var(--space-13);
   }
 }
 @media (max-width: 600px) {
@@ -299,21 +286,18 @@
   }
   .theme-library-title {
     align-items: flex-start;
-    gap: 12px;
+    gap: var(--space-13);
   }
   .theme-current-icon > svg {
     width: 26px;
   }
   .wedding-preview {
-    padding: 40px 16px;
+    padding: var(--space-34) var(--space-13);
   }
   .countdown-values {
-    gap: 22px;
+    gap: var(--space-21);
   }
   .countdown-values strong {
-    font-size: 1.625rem;
-  }
-  .wedding-preview h2 {
-    font-size: 2.125rem;
+    font-size: var(--type-title);
   }
 }

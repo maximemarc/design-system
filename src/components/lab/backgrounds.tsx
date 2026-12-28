@@ -47,7 +47,7 @@ export function Marquee({
   children,
   label,
   speed = 40,
-  gap = 16,
+  gap = 21,
   vertical = false,
   reverse = false,
   pauseOnHover = true,

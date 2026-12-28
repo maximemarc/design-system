@@ -1,28 +1,25 @@
 .interactive-gallery {
   display: grid;
-  gap: 24px;
-  margin-top: 24px;
+  gap: var(--space-21);
+  margin-top: var(--space-21);
 }
 .custom-input-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-.custom-input-form .input-wrap input {
-  font-size: 0.75rem;
+  gap: var(--space-21);
 }
 .custom-input-form .input-wrap {
-  padding: 12px;
+  padding: var(--space-13);
 }
 .quantity-control {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-8);
 }
 .quantity-control input {
   width: 64px;
-  padding: 9px;
-  border: 1px solid var(--border);
+  padding: var(--space-8);
+  border: 1px solid var(--border-control);
   border-radius: calc(var(--radius) * 0.5);
   text-align: center;
   background: var(--surface);
@@ -45,40 +42,39 @@
 .date-picker > .button {
   width: 100%;
   justify-content: flex-start;
-  padding: 12px;
-  font-size: 0.75rem;
+  padding: var(--space-13);
   white-space: normal;
 }
 .calendar-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin: 24px 0 16px;
+  gap: var(--space-13);
+  margin: var(--space-21) 0 var(--space-13);
 }
 .calendar-heading strong {
   text-transform: capitalize;
-  font-size: 0.875rem;
+  font-size: var(--type-body);
   font-weight: 500;
 }
 .calendar-weekdays,
 .calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
+  gap: var(--space-5);
 }
 .calendar-weekdays {
-  margin-bottom: 10px;
+  margin-bottom: var(--space-8);
   text-align: center;
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
 }
 .calendar-grid button {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 0.5);
-  padding: 10px 0;
-  font-size: 0.75rem;
+  padding: var(--space-8) 0;
+  font-size: var(--type-body);
 }
 .calendar-grid button:hover {
   background: var(--soft-accent);
@@ -92,7 +88,7 @@
 .chart-controls {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-21);
   flex-wrap: wrap;
 }
 .chart-controls .theme-options {
@@ -102,15 +98,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-top: 24px;
+  gap: var(--space-13);
+  margin-top: var(--space-21);
 }
 .chart-summary strong {
-  font-size: 1.75rem;
+  font-size: var(--type-title);
   font-weight: 600;
 }
 .chart-summary strong > span {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
   font-weight: 400;
 }
@@ -118,23 +114,23 @@
   display: block;
   width: 100%;
   height: auto;
-  margin-top: 16px;
+  margin-top: var(--space-13);
 }
 .chart-point-controls {
   display: flex;
-  gap: 8px;
+  gap: var(--space-8);
 }
 .chart-point-controls button {
   flex: 1;
   border: 1px solid var(--border);
   background: var(--bg);
   border-radius: calc(var(--radius) * 0.5);
-  padding: 10px 2px;
-  font-size: 0.6875rem;
+  padding: var(--space-8) var(--space-2);
+  font-size: var(--type-body);
 }
 .chart-point-controls button span {
   display: block;
-  margin-top: 4px;
+  margin-top: var(--space-3);
   color: var(--muted);
 }
 .chart-point-controls .selected {
@@ -144,11 +140,12 @@
 }
 .chart-reset {
   display: block;
-  margin: 16px auto 0;
-  font-size: 0.6875rem;
+  margin: var(--space-13) auto 0;
+  font-size: var(--type-body);
   color: var(--accent-ink);
   border: 0;
   background: none;
+  min-height: 24px;
 }
 .custom-chart svg text {
   font-family: inherit;
@@ -156,7 +153,7 @@
 @media (max-width: 600px) {
   .custom-input-form {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: var(--space-21);
   }
   .custom-submit {
     justify-content: flex-start;
@@ -164,17 +161,14 @@
   .chart-summary {
     flex-wrap: wrap;
   }
-  .chart-summary strong {
-    font-size: 1.5rem;
-  }
   .chart-point-controls {
-    gap: 4px;
+    gap: var(--space-3);
   }
   .chart-controls .theme-options {
     min-width: 0;
     flex: 1;
   }
   .chart-controls {
-    gap: 8px;
+    gap: var(--space-8);
   }
 }
