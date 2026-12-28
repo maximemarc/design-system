@@ -124,6 +124,29 @@ export {
   type KanbanColumn,
 } from '../components/lab/workflow';
 
+export { ActionBar, StepProgress, SuccessMoment, goalProgress } from '../components/flow';
+
+export {
+  PasswordField,
+  assessPassword,
+  generatePassword,
+  passwordMinLength,
+  type PasswordAssessment,
+} from '../components/password';
+
+export { ProgressiveImage } from '../components/media';
+export {
+  ExpandingSearch,
+  IconSwap,
+  LikeButton,
+  MagneticButton,
+  ProgressButton,
+  SkeletonReveal,
+  SuccessPulse,
+} from '../components/micro';
+export { friendlyError, type FriendlyError } from './friendlyError';
+export { prefetchOn } from './prefetch';
+
 export * from '../components/celebration';
 
 export * from '../components/finance';

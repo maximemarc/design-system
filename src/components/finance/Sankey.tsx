@@ -51,12 +51,12 @@ type Placed = SankeyNode & { column: number; value: number; x: number; y: number
 type PlacedLink = SankeyLink & { index: number; width: number; sy: number; ty: number };
 
 const nodeWidth = 12;
-const nodeGap = 14;
+const nodeGap = 13;
 /** Marge haute et basse : les étiquettes des nœuds du bord ne sont pas coupées. */
 const edge = 10;
-const fontSize = 12;
-/** Largeur moyenne d'un caractère à 12 px, pour réserver la place des étiquettes. */
-const charWidth = 6.6;
+const fontSize = 13;
+/** Largeur moyenne d'un caractère à 13 px, pour réserver la place des étiquettes. */
+const charWidth = 7.15;
 
 /** Colonne de chaque nœud : la plus longue chaîne de flux qui y mène. */
 function columns(nodes: SankeyNode[], links: SankeyLink[]) {

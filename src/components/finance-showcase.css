@@ -2,21 +2,21 @@
 .finance-showcase {
   /* Bloc de référence des textes masqués (sr-only, en absolu) des graphiques. */
   position: relative;
-  margin-top: 24px;
+  margin-top: var(--space-21);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--space-21);
 }
 .finance-intro,
 .finance-muted {
   margin: 0;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--type-body);
 }
 .finance-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-  gap: 16px;
+  gap: var(--space-21);
   align-items: start;
 }
 .finance-card {
@@ -24,16 +24,21 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 20px;
+  gap: var(--space-13);
+  padding: var(--space-21);
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--border);
 }
 .finance-showcase .finance-card h4 {
   margin: 0;
-  font-size: 1.0625rem;
+  font-size: var(--type-title);
   font-weight: 600;
+}
+/* Carte dans une carte : la première suffit. */
+.finance-card .goal-card {
+  padding: 0;
+  border: 0;
 }
 .finance-wide {
   grid-column: 1 / -1;
@@ -43,33 +48,33 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 16px;
+  gap: var(--space-13);
 }
 .finance-filters,
 .finance-actions,
 .finance-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-8);
 }
 .finance-scores {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-around;
-  gap: 16px;
+  gap: var(--space-21);
 }
 .finance-scores > div {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  font-size: 0.8125rem;
-  color: var(--muted);
+  gap: var(--space-8);
+  font-size: var(--type-body);
+  color: var(--text);
 }
 .finance-share {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   min-width: 110px;
   font-variant-numeric: tabular-nums;
 }
@@ -79,14 +84,9 @@
 .finance-form {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-  gap: 16px;
+  gap: var(--space-13);
   align-items: start;
 }
 .finance-panel {
   min-width: 0;
-}
-@media (max-width: 520px) {
-  .finance-card {
-    padding: 16px;
-  }
 }

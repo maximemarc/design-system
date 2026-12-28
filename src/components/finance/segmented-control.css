@@ -2,8 +2,8 @@
 .segmented-control {
   display: inline-flex;
   max-width: 100%;
-  gap: 2px;
-  padding: 3px;
+  gap: var(--space-2);
+  padding: var(--space-3);
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 0.75);
   background: var(--muted-surface);
@@ -22,13 +22,13 @@
   flex: 0 0 auto;
   min-width: 40px;
   min-height: 40px;
-  padding: 6px 14px;
+  padding: var(--space-8) var(--space-13);
   border: 0;
   border-radius: calc(var(--radius) * 0.5);
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 0.875rem;
+  font-size: var(--type-body);
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
@@ -40,8 +40,8 @@
 }
 .segmented-control-small .segmented-control-option {
   min-height: 32px;
-  padding: 4px 12px;
-  font-size: 0.75rem;
+  padding: var(--space-5) var(--space-13);
+  font-size: var(--type-body);
   font-weight: 600;
 }
 .segmented-control-option:hover {
@@ -54,9 +54,9 @@
 .segmented-control-option[aria-pressed='true'],
 .segmented-control-option[aria-checked='true'],
 .segmented-control-option[aria-selected='true'] {
-  background: var(--surface);
+  background: var(--surface-selected);
   color: var(--text);
-  box-shadow: 0 1px 2px #0000001f;
+  box-shadow: 0 0 0 1px var(--border);
 }
 .segmented-control-option:focus-visible {
   outline: 2px solid var(--accent-ink);
@@ -78,7 +78,7 @@
   .segmented-control .segmented-control-option {
     flex: 1 0 auto;
     min-height: 44px;
-    padding-inline: 10px;
+    padding-inline: var(--space-13);
   }
 }
 @media (forced-colors: active) {

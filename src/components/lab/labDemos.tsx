@@ -9,7 +9,6 @@ import {
   Combobox,
   CopyField,
   OtpInput,
-  PasswordStrength,
   RangeSlider,
   Rating,
   TagInput,
@@ -38,7 +37,7 @@ const cities = [
 ];
 const sampleSlides = [
   { id: 'a', title: 'Composer', description: 'Assemblez des briques cohérentes.', tone: '#477b60' },
-  { id: 'b', title: 'Ajuster', description: 'Chaque jeton se règle en direct.', tone: '#2676b8' },
+  { id: 'b', title: 'Ajuster', description: 'Chaque jeton se règle en direct.', tone: '#2270b0' },
   { id: 'c', title: 'Livrer', description: 'Exportez un thème prêt à l’emploi.', tone: '#b35435' },
 ];
 
@@ -192,7 +191,7 @@ export function ComboboxDemo() {
   return <Combobox label="Ville" options={cities} value={city} onChange={setCity} />;
 }
 export function ColorDemo() {
-  const [color, setColor] = useState('#2676b8');
+  const [color, setColor] = useState('#2270b0');
   return (
     <div className="lab-stack">
       <ColorPicker label="Couleur de marque" value={color} onChange={setColor} />
@@ -202,26 +201,6 @@ export function ColorDemo() {
       >
         Aperçu
       </span>
-    </div>
-  );
-}
-export function StrengthDemo() {
-  const [password, setPassword] = useState('Design system');
-  return (
-    <div className="lab-stack">
-      <label className="field-label" htmlFor="lab-password">
-        Mot de passe d’exemple
-      </label>
-      <div className="input-wrap">
-        <input
-          id="lab-password"
-          type="text"
-          autoComplete="off"
-          value={password}
-          onChange={event => setPassword(event.target.value)}
-        />
-      </div>
-      <PasswordStrength value={password} />
     </div>
   );
 }

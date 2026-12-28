@@ -19,60 +19,60 @@
   --border: #dfe8ef;
 }
 .app.dark[data-season='spring'] {
-  --bg: #172019;
+  --bg: #121914;
   --muted-surface: #253329;
   --border: #354438;
 }
 .app.dark[data-season='summer'] {
-  --bg: #211e17;
+  --bg: #1a1712;
   --muted-surface: #332e24;
   --border: #464033;
 }
 .app.dark[data-season='autumn'] {
-  --bg: #231c18;
+  --bg: #1b1613;
   --muted-surface: #352a23;
   --border: #48392f;
 }
 .app.dark[data-season='winter'] {
-  --bg: #17212a;
+  --bg: #121a21;
   --muted-surface: #25323e;
   --border: #344653;
 }
 .season-picker {
-  margin-top: 28px;
+  margin-top: var(--space-34);
   border-bottom: 1px solid var(--border);
-  padding-bottom: 24px;
+  padding-bottom: var(--space-34);
 }
 .season-picker-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  font-size: 0.6875rem;
+  gap: var(--space-8);
+  font-size: var(--type-body);
 }
 .season-picker-heading strong {
   font-weight: 500;
 }
 .season-picker-heading > span {
-  color: var(--accent-ink);
-  font-size: 0.6875rem;
+  color: var(--muted);
+  font-size: var(--type-body);
 }
 .season-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 12px;
+  gap: var(--space-8);
+  margin-top: var(--space-13);
 }
 .season-options button {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-5);
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--muted);
   border-radius: calc(var(--radius) * 0.6);
-  padding: 10px 6px;
-  font-size: 0.6875rem;
+  padding: var(--space-8) var(--space-5);
+  font-size: var(--type-body);
   text-align: left;
   /* Colonnes étroites : un mot long (« Célébration ») se coupe avec un tiret, pas n'importe où. */
   hyphens: auto;
@@ -89,18 +89,18 @@
   color: var(--accent-ink);
 }
 .season-picker > p {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
-  margin-top: 12px;
+  margin-top: var(--space-13);
   line-height: 1.6;
 }
 .season-motifs-control {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-top: 16px;
-  font-size: 0.6875rem;
+  gap: var(--space-13);
+  margin-top: var(--space-13);
+  font-size: var(--type-body);
   color: var(--muted);
 }
 .content {
@@ -116,9 +116,9 @@
 }
 .season-symbol {
   position: absolute;
-  color: var(--accent-ink);
+  color: var(--muted);
   opacity: 0.07;
-  font-size: 7.5rem;
+  font-size: 7.5rem; /* motifs décoratifs, hors échelle de texte */
   /* Fixe : un fond qui ondule sous toute la page, en boucle lente, gêne la lecture et les
      personnes sensibles au mouvement. Les symboles restent un décor immobile. */
 }
@@ -175,13 +175,13 @@
 .season-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  background: var(--soft-accent);
-  color: var(--accent-ink);
+  gap: var(--space-5);
+  background: var(--muted-surface);
+  color: var(--text);
   border: 1px solid var(--border);
   border-radius: 5px;
-  padding: 4px 8px;
-  font-size: 0.6875rem;
+  padding: var(--space-5) var(--space-8);
+  font-size: var(--type-body);
   white-space: nowrap;
 }
 .intro-meta {
@@ -229,9 +229,6 @@
   }
   .season-symbol {
     opacity: 0.045;
-  }
-  .season-badge {
-    font-size: 0.6875rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

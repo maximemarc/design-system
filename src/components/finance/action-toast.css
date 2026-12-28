@@ -11,13 +11,13 @@
 .ds-action-toast-action {
   flex: none;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 var(--space-13);
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 0.6);
   background: var(--tone-bg);
   color: var(--text);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: var(--type-body);
   font-weight: 600;
   cursor: pointer;
 }

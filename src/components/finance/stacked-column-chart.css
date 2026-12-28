@@ -6,16 +6,16 @@
 .stacked-chart-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
-  margin: 0 0 8px;
+  gap: var(--space-5) var(--space-13);
+  margin: 0 0 var(--space-8);
   padding: 0;
   list-style: none;
-  font-size: 0.8125rem;
+  font-size: var(--type-body);
 }
 .stacked-chart-legend li {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-5);
 }
 .stacked-chart-swatch {
   display: inline-block;
@@ -46,7 +46,7 @@
 }
 .stacked-chart-axis {
   fill: var(--muted);
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   font-variant-numeric: tabular-nums;
 }
 .stacked-chart-axis.is-active {
@@ -62,19 +62,19 @@
   z-index: 2;
   transform: translateX(-50%);
   min-width: 180px;
-  padding: 10px 12px;
+  padding: var(--space-8) var(--space-13);
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 0.75);
   background: var(--surface);
-  box-shadow: var(--elevated-shadow, 0 8px 24px #0002);
+  box-shadow: var(--elevated-shadow);
   pointer-events: none;
-  font-size: 0.75rem;
+  font-size: var(--type-body);
 }
 .stacked-chart-tooltip p {
   margin: 0;
 }
 .stacked-chart-tooltip .stacked-chart-tooltip-title {
-  margin-bottom: 6px;
+  margin-bottom: var(--space-5);
   color: var(--muted);
 }
 .stacked-chart-tooltip-title::first-letter {
@@ -83,21 +83,21 @@
 .stacked-chart-tooltip-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
 }
 .stacked-chart-tooltip-row span:not(.stacked-chart-swatch) {
   flex: 1;
 }
 .stacked-chart-tooltip .stacked-chart-tooltip-row + .stacked-chart-tooltip-row {
-  margin-top: 4px;
+  margin-top: var(--space-3);
 }
 .stacked-chart-tooltip-row strong {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .stacked-chart-tooltip .stacked-chart-tooltip-total {
-  margin-top: 6px;
-  padding-top: 6px;
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
   border-top: 1px solid var(--border);
 }
 .stacked-chart-tooltip-empty {

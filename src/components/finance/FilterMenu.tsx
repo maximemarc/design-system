@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { usePresence } from '@/lib/presence';
 
 export type FilterMenuOption = { valeur: string; label: string };
 
@@ -28,6 +29,8 @@ export function FilterMenu({
   const [ouvert, setOuvert] = useState(false);
   const racine = useRef<HTMLDivElement>(null);
   const bouton = useRef<HTMLButtonElement>(null);
+  const liste = useRef<HTMLDivElement>(null);
+  const presence = usePresence(ouvert, liste);
   const id = useId();
 
   useEffect(() => {
@@ -90,8 +93,8 @@ export function FilterMenu({
           <span aria-hidden="true">×</span>
         </button>
       )}
-      {ouvert && (
-        <div id={id} className="filter-menu-popover">
+      {presence.mounted && (
+        <div ref={liste} id={id} className="filter-menu-popover" data-closing={presence.closing || undefined}>
           <fieldset>
             <legend className="sr-only">{libelle}</legend>
             {options.map(option => (

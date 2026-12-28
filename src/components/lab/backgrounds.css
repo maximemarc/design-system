@@ -26,13 +26,13 @@
 }
 .bg-fx-stage-content {
   display: grid;
-  gap: 4px;
+  gap: var(--space-5);
   text-align: center;
-  padding: 16px;
+  padding: var(--space-13);
 }
 .bg-fx-stage-content strong {
-  font-family: var(--font-title, 'DM Sans', system-ui, sans-serif);
-  font-size: 0.9375rem;
+  font-family: var(--font-title);
+  font-size: var(--type-body);
   font-weight: 600;
 }
 .bg-fx-stage-content strong,
@@ -40,14 +40,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--space-8);
 }
 .bg-fx-hint {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
 }
 .bg-fx-stage-content span {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
 }
 .bg-fx-layer {
@@ -57,9 +57,11 @@
   pointer-events: none;
 }
 
+/* Les effets de fond sont peints avec l'accent, c'est leur sujet ; puces et nœuds restent neutres. */
+
 /* ─── Marquee ─── */
 .bg-fx-marquee {
-  --bg-fx-marquee-gap: 16px;
+  --bg-fx-marquee-gap: var(--space-13);
   --bg-fx-marquee-duration: 20s;
   position: relative;
   display: flex;
@@ -119,7 +121,6 @@
   border: 1px solid var(--border);
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   color: var(--muted);
-  box-shadow: var(--elevated-shadow);
 }
 .bg-fx-marquee-toggle:hover {
   color: var(--text);
@@ -133,14 +134,14 @@
 .bg-fx-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-8);
   white-space: nowrap;
-  padding: 6px 12px;
+  padding: var(--space-5) var(--space-13);
   border-radius: 999px;
-  border: 1px solid var(--accent-line);
-  background: var(--soft-accent);
-  color: var(--accent-ink);
-  font-size: 0.6875rem;
+  border: 1px solid var(--border-strong);
+  background: var(--muted-surface);
+  color: var(--text);
+  font-size: var(--type-body);
   font-weight: 500;
 }
 @keyframes bg-fx-marquee-x {
@@ -350,28 +351,26 @@
 .bg-fx-card {
   position: relative;
   display: grid;
-  gap: 4px;
-  padding: 18px;
+  gap: var(--space-5);
+  padding: var(--space-21);
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--surface);
-  box-shadow: var(--elevated-shadow);
 }
 .bg-fx-card > .bg-fx-border-beam {
   inset: -1px;
 }
 .bg-fx-card.is-plain {
   border: 0;
-  box-shadow: none;
   background: transparent;
 }
 .bg-fx-card strong {
-  font-family: var(--font-title, 'DM Sans', system-ui, sans-serif);
-  font-size: 0.875rem;
+  font-family: var(--font-title);
+  font-size: var(--type-body);
   font-weight: 600;
 }
 .bg-fx-card span {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
 }
 
@@ -482,7 +481,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 24px 16px;
+  padding: var(--space-21) var(--space-13);
 }
 .bg-fx-node {
   position: relative;
@@ -492,10 +491,9 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid var(--accent-line);
+  border: 1px solid var(--border-strong);
   background: var(--surface);
-  color: var(--accent-ink);
-  box-shadow: var(--elevated-shadow);
+  color: var(--text);
 }
 .bg-fx-node.is-small {
   width: 34px;
@@ -503,7 +501,7 @@
 }
 .bg-fx-node-column {
   display: grid;
-  gap: 12px;
+  gap: var(--space-13);
 }
 
 /* ─── AnimatedGradient ─── */
@@ -853,7 +851,7 @@
 /* ─── Démos ─── */
 .bg-fx-demo-stack {
   display: grid;
-  gap: 10px;
+  gap: var(--space-13);
   min-width: 0;
 }
 .bg-fx-marquee-vertical-demo {

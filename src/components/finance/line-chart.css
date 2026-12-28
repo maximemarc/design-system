@@ -6,16 +6,16 @@
 .line-chart-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
-  margin: 0 0 8px;
+  gap: var(--space-5) var(--space-13);
+  margin: 0 0 var(--space-8);
   padding: 0;
   list-style: none;
-  font-size: 0.8125rem;
+  font-size: var(--type-body);
 }
 .line-chart-legend li {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-5);
 }
 .line-chart-legend-note {
   color: var(--muted);
@@ -69,7 +69,7 @@
 }
 .line-chart-axis {
   fill: var(--muted);
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   font-variant-numeric: tabular-nums;
 }
 .line-chart-axis.is-selected {
@@ -90,7 +90,7 @@
 }
 .line-chart-marker-label {
   fill: var(--muted);
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   font-weight: 500;
 }
 /* Anneau de 2 px à la couleur du fond : le point reste lisible là où il croise une courbe. */
@@ -100,7 +100,7 @@
 }
 .line-chart-end-label {
   fill: var(--text);
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -110,19 +110,19 @@
   z-index: 2;
   transform: translateX(-50%);
   min-width: 150px;
-  padding: 10px 12px;
+  padding: var(--space-8) var(--space-13);
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 0.75);
   background: var(--surface);
-  box-shadow: var(--elevated-shadow, 0 8px 24px #0002);
+  box-shadow: var(--elevated-shadow);
   pointer-events: none;
-  font-size: 0.75rem;
+  font-size: var(--type-body);
 }
 .line-chart-tooltip p {
   margin: 0;
 }
 .line-chart-tooltip .line-chart-tooltip-title {
-  margin-bottom: 6px;
+  margin-bottom: var(--space-5);
   color: var(--muted);
 }
 /* Majuscule au seul premier mot (« Décembre 2026 (en cours) »). */
@@ -132,13 +132,13 @@
 .line-chart-tooltip-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
 }
 .line-chart-tooltip .line-chart-tooltip-row + .line-chart-tooltip-row {
-  margin-top: 4px;
+  margin-top: var(--space-3);
 }
 .line-chart-tooltip-row strong {
-  font-size: 0.8125rem;
+  font-size: var(--type-body);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -149,7 +149,7 @@
   color: var(--muted);
 }
 .line-chart-tooltip .line-chart-tooltip-total {
-  margin-top: 6px;
-  padding-top: 6px;
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
   border-top: 1px solid var(--border);
 }

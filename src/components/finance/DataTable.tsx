@@ -1,4 +1,5 @@
 import { Fragment, useState, type ReactNode } from 'react';
+import { Skeleton } from '@/components/dashboard/Skeleton';
 
 export type DataTableColumn<T> = {
   cle: string;
@@ -35,6 +36,8 @@ export function DataTable<T>({
   total,
   libelleTotal = 'Total',
   vide,
+  chargement = false,
+  lignesChargement = 5,
   className,
 }: {
   /** Légende du tableau (lue par les lecteurs d'écran). */
@@ -53,8 +56,12 @@ export function DataTable<T>({
   libelleTotal?: ReactNode;
   /** Contenu affiché quand aucune ligne n'est à montrer. */
   vide?: ReactNode;
+  /** Premier chargement : lignes fantômes à la forme du tableau, à la place de `vide`. */
+  chargement?: boolean;
+  lignesChargement?: number;
   className?: string;
 }) {
+  const enAttente = chargement && !lignes.length;
   const [tri, setTri] = useState<DataTableSort | null>(triInitial ?? null);
   const colonneTri = tri ? colonnes.find(colonne => colonne.cle === tri.cle) : undefined;
   const triees = colonneTri?.valeurTri
@@ -135,7 +142,7 @@ export function DataTable<T>({
       : null;
 
   return (
-    <div className={`data-table${className ? ` ${className}` : ''}`}>
+    <div className={`data-table${className ? ` ${className}` : ''}`} aria-busy={chargement || undefined}>
       <table>
         <caption className="sr-only">{titre}</caption>
         <thead>
@@ -173,6 +180,19 @@ export function DataTable<T>({
           </tr>
         </thead>
         <tbody>
+          {enAttente &&
+            Array.from({ length: lignesChargement }, (_, index) => (
+              <tr key={index} className="data-table-row" aria-hidden="true">
+                {colonnes.map(colonne => (
+                  <td
+                    key={colonne.cle}
+                    className={`data-table-cell is-${colonne.align ?? 'start'}${colonne.principale ? ' is-principale' : ''}`}
+                  >
+                    <Skeleton width={colonne.principale ? '70%' : '45%'} height={13} />
+                  </td>
+                ))}
+              </tr>
+            ))}
           {total && triees.length > 0 && cellules(total, libelleTotal, 'data-table-total')}
           {parGroupe
             ? parGroupe.map(({ groupe, lignes: duGroupe }) => (
@@ -184,7 +204,7 @@ export function DataTable<T>({
             : triees.map(rangee)}
         </tbody>
       </table>
-      {!triees.length && vide}
+      {!triees.length && !enAttente && vide}
     </div>
   );
 }

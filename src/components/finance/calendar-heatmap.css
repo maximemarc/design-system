@@ -13,12 +13,12 @@
 .calendar-heatmap-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
+  gap: var(--space-3);
 }
 .calendar-heatmap-head {
-  margin-bottom: 4px;
+  margin-bottom: var(--space-3);
   color: var(--muted);
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   text-align: center;
 }
 .calendar-heatmap-cell {
@@ -32,7 +32,7 @@
   background: var(--muted-surface);
   color: var(--text);
   font: inherit;
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   font-variant-numeric: tabular-nums;
   cursor: default;
 }
@@ -74,9 +74,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px 12px;
-  margin-top: 8px;
-  font-size: 0.75rem;
+  gap: var(--space-5) var(--space-13);
+  margin-top: var(--space-8);
+  font-size: var(--type-body);
 }
 .calendar-heatmap-detail {
   margin: 0;
@@ -88,15 +88,15 @@
 .calendar-heatmap-legend {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: var(--space-3);
   margin: 0;
   color: var(--muted);
 }
 .calendar-heatmap-legend span:first-child {
-  margin-right: 4px;
+  margin-right: var(--space-5);
 }
 .calendar-heatmap-legend span:last-child {
-  margin-left: 4px;
+  margin-left: var(--space-5);
 }
 .calendar-heatmap-key {
   width: 12px;

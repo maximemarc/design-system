@@ -74,11 +74,7 @@ export function Checkbox({
           onChange={event => onChange(event.target.checked)}
         />
         <span className="pr-check-box" aria-hidden="true">
-          {indeterminate ? (
-            <Minus size={11} strokeWidth={3} />
-          ) : checked ? (
-            <Check size={11} strokeWidth={3} />
-          ) : null}
+          {indeterminate ? <Minus size={11} /> : checked ? <Check size={11} /> : null}
         </span>
       </span>
       <span className="pr-check-text">

@@ -6,14 +6,14 @@
 .lab-empty p,
 .lab-empty-line,
 .lab-hint {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
   line-height: 1.5;
 }
 
 .lab-accordion {
   display: grid;
-  gap: 8px;
+  gap: var(--space-8);
 }
 
 .lab-accordion-item {
@@ -21,7 +21,7 @@
   border-radius: calc(var(--radius) * 0.6);
   background: var(--surface);
   overflow: hidden;
-  transition: border-color var(--motion-duration);
+  transition: border-color var(--motion-duration) var(--ease-out);
 }
 
 .lab-accordion-item.open {
@@ -40,19 +40,19 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding: 12px;
+  gap: var(--space-13);
+  padding: var(--space-13);
   background: none;
   border: 0;
   color: var(--text);
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   font-weight: 500;
   text-align: left;
   cursor: pointer;
 }
 
 .lab-accordion-item button svg {
-  transition: transform var(--motion-duration);
+  transition: transform var(--motion-duration) var(--ease-out);
   flex-shrink: 0;
 }
 
@@ -62,9 +62,9 @@
 }
 
 .lab-accordion-panel > div {
-  padding: 0 12px 12px;
-  font-size: 0.75rem;
-  color: var(--muted);
+  padding: 0 var(--space-13) var(--space-13);
+  font-size: var(--type-body);
+  color: var(--text);
   line-height: 1.5;
   animation: lab-fade var(--motion-duration) var(--ease-out);
 }
@@ -73,22 +73,20 @@
    Questions et réponses s'alignent sur le corps de texte, cible tactile de 48 px. */
 .design-system.scale-public .lab-accordion-item button {
   min-height: 48px;
-  padding: 14px 16px;
-  font-size: 1rem;
+  padding: var(--space-13) var(--space-21);
   font-weight: 600;
   line-height: 1.4;
 }
 .design-system.scale-public .lab-accordion-panel > div {
-  padding: 0 16px 16px;
-  font-size: 1rem;
+  padding: 0 var(--space-21) var(--space-21);
   line-height: 1.6;
 }
 
 .lab-tablist {
   position: relative;
   display: flex;
-  gap: 4px;
-  padding: 4px;
+  gap: var(--space-5);
+  padding: var(--space-5);
   background: var(--muted-surface);
   border-radius: calc(var(--radius) * 0.6);
   overflow-x: auto;
@@ -98,14 +96,14 @@
   position: relative;
   z-index: 1;
   flex: 1;
-  padding: 8px 12px;
+  padding: var(--space-8);
   border: 0;
   background: none;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   cursor: pointer;
   white-space: nowrap;
-  transition: color var(--motion-duration);
+  transition: color var(--motion-duration) var(--ease-out);
 }
 
 .lab-tablist button[aria-selected='true'] {
@@ -113,15 +111,35 @@
   font-weight: 500;
 }
 
-/* Pleine largeur, découpé par clip-path sur l'onglet actif : seul le découpage s'anime. */
+/* Pleine largeur, découpé par clip-path sur l'onglet actif : seul le découpage s'anime. Le bord
+   avant part le premier (180 ms), l'arrière le rattrape (290 ms) : deux propriétés déclarées,
+   pour que chacune ait sa durée. */
+@property --tab-left {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tab-right {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
 .lab-tab-indicator {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
+  top: var(--space-5);
+  bottom: var(--space-5);
   left: 0;
   right: 0;
-  background: var(--surface);
-  transition: clip-path var(--motion-duration) var(--ease-out);
+  background: var(--surface-selected);
+  transition:
+    --tab-right calc(var(--motion-duration) * 0.82) var(--ease-out),
+    --tab-left calc(var(--motion-duration) * 1.32) var(--ease-out);
+  clip-path: inset(0 var(--tab-right) 0 var(--tab-left) round calc(var(--radius) * 0.45));
+}
+.lab-tab-indicator[data-direction='left'] {
+  transition:
+    --tab-left calc(var(--motion-duration) * 0.82) var(--ease-out),
+    --tab-right calc(var(--motion-duration) * 1.32) var(--ease-out);
 }
 .lab-tab-indicator[data-instant] {
   transition: none;
@@ -129,9 +147,9 @@
 
 /* Changement d'onglet (souvent au clavier) : le contenu change sans animation. */
 .lab-tab-panel {
-  padding: 16px 4px 0;
-  font-size: 0.75rem;
-  color: var(--muted);
+  padding: var(--space-13) var(--space-5) 0;
+  font-size: var(--type-body);
+  color: var(--text);
   line-height: 1.5;
 }
 
@@ -145,11 +163,11 @@
   bottom: calc(100% + 8px);
   left: 50%;
   transform: translate(-50%, 4px);
-  padding: 6px 10px;
+  padding: var(--space-5) var(--space-8);
   border-radius: 6px;
   background: var(--text);
   color: var(--surface);
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -194,11 +212,11 @@
   padding: 0;
   background: var(--surface);
   color: var(--text);
-  box-shadow: -24px 0 48px -24px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--elevated-shadow);
 }
 
 .lab-drawer[open] {
-  animation: lab-slide-in calc(var(--motion-duration) * 1.5) var(--ease-drawer);
+  animation: lab-slide-in calc(var(--motion-duration) * 1.35) var(--ease-drawer);
 }
 
 /* Le glissement horizontal ferme le tiroir ; le vertical fait défiler son contenu. */
@@ -223,9 +241,9 @@
 }
 
 .lab-drawer-body {
-  padding: 24px;
+  padding: var(--space-21);
   display: grid;
-  gap: 16px;
+  gap: var(--space-21);
 }
 
 .lab-stepper {
@@ -233,16 +251,16 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 8px;
+  gap: var(--space-8);
 }
 
 .lab-stepper li {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-8);
   position: relative;
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
   min-width: 0;
 }
@@ -259,7 +277,11 @@
 }
 
 .lab-stepper li.done:not(:last-child)::after {
-  background: var(--accent);
+  background: var(--text);
+}
+/* L'étape en cours est déjà entamée : son trait part rempli d'un tiers (gradient d'objectif). */
+.lab-stepper li.current:not(:last-child)::after {
+  background: linear-gradient(to right, var(--text) 34%, var(--border) 34%);
 }
 
 .lab-step-dot {
@@ -280,15 +302,15 @@
 }
 
 .lab-stepper .current .lab-step-dot {
-  border-color: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: 0 0 0 4px var(--soft-accent);
+  border-color: var(--text);
+  color: var(--text);
+  box-shadow: 0 0 0 4px var(--muted-surface);
 }
 
 .lab-stepper .done .lab-step-dot {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--surface);
 }
 
 .lab-stepper .current {
@@ -306,13 +328,13 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 16px;
+  gap: var(--space-21);
 }
 
 .lab-timeline li {
   display: grid;
   grid-template-columns: 12px 1fr;
-  gap: 12px;
+  gap: var(--space-13);
   position: relative;
   animation: lab-fade var(--motion-duration) var(--ease-out) both;
 }
@@ -335,7 +357,7 @@
   position: absolute;
   left: 5px;
   top: 16px;
-  bottom: -16px;
+  bottom: calc(var(--space-21) * -1);
   width: 2px;
   background: var(--border);
 }
@@ -344,14 +366,14 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  margin-top: 3px;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px var(--soft-accent);
+  margin-top: var(--space-3);
+  background: var(--text);
+  box-shadow: 0 0 0 3px var(--muted-surface);
 }
 
 .lab-timeline .tone-success .lab-timeline-dot {
-  background: #2f8a5b;
-  box-shadow: 0 0 0 3px rgba(47, 138, 91, 0.18);
+  background: var(--success-dot);
+  box-shadow: 0 0 0 3px var(--success-bg);
 }
 
 .lab-timeline .tone-neutral .lab-timeline-dot {
@@ -362,8 +384,8 @@
 .lab-timeline-head {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 0.75rem;
+  gap: var(--space-8);
+  font-size: var(--type-body);
 }
 
 .lab-timeline-head strong {
@@ -371,15 +393,15 @@
 }
 
 .lab-timeline time {
-  font-size: 0.6875rem;
-  color: var(--muted);
+  font-size: var(--type-body);
+  color: var(--text);
   white-space: nowrap;
 }
 
 .lab-timeline p {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
-  margin-top: 4px;
+  margin-top: var(--space-5);
   line-height: 1.5;
 }
 
@@ -444,7 +466,7 @@
 }
 
 .lab-timeline li.is-past {
-  opacity: 0.6;
+  color: var(--muted);
 }
 .lab-timeline li.is-past strong {
   text-decoration: line-through;

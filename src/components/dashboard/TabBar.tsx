@@ -1,4 +1,5 @@
 import { type LucideIcon } from 'lucide-react';
+import { prefetchOn } from '@/lib/prefetch';
 
 export type TabBarItem = { id: string; label: string; icon: LucideIcon };
 
@@ -7,11 +8,14 @@ export function TabBar({
   items,
   current,
   onChange,
+  onIntent,
   label = 'Navigation principale',
 }: {
   items: TabBarItem[];
   current: string;
   onChange: (id: string) => void;
+  /** Appelé dès qu'on vise une entrée (survol, doigt posé, focus) : y précharger l'écran. */
+  onIntent?: (id: string) => void;
   label?: string;
 }) {
   return (
@@ -27,6 +31,7 @@ export function TabBar({
           className="tab-bar-item"
           aria-current={current === id ? 'page' : undefined}
           onClick={() => onChange(id)}
+          {...(onIntent && prefetchOn(() => onIntent(id)))}
         >
           <Icon size={22} aria-hidden="true" />
           <span>{itemLabel}</span>

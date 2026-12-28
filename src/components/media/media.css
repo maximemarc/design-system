@@ -1,0 +1,35 @@
+/* Image progressive : aperçu flou, puis image nette en fondu. */
+.progressive-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--muted-surface);
+}
+/* Le flou déborde : l'aperçu est agrandi pour que ses bords pâles restent hors cadre. */
+.progressive-image-preview {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  filter: blur(13px);
+  transform: scale(1.15);
+}
+.progressive-image img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--motion-duration) var(--ease-out);
+}
+.progressive-image[data-loaded] img {
+  opacity: 1;
+}
+@media (scripting: none) {
+  .progressive-image img {
+    opacity: 1;
+  }
+}

@@ -143,53 +143,6 @@ export function GlowCard({
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'ghost' };
 
-/** Bouton attiré par le pointeur lorsqu'il s'approche (zone d'attraction autour du bouton). */
-export function MagneticButton({
-  strength = 0.35,
-  zone = 24,
-  variant = 'primary',
-  className = '',
-  children,
-  ...props
-}: ButtonProps & { strength?: number; zone?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const allowed = useMotionAllowed(ref);
-
-  const onPointerMove = (event: PointerEvent<HTMLSpanElement>) => {
-    const button = buttonRef.current;
-    if (!allowed || !button || props.disabled || !isFinePointer(event)) return;
-    const box = button.getBoundingClientRect();
-    const dx = (event.clientX - (box.left + box.width / 2)) * strength;
-    const dy = (event.clientY - (box.top + box.height / 2)) * strength;
-    button.style.setProperty('--tx-magnet-x', `${dx}px`);
-    button.style.setProperty('--tx-magnet-y', `${dy}px`);
-  };
-  const onPointerLeave = () => {
-    buttonRef.current?.style.removeProperty('--tx-magnet-x');
-    buttonRef.current?.style.removeProperty('--tx-magnet-y');
-  };
-
-  return (
-    <span
-      ref={ref}
-      className="tx-fx-magnet"
-      style={{ '--tx-magnet-zone': `${zone}px` } as CSSProperties}
-      onPointerMove={onPointerMove}
-      onPointerLeave={onPointerLeave}
-    >
-      <button
-        type="button"
-        ref={buttonRef}
-        className={`button button-${variant} tx-fx-magnet-button ${className}`}
-        {...props}
-      >
-        {children}
-      </button>
-    </span>
-  );
-}
-
 type Wave = { id: number; x: number; y: number; size: number };
 
 /** Bouton qui émet une onde depuis le point de clic. */

@@ -67,7 +67,7 @@ export const themePresets: Record<ThemePreset, PresetValues> = {
       '--surface': '#ffffff',
       '--muted-surface': '#fbf0f4',
       '--text': '#2e2229',
-      '--muted': '#6f5a64',
+      '--muted': '#5a4650',
       '--border': '#f1e4eb',
       '--border-strong': '#e6cfda',
       '--accent-ink': '#b0245f',
@@ -75,14 +75,14 @@ export const themePresets: Record<ThemePreset, PresetValues> = {
       '--celebration-ink': '#a3214f',
       '--celebration-soft': '#fde9f0',
       '--chart-rest': '#d9c3ce',
-      '--elevated-shadow': '0 14px 30px #c52c7314',
+      '--elevated-shadow': '0 8px 34px #c52c730f',
     },
     dark: {
-      '--bg': '#1d1419',
+      '--bg': '#181014',
       '--surface': '#261a20',
       '--muted-surface': '#312229',
       '--text': '#f7ecf1',
-      '--muted': '#c3a9b5',
+      '--muted': '#d0b9c4',
       '--border': '#3e2b34',
       '--border-strong': '#553b47',
       '--accent-ink': '#f4a6c4',
@@ -90,7 +90,7 @@ export const themePresets: Record<ThemePreset, PresetValues> = {
       '--celebration-ink': '#f7b6cc',
       '--celebration-soft': '#3a2430',
       '--chart-rest': '#5a4450',
-      '--elevated-shadow': '0 14px 30px #00000055',
+      '--elevated-shadow': '0 0 #0000',
     },
   },
 };
@@ -139,7 +139,7 @@ export function designSystemStyle({
     // Mouvement permis : on laisse la valeur de tokens.css, que le réglage « mouvement
     // réduit » du système ramène à zéro (un style en ligne l'emporterait sur la requête média).
     ...(motion ? {} : { '--motion-duration': '0ms' }),
-    '--card-padding': density === 'Compact' ? '20px' : '24px',
+    '--card-padding': density === 'Compact' ? '13px' : '21px',
     // Le préréglage n'impose son encre d'accent que si l'accent est le sien.
     ...(values
       ? withoutForeignInk(dark ? values.dark : values.light, accent === undefined || accent === values.accent)

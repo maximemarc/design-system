@@ -126,12 +126,18 @@ export default function FileUpload() {
       };
       reader.onerror = () => {
         readers.current.delete(item.id);
-        update(item.id, { status: 'error', error: 'Lecture impossible. Retirez le fichier puis réessayez.' });
+        update(item.id, {
+          status: 'error',
+          error: 'Ce fichier n’a pas pu être ouvert. Retirez-le, puis ajoutez-le de nouveau.',
+        });
       };
       reader.onload = () => {
         readers.current.delete(item.id);
         if (!(reader.result instanceof ArrayBuffer) || !validSignature(reader.result, file.type)) {
-          update(item.id, { status: 'error', error: 'Le contenu ne correspond pas au format annoncé.' });
+          update(item.id, {
+            status: 'error',
+            error: 'Ce fichier semble abîmé ou mal nommé. Essayez de l’exporter à nouveau.',
+          });
           return;
         }
         const url = item.image ? URL.createObjectURL(file) : undefined;
@@ -194,7 +200,7 @@ export default function FileUpload() {
         }}
       >
         <span className="upload-symbol">
-          <UploadCloud size={28} strokeWidth={1.5} />
+          <UploadCloud size={28} />
         </span>
         <h3>{dragging ? 'Relâchez vos fichiers ici' : 'Glissez vos fichiers ici'}</h3>
         <p>ou choisissez-les depuis votre appareil</p>
@@ -256,7 +262,7 @@ export default function FileUpload() {
                     {item.status === 'ready'
                       ? 'Prêt pour l’aperçu'
                       : item.status === 'error'
-                        ? 'Erreur de lecture'
+                        ? 'À remplacer'
                         : `Lecture ${item.progress} %`}
                   </span>
                   <progress

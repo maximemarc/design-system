@@ -1,0 +1,263 @@
+/* Micro-interactions : elles répondent à un geste, une fois, et laissent la main aussitôt. */
+
+/* Cœur liquide ------------------------------------------------------ */
+
+.like-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-8);
+  border: 0;
+  border-radius: calc(var(--radius) * 0.6);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--type-body);
+  font-weight: 500;
+  transition: transform 100ms var(--ease-out);
+}
+.like-button:active {
+  transform: scale(0.94);
+}
+.like-button svg {
+  flex: none;
+}
+.like-button-outline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.like-button[aria-pressed='true'] .like-button-outline {
+  stroke: var(--accent);
+}
+.like-button-liquid {
+  fill: var(--accent);
+  transform: translateY(24px);
+  transition: transform calc(var(--motion-duration) * 0.8) var(--ease-out);
+}
+/* Seule animation au-delà de 300 ms : elle fête un geste et ne retient rien. */
+.like-button[aria-pressed='true'] .like-button-liquid {
+  transform: translateY(-4px);
+  animation: like-button-slosh calc(var(--motion-duration) * 3.2) var(--ease-out);
+}
+@keyframes like-button-slosh {
+  0% {
+    transform: translate(-9px, 24px);
+  }
+  30% {
+    transform: translate(8px, 5px) rotate(9deg);
+  }
+  50% {
+    transform: translate(-6px, 6px) rotate(-7deg);
+  }
+  68% {
+    transform: translate(4px, 3px) rotate(4deg);
+  }
+  84% {
+    transform: translate(-2px, 0) rotate(-2deg);
+  }
+}
+.like-button-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recherche qui se déroule ------------------------------------------ */
+
+.expanding-search {
+  position: relative;
+  width: min(100%, 280px);
+  height: 44px;
+  border-radius: 22px;
+  background: var(--muted-surface);
+  clip-path: inset(0 calc(100% - 44px) 0 0 round 22px);
+  transition: clip-path calc(var(--motion-duration) * 0.8) var(--ease-out);
+}
+.expanding-search[data-open] {
+  clip-path: inset(0 0 0 0 round 22px);
+  transition-duration: calc(var(--motion-duration) * 1.35);
+}
+.expanding-search-trigger {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+}
+.expanding-search .expanding-search-trigger:focus-visible {
+  outline-offset: -3px;
+}
+.expanding-search-field {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 var(--space-5) 0 44px;
+  opacity: 0;
+  transition: opacity calc(var(--motion-duration) * 0.8) var(--ease-out);
+}
+.expanding-search[data-open] .expanding-search-field {
+  opacity: 1;
+}
+.expanding-search-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: var(--type-body);
+}
+.expanding-search-field input::placeholder {
+  color: var(--muted);
+}
+.expanding-search-field input:focus-visible {
+  outline: none;
+}
+/* Le contour serait rogné par la découpe : l'anneau de focus se dessine à l'intérieur. */
+.expanding-search:has(input:focus-visible) {
+  box-shadow: inset 0 0 0 2px var(--accent-ink);
+}
+
+/* Bouton qui devient barre de progression ---------------------------- */
+
+.progress-button {
+  position: relative;
+  display: inline-grid;
+  min-width: 180px;
+}
+.progress-button > * {
+  grid-area: 1 / 1;
+}
+.progress-button .button {
+  clip-path: inset(0 round calc(var(--radius) * 0.6));
+  transition:
+    clip-path calc(var(--motion-duration) * 1.35) var(--ease-out),
+    opacity var(--motion-duration) var(--ease-out),
+    background-color var(--motion-duration) var(--ease-out);
+}
+.progress-button-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  transition: opacity calc(var(--motion-duration) * 0.6) var(--ease-out);
+}
+.progress-button[data-state='running'] .button {
+  clip-path: inset(calc(50% - 4px) 0 round 4px);
+  background: var(--border-strong);
+}
+.progress-button[data-state='running'] .progress-button-label {
+  opacity: 0;
+}
+.progress-button[data-state='done'] .button {
+  background: var(--success-bg);
+  color: var(--success);
+}
+.progress-button-bar {
+  align-self: center;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--accent);
+  clip-path: inset(0 calc(100% - var(--progress-button)) 0 0 round 4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: clip-path var(--motion-duration) var(--ease-out);
+}
+.progress-button[data-state='running'] .progress-button-bar {
+  opacity: 1;
+}
+
+/* Squelette qui se dévoile ------------------------------------------ */
+
+.skeleton-reveal {
+  display: grid;
+}
+.skeleton-reveal > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.skeleton-reveal > [data-closing] {
+  opacity: 0;
+  transition: opacity calc(var(--motion-duration) * 0.8) var(--ease-out);
+}
+.skeleton-reveal-content[data-animated] {
+  animation: skeleton-reveal calc(var(--motion-duration) * 1.35) var(--ease-out);
+}
+@keyframes skeleton-reveal {
+  from {
+    clip-path: inset(-8px 100% -8px -8px);
+  }
+  to {
+    clip-path: inset(-8px);
+  }
+}
+
+/* Bouton aimanté ----------------------------------------------------- */
+
+.magnetic-button {
+  display: inline-block;
+  margin: calc(var(--magnet-zone) * -1);
+  padding: var(--magnet-zone);
+}
+.magnetic-button .button {
+  translate: var(--magnet-x, 0) var(--magnet-y, 0);
+  transition:
+    translate 100ms var(--ease-out),
+    transform 100ms var(--ease-out),
+    background-color var(--motion-duration) var(--ease-out);
+}
+.magnetic-button:not(:hover) .button {
+  transition:
+    translate calc(var(--motion-duration) * 1.35) var(--ease-spring),
+    background-color var(--motion-duration) var(--ease-out);
+}
+
+/* Icône qui se transforme, et pulsation de réussite ------------------ */
+
+.icon-swap {
+  display: inline-grid;
+}
+.icon-swap > span {
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  transition:
+    opacity calc(var(--motion-duration) * 0.8) var(--ease-out),
+    filter calc(var(--motion-duration) * 0.8) var(--ease-out),
+    transform calc(var(--motion-duration) * 0.8) var(--ease-out);
+}
+.icon-swap > span:last-child,
+.icon-swap[data-active] > span:first-child {
+  opacity: 0;
+  filter: blur(3px);
+  transform: scale(0.7);
+}
+.icon-swap[data-active] > span:last-child {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+.success-pulse {
+  display: inline-flex;
+  border-radius: calc(var(--radius) * 0.6);
+}
+.success-pulse > .button {
+  flex: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-swap > span {
+    filter: none !important;
+    transform: none !important;
+  }
+  .like-button[aria-pressed='true'] .like-button-liquid {
+    animation: none;
+  }
+  .skeleton-reveal-content[data-animated] {
+    animation: ds-fade-in 150ms var(--ease-out);
+  }
+}

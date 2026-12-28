@@ -1,4 +1,5 @@
 import { type LabEntry } from '@/components/lab/labTypes';
+import { flowCatalog } from '@/components/lab/flowCatalog';
 import { primitivesCatalog } from '@/components/lab/primitivesCatalog';
 import { overlaysCatalog } from '@/components/lab/overlaysCatalog';
 import { backgroundsCatalog } from '@/components/lab/backgroundsCatalog';
@@ -16,7 +17,6 @@ import {
   OtpDemo,
   ComboboxDemo,
   ColorDemo,
-  StrengthDemo,
   CopyDemo,
   RingDemo,
   SkeletonDemo,
@@ -128,14 +128,6 @@ const baseLabCatalog: LabEntry[] = [
     code: `<ColorPicker label="Marque" value={color} onChange={setColor} />`,
   },
   {
-    id: 'strength',
-    name: 'Robustesse du mot de passe',
-    category: 'Saisie',
-    description: 'Critères expliqués en direct.',
-    Demo: StrengthDemo,
-    code: `<PasswordStrength value={password} />`,
-  },
-  {
     id: 'copy',
     name: 'Champ à copier',
     category: 'Saisie',
@@ -212,6 +204,11 @@ const baseLabCatalog: LabEntry[] = [
 /** Nombre de composants présentés avant le laboratoire, dans la vitrine principale. */
 export const showcaseComponentCount = 15;
 export const labStartNumber = showcaseComponentCount + 1;
-export const labCatalog: LabEntry[] = [...baseLabCatalog, ...primitivesCatalog, ...overlaysCatalog];
+export const labCatalog: LabEntry[] = [
+  ...flowCatalog,
+  ...baseLabCatalog,
+  ...primitivesCatalog,
+  ...overlaysCatalog,
+];
 export const effectsCatalog: LabEntry[] = [...textEffectsCatalog, ...backgroundsCatalog];
 export const effectsStartNumber = labStartNumber + labCatalog.length;

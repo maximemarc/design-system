@@ -1,0 +1,81 @@
+/* Parcours d'accueil : un écran, une question. */
+.onboarding {
+  display: grid;
+  gap: var(--space-34);
+  max-width: 480px;
+  min-height: 420px;
+  margin: 0 auto;
+  align-content: start;
+}
+.onboarding-screen {
+  display: grid;
+  gap: var(--space-21);
+  outline: none;
+  animation: flow-wipe-in calc(var(--motion-duration) * 1.35) var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-screen {
+    animation: ds-fade-in 150ms var(--ease-out);
+  }
+}
+.onboarding-screen h3 {
+  font-size: var(--type-title);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.onboarding-screen > p {
+  line-height: 1.55;
+}
+.onboarding-choices {
+  display: grid;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.onboarding-choices button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 55px;
+  padding: var(--space-8) var(--space-21);
+  border: 1px solid var(--border-control);
+  border-radius: calc(var(--radius) * 0.8);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--type-body);
+  font-weight: 500;
+  text-align: left;
+  transition:
+    transform 100ms var(--ease-out),
+    border-color var(--motion-duration) var(--ease-out),
+    background-color var(--motion-duration) var(--ease-out);
+}
+.onboarding-choices button:hover {
+  border-color: var(--accent);
+}
+.onboarding-choices button:active {
+  transform: scale(0.98);
+}
+.onboarding-choices button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--soft-accent);
+}
+.onboarding-plan {
+  display: grid;
+  gap: var(--space-13);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.onboarding-plan li {
+  display: flex;
+  gap: var(--space-13);
+  align-items: baseline;
+}
+.onboarding-plan strong {
+  min-width: 89px;
+  font-weight: 600;
+}

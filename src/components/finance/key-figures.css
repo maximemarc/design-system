@@ -1,7 +1,7 @@
 /* Chiffres clés : cases sur fond discret, valeurs en chiffres tabulaires. */
 .key-figures {
   display: grid;
-  gap: 12px;
+  gap: var(--space-13);
   margin: 0;
 }
 .key-figures-2 {
@@ -15,29 +15,29 @@
 }
 .key-figures div {
   min-width: 0;
-  padding: 12px 14px;
+  padding: var(--space-13);
   border-radius: var(--radius);
   background: var(--muted-surface);
 }
 .key-figures dt {
-  color: var(--muted);
-  font-size: 0.75rem;
+  color: var(--text);
+  font-size: var(--type-body);
 }
 .key-figures dd {
-  margin: 4px 0 0;
-  font-size: 1.125rem;
-  font-weight: 650;
+  margin: var(--space-5) 0 0;
+  font-size: var(--type-title);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 .key-figures .is-principal dd {
-  font-size: 1.375rem;
+  font-size: var(--type-title);
 }
 .key-figures small {
   display: block;
-  margin-top: 2px;
+  margin-top: var(--space-2);
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   font-weight: 400;
 }
 @media (max-width: 900px) {

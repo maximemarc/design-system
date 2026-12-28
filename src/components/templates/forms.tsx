@@ -26,7 +26,6 @@ import {
   Palette,
   Paperclip,
   Phone,
-  RotateCcw,
   Save,
   Send,
   Settings2,
@@ -41,9 +40,11 @@ import { Badge, Button, Switch } from '@/components/ui';
 import { type Notify } from '@/components/useToasts';
 import { createId } from '@/components/createId';
 import { Callout } from '@/components/dashboard';
-import { ColorPicker, Combobox, PasswordStrength, RangeSlider, TagInput } from '@/components/lab/inputs';
-import { Checkbox, Divider, RadioGroup, Spinner } from '@/components/lab/primitives';
-import { passwordScore } from '@/components/lab/password';
+import { ActionBar, StepProgress, SuccessMoment } from '@/components/flow';
+import { ColorPicker, Combobox, RangeSlider, TagInput } from '@/components/lab/inputs';
+import { Checkbox, Divider, RadioGroup } from '@/components/lab/primitives';
+import { IconSwap, SuccessPulse } from '@/components/micro';
+import { PasswordField, assessPassword } from '@/components/password';
 
 /* ------------------------------------------------------------------ */
 /* Outils partagés                                                     */
@@ -62,7 +63,7 @@ function focusField(id: string) {
   target?.focus();
 }
 
-/** Le titre d'un état de succès reçoit le focus à son apparition. */
+/** Au changement d'étape, le groupe de champs reçoit le focus : son nom est lu. */
 const focusOnMount = (element: HTMLElement | null) => element?.focus();
 
 function FieldError({ id, children }: { id: string; children: ReactNode }) {
@@ -140,6 +141,8 @@ const acceptedExtensions = ['png', 'jpg', 'jpeg', 'webp', 'pdf', 'doc', 'docx'];
 
 type Attachment = { id: string; name: string; size: number };
 type ContactErrors = Partial<Record<'name' | 'email' | 'phone' | 'message', string>>;
+const contactSteps = ['Vous', 'Votre demande', 'Votre message'];
+const contactFields: (keyof ContactErrors)[][] = [['name', 'email', 'phone'], [], ['message']];
 
 const formatSize = (size: number) =>
   size < 1024 * 1024
@@ -151,15 +154,15 @@ function validateContact(values: { name: string; email: string; phone: string; m
   if (values.name.trim().length < 2) errors.name = 'Indiquez votre nom (2 caractères minimum).';
   if (!values.email.trim()) errors.email = 'Indiquez votre adresse e-mail.';
   else if (!emailPattern.test(values.email.trim()))
-    errors.email = 'Adresse e-mail invalide (ex. camille.martin@exemple.fr).';
+    errors.email = 'Il manque quelque chose. Exemple : camille.martin@exemple.fr.';
   if (values.phone.trim() && !/^\+?[\d\s.-]{9,}$/.test(values.phone.trim()))
-    errors.phone = 'Format attendu : 06 12 34 56 78 ou +33 6 12 34 56 78.';
+    errors.phone = 'Il manque des chiffres. Exemple : 06 12 34 56 78.';
   if (values.message.trim().length < messageMin)
-    errors.message = `Décrivez votre demande en ${messageMin} caractères minimum.`;
+    errors.message = `Ajoutez quelques mots : il en faut un peu plus pour vous aider (${messageMin} caractères).`;
   return errors;
 }
 
-export function ContactTemplate({ notify }: { notify: Notify }) {
+export function ContactTemplate() {
   const id = useId();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -171,13 +174,15 @@ export function ContactTemplate({ notify }: { notify: Notify }) {
   const [files, setFiles] = useState<Attachment[]>([]);
   const [fileError, setFileError] = useState('');
   const [showErrors, setShowErrors] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [step, setStep] = useState(0);
+  const [moved, setMoved] = useState(false);
+  const [status, setStatus] = useState<'editing' | 'sending' | 'sent'>('editing');
   // Le Combobox garde sa saisie en interne : on le remonte lors d'une remise à zéro.
   const [revision, setRevision] = useState(0);
 
   const errors = validateContact({ name, email, phone, message });
   const visible: ContactErrors = showErrors ? errors : {};
-  const errorCount = Object.keys(visible).length;
+  const invalid = contactFields[step].filter(key => errors[key]);
   const fieldId = (key: string) => `${id}-${key}`;
   const messageDescribedBy = [`${id}-message-count`, visible.message ? `${id}-message-error` : '']
     .filter(Boolean)
@@ -194,7 +199,22 @@ export function ContactTemplate({ notify }: { notify: Notify }) {
     setFiles([]);
     setFileError('');
     setShowErrors(false);
+    setStep(0);
+    setStatus('editing');
     setRevision(previous => previous + 1);
+  };
+
+  // Simulation d'un envoi : aucune donnée ne quitte le navigateur.
+  useEffect(() => {
+    if (status !== 'sending') return;
+    const timer = window.setTimeout(() => setStatus('sent'), 900);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+
+  const goTo = (next: number) => {
+    setShowErrors(false);
+    setMoved(true);
+    setStep(next);
   };
 
   const addFiles = (list: FileList) => {
@@ -213,17 +233,14 @@ export function ContactTemplate({ notify }: { notify: Notify }) {
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const firstInvalid = Object.keys(errors)[0];
-    if (firstInvalid) {
+    if (invalid.length) {
       // Les erreurs sont rendues avant le déplacement du focus pour être lues avec le champ.
       flushSync(() => setShowErrors(true));
-      focusField(fieldId(firstInvalid));
+      focusField(fieldId(invalid[0]));
       return;
     }
-    setSent(true);
-    notify(
-      `Demande transmise au service ${service || 'Support client'} (démonstration : rien n’est envoyé).`,
-    );
+    if (step < contactSteps.length - 1) goTo(step + 1);
+    else setStatus('sending');
   };
 
   return (
@@ -237,199 +254,225 @@ export function ContactTemplate({ notify }: { notify: Notify }) {
           <h3>Contacter le support.</h3>
           <p>Renseignez votre demande : notre équipe vous répond sous 24 h ouvrées.</p>
         </div>
-        <Badge tone="accent">Démo locale</Badge>
+        <Badge>Démo locale</Badge>
       </div>
 
-      {sent ? (
-        <div className="tpl-f-success" role="status">
-          <span className="tpl-f-success-icon">
-            <CheckCircle2 size={28} aria-hidden="true" />
-          </span>
-          <h4 ref={focusOnMount} tabIndex={-1}>
-            Message envoyé !
-          </h4>
-          <p>Nous vous répondrons sous 24 h à {email.trim()}.</p>
+      {status === 'sent' ? (
+        <SuccessMoment
+          headingLevel={4}
+          title={`C’est parti, ${name.trim().split(/\s+/)[0]} !`}
+          description={`Nous vous répondons sous 24 h à ${email.trim()}. (Démonstration : rien n’est envoyé.)`}
+          secondaryAction={
+            <Button variant="ghost" onClick={reset}>
+              Envoyer un autre message
+            </Button>
+          }
+        >
           <dl className="tpl-f-summary">
             <dt>Service</dt>
             <dd>{service || 'Support client'}</dd>
             <dt>Priorité</dt>
             <dd>{priorities[priority - 1]}</dd>
-            <dt>Étiquettes</dt>
-            <dd>{tags.length ? tags.join(', ') : '—'}</dd>
-            <dt>Pièces jointes</dt>
-            <dd>{files.length ? `${files.length} fichier(s)` : 'Aucune'}</dd>
+            {files.length > 0 && (
+              <>
+                <dt>Pièces jointes</dt>
+                <dd>{files.length} fichier(s)</dd>
+              </>
+            )}
           </dl>
-          <Button
-            variant="secondary"
-            onClick={() => {
-              reset();
-              setSent(false);
-            }}
-          >
-            <RotateCcw size={15} />
-            Envoyer un autre message
-          </Button>
-        </div>
+        </SuccessMoment>
       ) : (
         <form className="tpl-f-body" noValidate aria-label="Contacter le support" onSubmit={onSubmit}>
-          <div className="tpl-f-grid">
-            <TextField
-              id={fieldId('name')}
-              label="Nom complet"
-              icon={User}
-              value={name}
-              onChange={setName}
-              error={visible.name}
-              placeholder="Camille Martin"
-              autoComplete="name"
-              maxLength={80}
-              required
-            />
-            <TextField
-              id={fieldId('email')}
-              label="Adresse e-mail"
-              icon={Mail}
-              type="email"
-              inputMode="email"
-              value={email}
-              onChange={setEmail}
-              error={visible.email}
-              placeholder="camille.martin@exemple.fr"
-              autoComplete="email"
-              maxLength={120}
-              required
-            />
-          </div>
-          <div className="tpl-f-grid">
-            <TextField
-              id={fieldId('phone')}
-              label="Téléphone"
-              optional
-              icon={Phone}
-              type="tel"
-              inputMode="tel"
-              value={phone}
-              onChange={setPhone}
-              error={visible.phone}
-              placeholder="06 12 34 56 78"
-              autoComplete="tel"
-              maxLength={20}
-            />
-            <Combobox
-              key={revision}
-              label="Service concerné"
-              options={services}
-              value={service}
-              onChange={setService}
-              placeholder="Choisir un service…"
-            />
-          </div>
+          <StepProgress steps={contactSteps} current={step} />
+          <div
+            key={step}
+            ref={moved ? focusOnMount : undefined}
+            className="flow-step"
+            role="group"
+            aria-label={contactSteps[step]}
+            tabIndex={-1}
+          >
+            {step === 0 && (
+              <>
+                <div className="tpl-f-grid">
+                  <TextField
+                    id={fieldId('name')}
+                    label="Nom complet"
+                    icon={User}
+                    value={name}
+                    onChange={setName}
+                    error={visible.name}
+                    placeholder="Camille Martin"
+                    autoComplete="name"
+                    maxLength={80}
+                    required
+                  />
+                  <TextField
+                    id={fieldId('email')}
+                    label="Adresse e-mail"
+                    icon={Mail}
+                    type="email"
+                    inputMode="email"
+                    value={email}
+                    onChange={setEmail}
+                    error={visible.email}
+                    placeholder="camille.martin@exemple.fr"
+                    autoComplete="email"
+                    maxLength={120}
+                    required
+                  />
+                </div>
+                <TextField
+                  id={fieldId('phone')}
+                  label="Téléphone"
+                  optional
+                  icon={Phone}
+                  type="tel"
+                  inputMode="tel"
+                  value={phone}
+                  onChange={setPhone}
+                  error={visible.phone}
+                  placeholder="06 12 34 56 78"
+                  autoComplete="tel"
+                  maxLength={20}
+                />
+              </>
+            )}
+            {step === 1 && (
+              <>
+                <Combobox
+                  key={revision}
+                  label="Service concerné"
+                  options={services}
+                  value={service}
+                  onChange={setService}
+                  placeholder="Choisir un service…"
+                />
+                <div className="tpl-f-field">
+                  <RangeSlider
+                    label="Niveau de priorité"
+                    min={1}
+                    max={priorities.length}
+                    value={priority}
+                    onChange={setPriority}
+                    format={value => priorities[value - 1]}
+                  />
+                  <div className="tpl-f-scale" aria-hidden="true">
+                    {priorities.map((label, index) => (
+                      <span key={label} data-active={index + 1 === priority || undefined}>
+                        {label}
+                      </span>
+                    ))}
+                  </div>
+                </div>
 
-          <TagInput label="Étiquettes de la demande" tags={tags} onChange={setTags} max={6} />
+                <TagInput label="Étiquettes de la demande" tags={tags} onChange={setTags} max={6} />
+              </>
+            )}
+            {step === 2 && (
+              <>
+                <div className="tpl-f-field" data-invalid={visible.message ? true : undefined}>
+                  <label className="field-label" htmlFor={fieldId('message')}>
+                    Message
+                  </label>
+                  <textarea
+                    id={fieldId('message')}
+                    className="tpl-f-textarea"
+                    rows={4}
+                    value={message}
+                    maxLength={messageMax}
+                    placeholder="Décrivez votre demande en détail…"
+                    required
+                    aria-invalid={visible.message ? true : undefined}
+                    aria-describedby={messageDescribedBy}
+                    onChange={event => setMessage(event.target.value)}
+                  />
+                  <div className="tpl-f-field-foot">
+                    {visible.message ? (
+                      <FieldError id={`${fieldId('message')}-error`}>{visible.message}</FieldError>
+                    ) : (
+                      <p className="lab-hint">{messageMin} caractères minimum.</p>
+                    )}
+                    <span id={`${fieldId('message')}-count`} className="tpl-f-count">
+                      {message.length}/{messageMax}
+                    </span>
+                  </div>
+                </div>
 
-          <div className="tpl-f-field">
-            <RangeSlider
-              label="Niveau de priorité"
-              min={1}
-              max={priorities.length}
-              value={priority}
-              onChange={setPriority}
-              format={value => priorities[value - 1]}
-            />
-            <div className="tpl-f-scale" aria-hidden="true">
-              {priorities.map((label, index) => (
-                <span key={label} data-active={index + 1 === priority || undefined}>
-                  {label}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="tpl-f-field" data-invalid={visible.message ? true : undefined}>
-            <label className="field-label" htmlFor={fieldId('message')}>
-              Message
-            </label>
-            <textarea
-              id={fieldId('message')}
-              className="tpl-f-textarea"
-              rows={4}
-              value={message}
-              maxLength={messageMax}
-              placeholder="Décrivez votre demande en détail…"
-              required
-              aria-invalid={visible.message ? true : undefined}
-              aria-describedby={messageDescribedBy}
-              onChange={event => setMessage(event.target.value)}
-            />
-            <div className="tpl-f-field-foot">
-              {visible.message ? (
-                <FieldError id={`${fieldId('message')}-error`}>{visible.message}</FieldError>
-              ) : (
-                <p className="lab-hint">{messageMin} caractères minimum.</p>
-              )}
-              <span id={`${fieldId('message')}-count`} className="tpl-f-count">
-                {message.length}/{messageMax}
-              </span>
-            </div>
-          </div>
-
-          <div className="tpl-f-field">
-            <span className="field-label" id={fieldId('files-label')}>
-              Pièces jointes <span className="tpl-f-optional">(facultatif)</span>
-            </span>
-            <label className="tpl-f-file">
-              <Paperclip size={14} aria-hidden="true" />
-              Ajouter des fichiers
-              <input
-                type="file"
-                multiple
-                className="sr-only"
-                accept={acceptedExtensions.map(extension => `.${extension}`).join(',')}
-                aria-labelledby={fieldId('files-label')}
-                aria-describedby={fieldId('files-hint')}
-                onChange={event => {
-                  if (event.target.files) addFiles(event.target.files);
-                  event.target.value = '';
-                }}
-              />
-            </label>
-            <p id={fieldId('files-hint')} className="lab-hint" aria-live="polite">
-              {fileError ||
-                `Images, PDF ou documents Word · 10 Mo maximum · ${files.length}/${maxAttachments}`}
-            </p>
-            {files.length > 0 && (
-              <ul className="tpl-f-files" aria-label="Fichiers joints">
-                {files.map(file => (
-                  <li key={file.id}>
-                    <Paperclip size={13} aria-hidden="true" />
-                    <span>{file.name}</span>
-                    <small>{formatSize(file.size)}</small>
-                    <button
-                      type="button"
-                      className="icon-button"
-                      aria-label={`Retirer ${file.name}`}
-                      onClick={() => setFiles(previous => previous.filter(item => item.id !== file.id))}
-                    >
-                      <X size={14} />
-                    </button>
-                  </li>
-                ))}
-              </ul>
+                <div className="tpl-f-field">
+                  <span className="field-label" id={fieldId('files-label')}>
+                    Pièces jointes <span className="tpl-f-optional">(facultatif)</span>
+                  </span>
+                  <label className="tpl-f-file">
+                    <Paperclip size={14} aria-hidden="true" />
+                    Ajouter des fichiers
+                    <input
+                      type="file"
+                      multiple
+                      className="sr-only"
+                      accept={acceptedExtensions.map(extension => `.${extension}`).join(',')}
+                      aria-labelledby={fieldId('files-label')}
+                      aria-describedby={fieldId('files-hint')}
+                      onChange={event => {
+                        if (event.target.files) addFiles(event.target.files);
+                        event.target.value = '';
+                      }}
+                    />
+                  </label>
+                  <p id={fieldId('files-hint')} className="lab-hint" aria-live="polite">
+                    {fileError ||
+                      `Images, PDF ou documents Word · 10 Mo maximum · ${files.length}/${maxAttachments}`}
+                  </p>
+                  {files.length > 0 && (
+                    <ul className="tpl-f-files" aria-label="Fichiers joints">
+                      {files.map(file => (
+                        <li key={file.id}>
+                          <Paperclip size={13} aria-hidden="true" />
+                          <span>{file.name}</span>
+                          <small>{formatSize(file.size)}</small>
+                          <button
+                            type="button"
+                            className="icon-button"
+                            aria-label={`Retirer ${file.name}`}
+                            onClick={() => setFiles(previous => previous.filter(item => item.id !== file.id))}
+                          >
+                            <X size={14} />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </>
             )}
           </div>
 
           <p className="sr-only" aria-live="polite">
-            {errorCount ? `${errorCount} champ(s) à corriger.` : ''}
+            {showErrors && invalid.length ? `${invalid.length} champ(s) à compléter.` : ''}
           </p>
-          <div className="tpl-f-actions">
-            <Button variant="secondary" onClick={reset}>
-              Effacer
-            </Button>
-            <Button type="submit">
-              <Send size={15} />
-              Envoyer le message
-            </Button>
-          </div>
+          <ActionBar
+            sticky
+            hint={
+              step === contactSteps.length - 1 && 'Vos réponses servent uniquement à traiter cette demande.'
+            }
+            primary={
+              step < contactSteps.length - 1 ? (
+                <Button type="submit">Continuer</Button>
+              ) : (
+                <Button type="submit" pending={status === 'sending'} pendingLabel="Envoi…">
+                  <Send size={15} />
+                  Envoyer le message
+                </Button>
+              )
+            }
+            secondary={
+              step > 0 && (
+                <Button variant="ghost" disabled={status === 'sending'} onClick={() => goTo(step - 1)}>
+                  Retour
+                </Button>
+              )
+            }
+          />
         </form>
       )}
     </article>
@@ -531,30 +574,31 @@ export function SettingsTemplate({ notify }: { notify: Notify }) {
   const id = useId();
   const [settings, setSettings] = useState<Settings>(defaultSettings);
   const [saved, setSaved] = useState<Settings>(defaultSettings);
-  // Compteur d'enregistrements : relance la minuterie de l'encadré à chaque enregistrement.
-  const [flash, setFlash] = useState(0);
+  // Chaque enregistrement fait pulser le bouton, qui dit « Enregistré » deux secondes.
+  const [saves, setSaves] = useState(0);
+  const [flash, setFlash] = useState(false);
   // Le sélecteur de couleur garde sa saisie en interne : on le remonte à l'annulation.
   const [revision, setRevision] = useState(0);
   const dirty = !sameSettings(settings, saved);
 
   useEffect(() => {
     if (!flash) return;
-    const timer = window.setTimeout(() => setFlash(0), 3000);
+    const timer = window.setTimeout(() => setFlash(false), 2000);
     return () => window.clearTimeout(timer);
-  }, [flash]);
+  }, [flash, saves]);
 
   const set = <K extends keyof Settings>(key: K, value: Settings[K]) =>
     setSettings(previous => ({ ...previous, [key]: value }));
 
   const save = () => {
     setSaved(settings);
-    setFlash(previous => previous + 1);
-    notify('Préférences enregistrées (démonstration : rien n’est envoyé).');
+    setSaves(previous => previous + 1);
+    setFlash(true);
   };
   const discard = () => {
     setSettings(saved);
     setRevision(previous => previous + 1);
-    setFlash(0);
+    setFlash(false);
     notify('Modifications annulées.', 'warning');
   };
 
@@ -590,17 +634,6 @@ export function SettingsTemplate({ notify }: { notify: Notify }) {
           if (dirty) save();
         }}
       >
-        {flash > 0 && (
-          <Callout
-            title="Réglages enregistrés"
-            tone="success"
-            icon={CheckCircle2}
-            onDismiss={() => setFlash(0)}
-          >
-            Vos préférences s’appliquent immédiatement.
-          </Callout>
-        )}
-
         <SettingsSection id={`${id}-appearance`} title="Apparence" icon={Palette}>
           <div className="tpl-f-grid">
             <div className="lab-stack">
@@ -717,16 +750,26 @@ export function SettingsTemplate({ notify }: { notify: Notify }) {
           </div>
         </SettingsSection>
 
-        <div className="tpl-f-actions">
-          <Button variant="secondary" disabled={!dirty} onClick={discard}>
-            <RotateCcw size={15} />
-            Annuler
-          </Button>
-          <Button type="submit" disabled={!dirty}>
-            <Save size={15} />
-            Enregistrer
-          </Button>
-        </div>
+        <ActionBar
+          sticky
+          primary={
+            <SuccessPulse trigger={saves}>
+              <Button type="submit" disabled={!dirty && !flash}>
+                <IconSwap
+                  active={flash && !dirty}
+                  from={<Save size={15} />}
+                  to={<CheckCircle2 size={15} />}
+                />
+                {flash && !dirty ? 'Enregistré' : 'Enregistrer'}
+              </Button>
+            </SuccessPulse>
+          }
+          secondary={
+            <Button variant="ghost" disabled={!dirty} onClick={discard}>
+              Annuler
+            </Button>
+          }
+        />
       </form>
     </article>
   );
@@ -757,11 +800,12 @@ function validateAuth(
     errors.name = 'Indiquez votre nom (2 caractères minimum).';
   if (!values.email.trim()) errors.email = 'Indiquez votre adresse e-mail.';
   else if (!emailPattern.test(values.email.trim()))
-    errors.email = 'Adresse e-mail invalide (ex. camille.martin@exemple.fr).';
+    errors.email = 'Il manque quelque chose. Exemple : camille.martin@exemple.fr.';
   if (!values.password) errors.password = 'Indiquez votre mot de passe.';
-  else if (tab === 'signin' && values.password.length < 8) errors.password = '8 caractères minimum.';
-  else if (tab === 'signup' && passwordScore(values.password) < 3)
-    errors.password = 'Mot de passe trop faible : respectez au moins 3 des 4 critères.';
+  else if (tab === 'signup') {
+    const { accepted, message } = assessPassword(values.password, [values.name, values.email]);
+    if (!accepted) errors.password = message;
+  }
   if (tab === 'signup' && !values.terms) errors.terms = 'Vous devez accepter les conditions d’utilisation.';
   return errors;
 }
@@ -847,13 +891,6 @@ export function AuthTemplate({ notify }: { notify: Notify }) {
   };
 
   const loading = status === 'loading';
-  const passwordDescribedBy = [
-    tab === 'signin' ? `${fieldId('password')}-hint` : '',
-    visible.password ? `${fieldId('password')}-error` : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
-
   return (
     <article className="specimen lab-example">
       <div className="specimen-label">
@@ -875,22 +912,16 @@ export function AuthTemplate({ notify }: { notify: Notify }) {
           </span>
 
           {status === 'done' ? (
-            <div className="tpl-f-success" role="status">
-              <span className="tpl-f-success-icon">
-                <CheckCircle2 size={28} aria-hidden="true" />
-              </span>
-              <h4 ref={focusOnMount} tabIndex={-1}>
-                {tab === 'signin' ? 'Bon retour parmi nous !' : `Bienvenue, ${firstName} !`}
-              </h4>
-              <p>
-                {tab === 'signin' ? 'Vous êtes connecté' : 'Votre compte est créé'} avec {email.trim()}.
-                Démonstration : aucun mot de passe n’est conservé.
-              </p>
-              <Button variant="secondary" onClick={reset}>
-                <RotateCcw size={15} />
-                Réinitialiser la démo
-              </Button>
-            </div>
+            <SuccessMoment
+              headingLevel={4}
+              title={tab === 'signin' ? 'Bon retour parmi nous !' : `Bienvenue, ${firstName} !`}
+              description={`${tab === 'signin' ? 'Vous êtes connecté' : 'Votre compte est créé'} avec ${email.trim()}. Démonstration : aucun mot de passe n’est conservé.`}
+              secondaryAction={
+                <Button variant="ghost" onClick={reset}>
+                  Réinitialiser la démo
+                </Button>
+              }
+            />
           ) : (
             <>
               <div className="tpl-f-auth-title">
@@ -980,47 +1011,54 @@ export function AuthTemplate({ notify }: { notify: Notify }) {
                     maxLength={120}
                     required
                   />
-                  <div className="tpl-f-field" data-invalid={visible.password ? true : undefined}>
-                    <label className="field-label" htmlFor={fieldId('password')}>
-                      Mot de passe
-                    </label>
-                    <div className="input-wrap">
-                      <Lock size={14} aria-hidden="true" />
-                      <input
-                        id={fieldId('password')}
-                        type={showPassword ? 'text' : 'password'}
-                        value={password}
-                        onChange={event => setPassword(event.target.value)}
-                        autoComplete={tab === 'signin' ? 'current-password' : 'new-password'}
-                        placeholder={tab === 'signin' ? 'Votre mot de passe' : '12 caractères conseillés'}
-                        maxLength={128}
-                        spellCheck={false}
-                        autoCapitalize="none"
-                        required
-                        aria-invalid={visible.password ? true : undefined}
-                        aria-describedby={passwordDescribedBy || undefined}
-                      />
-                      <button
-                        type="button"
-                        className="tpl-f-icon-toggle"
-                        aria-label="Afficher le mot de passe"
-                        aria-pressed={showPassword}
-                        aria-controls={fieldId('password')}
-                        onClick={() => setShowPassword(previous => !previous)}
-                      >
-                        {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
-                      </button>
+                  {tab === 'signup' ? (
+                    <PasswordField
+                      id={fieldId('password')}
+                      value={password}
+                      onChange={setPassword}
+                      personal={[name, email]}
+                      error={visible.password}
+                      required
+                      companion
+                      sounds
+                    />
+                  ) : (
+                    <div className="tpl-f-field" data-invalid={visible.password ? true : undefined}>
+                      <label className="field-label" htmlFor={fieldId('password')}>
+                        Mot de passe
+                      </label>
+                      <div className="input-wrap">
+                        <Lock size={14} aria-hidden="true" />
+                        <input
+                          id={fieldId('password')}
+                          type={showPassword ? 'text' : 'password'}
+                          value={password}
+                          onChange={event => setPassword(event.target.value)}
+                          autoComplete="current-password"
+                          placeholder="Votre mot de passe"
+                          maxLength={128}
+                          spellCheck={false}
+                          autoCapitalize="none"
+                          required
+                          aria-invalid={visible.password ? true : undefined}
+                          aria-describedby={visible.password ? `${fieldId('password')}-error` : undefined}
+                        />
+                        <button
+                          type="button"
+                          className="tpl-f-icon-toggle"
+                          aria-label="Afficher le mot de passe"
+                          aria-pressed={showPassword}
+                          aria-controls={fieldId('password')}
+                          onClick={() => setShowPassword(previous => !previous)}
+                        >
+                          {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
+                        </button>
+                      </div>
+                      {visible.password && (
+                        <FieldError id={`${fieldId('password')}-error`}>{visible.password}</FieldError>
+                      )}
                     </div>
-                    {tab === 'signin' && (
-                      <p id={`${fieldId('password')}-hint`} className="lab-hint">
-                        8 caractères minimum.
-                      </p>
-                    )}
-                    {visible.password && (
-                      <FieldError id={`${fieldId('password')}-error`}>{visible.password}</FieldError>
-                    )}
-                  </div>
-                  {tab === 'signup' && <PasswordStrength value={password} />}
+                  )}
 
                   {tab === 'signin' ? (
                     <div className="tpl-f-auth-row">
@@ -1048,23 +1086,15 @@ export function AuthTemplate({ notify }: { notify: Notify }) {
                 </fieldset>
 
                 <p className="sr-only" aria-live="polite">
-                  {errorCount ? `${errorCount} champ(s) à corriger.` : ''}
+                  {errorCount ? `${errorCount} champ(s) à compléter.` : ''}
                 </p>
-                <Button type="submit" className="tpl-f-submit" disabled={loading}>
-                  {loading ? (
-                    <>
-                      <Spinner
-                        size="xs"
-                        tone="current"
-                        label={tab === 'signin' ? 'Connexion en cours' : 'Création en cours'}
-                      />
-                      {tab === 'signin' ? 'Connexion…' : 'Création…'}
-                    </>
-                  ) : tab === 'signin' ? (
-                    'Se connecter'
-                  ) : (
-                    'Créer mon compte'
-                  )}
+                <Button
+                  type="submit"
+                  className="tpl-f-submit"
+                  pending={loading}
+                  pendingLabel={tab === 'signin' ? 'Connexion…' : 'Création…'}
+                >
+                  {tab === 'signin' ? 'Se connecter' : 'Créer mon compte'}
                 </Button>
               </form>
             </>

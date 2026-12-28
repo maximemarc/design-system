@@ -8,18 +8,18 @@
 .data-table table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: var(--type-body);
 }
 .data-table-head {
-  padding: 8px 10px;
+  padding: var(--space-8) var(--space-13);
   border-bottom: 1px solid var(--border);
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   font-weight: 600;
   white-space: nowrap;
 }
 .data-table-head.is-sortable {
-  padding: 0 2px;
+  padding: 0 var(--space-5);
 }
 .data-table .is-start {
   text-align: left;
@@ -30,9 +30,9 @@
 .data-table-sort {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-5);
   min-height: 36px;
-  padding: 4px 8px;
+  padding: var(--space-5) var(--space-8);
   border: 0;
   border-radius: 6px;
   background: none;
@@ -53,10 +53,10 @@
   outline-offset: 0;
 }
 .data-table-sort-icon {
-  font-size: 0.75rem;
+  font-size: var(--type-body);
 }
 .data-table-cell {
-  padding: 10px;
+  padding: var(--space-8) var(--space-13);
   border-bottom: 1px solid var(--border);
   font-weight: 400;
   font-variant-numeric: tabular-nums;
@@ -74,7 +74,7 @@
   font-weight: 600;
 }
 .data-table-group .data-table-cell {
-  font-size: 0.8125rem;
+  font-size: var(--type-body);
 }
 .data-table-total .data-table-cell:first-child,
 .data-table-group .data-table-cell:first-child {
@@ -103,8 +103,8 @@
   .data-table thead tr {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
-    margin-bottom: 8px;
+    gap: var(--space-5);
+    margin-bottom: var(--space-8);
   }
   .data-table-head {
     padding: 0;
@@ -117,18 +117,18 @@
     min-height: 44px;
     border: 1px solid var(--border);
     border-radius: 999px;
-    padding-inline: 12px;
+    padding-inline: var(--space-13);
   }
   .data-table tbody tr {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 12px;
+    gap: var(--space-8);
+    padding: var(--space-13);
     border: 1px solid var(--border);
     border-radius: 12px;
   }
   .data-table tbody tr + tr {
-    margin-top: 8px;
+    margin-top: var(--space-8);
   }
   .data-table .data-table-cell {
     padding: 0;
@@ -144,13 +144,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: var(--space-13);
     text-align: right;
   }
   .data-table td[data-label]::before {
     content: attr(data-label);
     color: var(--muted);
-    font-size: 0.75rem;
+    font-size: var(--type-body);
     text-align: left;
   }
   .data-table-total,

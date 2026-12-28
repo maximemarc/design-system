@@ -3,8 +3,8 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  font-size: 0.8125rem;
+  gap: var(--space-5);
+  font-size: var(--type-body);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -12,13 +12,13 @@
 .delta-badge-pill {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 1px 7px;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-8);
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: var(--type-body);
 }
 .delta-badge-pill [aria-hidden='true'] {
-  font-size: 0.625rem;
+  font-size: var(--type-body);
 }
 /* Encre tirée de 20 % vers --text : --success seul tombait à 4,0:1 sur sa pastille teintée posée sur
    --muted-surface (clair). Mesuré sur --surface, --bg et --muted-surface : 4,9:1 au moins en clair

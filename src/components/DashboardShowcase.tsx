@@ -207,7 +207,7 @@ export default function DashboardShowcase({ notify }: { notify: Notify }) {
             {segment<Probe>('unreachable', probe, setProbe, 'Injoignable')}
           </div>
         </div>
-        <Badge tone="accent">Démonstration : états et chiffres simulés</Badge>
+        <Badge>Démonstration : états et chiffres simulés</Badge>
       </div>
 
       <BentoGrid>

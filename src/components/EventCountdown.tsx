@@ -170,7 +170,7 @@ export default function EventCountdown({
             onChange={event => setDraft({ ...draft, date: event.target.value })}
           />
           <div className="dialog-footer">
-            <Button type="button" variant="secondary" onClick={() => setEditing(false)}>
+            <Button type="button" variant="ghost" onClick={() => setEditing(false)}>
               Annuler
             </Button>
             <Button type="submit">Mettre à jour l’aperçu</Button>

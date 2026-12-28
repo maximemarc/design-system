@@ -8,8 +8,8 @@
    les pose en style en ligne, qui l'emporte.
 
    Police : DM Sans (texte et titres). Le paquet ne la télécharge pas : la
-   vitrine la charge depuis Google Fonts, une application peut l'auto-héberger
-   (@fontsource-variable/dm-sans, axe opsz compris).
+   vitrine et les applications l'hébergent elles-mêmes (@fontsource-variable/dm-sans,
+   axe opsz compris). En attendant, « DM Sans Repli » tient la même place.
    ========================================================================== */
 
 .design-system {
@@ -17,17 +17,25 @@
   --on-accent: #ffffff;
   --radius: 12px;
   --motion-duration: 220ms;
-  --card-padding: 24px;
-  --font-text: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
+  --card-padding: 21px;
+  font-family: var(--font-text);
+}
+.app,
+.design-system {
+  --font-text: 'DM Sans Variable', 'DM Sans', 'DM Sans Repli', system-ui, sans-serif;
   /* Une seule famille sans-serif : les titres se distinguent par la graisse et la taille.
      DM Sans variable a un axe de taille optique (opsz), appliqué automatiquement. */
   --font-title: var(--font-text);
-  /* Police d'apparat (noms, grands chiffres) : chargée par l'application, Georgia sinon. */
+  /* Police d'apparat, réservée au kit Célébration (noms, titres d'un site de mariage) :
+     chargée par l'application, Georgia sinon. */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  font-family: var(--font-text);
 }
 .design-system :where(h1, h2, h3) {
   font-family: var(--font-title);
+}
+/* Gras à 600, jamais 700 : la hiérarchie tient en trois graisses (400, 500, 600). */
+:where(.app, .design-system) :where(h1, h2, h3, h4, h5, h6, strong, b, th) {
+  font-weight: 600;
 }
 /* Titre d'apparat (prénoms, grands titres d'un site public) : <h1 className="display-heading">.
    Placée après la règle des titres, à spécificité égale, elle l'emporte ; taille et graisse
@@ -53,21 +61,80 @@
   outline-offset: 4px;
 }
 
+/* Police de repli aux dimensions de DM Sans : le texte garde ses lignes quand la vraie police
+   arrive. Rapports de largeur mesurés sur du texte français à 13 px, en normal et en gras. */
+@font-face {
+  font-family: 'DM Sans Repli';
+  font-weight: 100 500;
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 103.79%;
+  ascent-override: 95.58%;
+  descent-override: 29.87%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'DM Sans Repli';
+  font-weight: 600 1000;
+  src: local('Arial Bold'), local('Liberation Sans Bold');
+  size-adjust: 100.82%;
+  ascent-override: 98.39%;
+  descent-override: 30.75%;
+  line-gap-override: 0%;
+}
+
+/* Espacements : suite de Fibonacci, le nom porte la valeur. Marges, espacements internes et
+   gouttières ne prennent que ces valeurs : 8 entre deux petits éléments, 13 entre des groupes,
+   34 entre les grandes sections ; 21 pour l'intérieur d'une carte, 2 à 5 pour les détails.
+   Les tailles (hauteur d'un bouton, cible de 44 px, icône, texte, rayon) n'en font pas partie.
+   Mise en page : 13 parts pour la barre latérale, 21 pour le contenu (≈ nombre d'or). */
+.app,
+.design-system {
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-3: 3px;
+  --space-5: 5px;
+  --space-8: 8px;
+  --space-13: 13px;
+  --space-21: 21px;
+  --space-34: 34px;
+  --space-55: 55px;
+  --space-89: 89px;
+}
+
+/* Texte : une police, trois tailles (13, 21 et 34 px, la même suite). Tout le courant en
+   --type-body, les titres en --type-title, un seul grand titre ou chiffre clé par vue en
+   --type-display. Le reste de la hiérarchie passe par la graisse (400, 500, 600) et --muted.
+   Préfixe --type- : --text-* écraserait les utilitaires de Tailwind 4 chez les applications. */
+.app,
+.design-system {
+  --type-body: 0.8125rem;
+  --type-title: 1.3125rem;
+  --type-display: 2.125rem;
+}
+/* Échelle grand public : 16, 26 et 42 px. */
+.design-system.scale-public {
+  --type-body: 1rem;
+  --type-title: 1.625rem;
+  --type-display: 2.625rem;
+}
+
 .app,
 .design-system {
   --bg: #fafbf9;
   --surface: #fff;
   --muted-surface: #f5f6f3;
   --text: #252b27;
-  /* #626a62 : 5,2:1 sur --muted-surface (l'ancien #6e756d tombait à 4,4:1). */
-  --muted: #626a62;
+  /* Texte secondaire : 7:1 au moins sur --surface, --bg et --muted-surface, saisons comprises.
+     Réservé au vraiment secondaire ; une valeur, un libellé, une date se lisent en --text. */
+  --muted: #474f48;
   --accent-ink: var(--accent);
   --border: #e8ebe5;
   --border-strong: #d6dbd3;
   /* Contour d'un contrôle dont il est le seul indice (champ, case, tuile de choix) :
      3:1 au moins contre --surface, --bg et --muted-surface (WCAG 1.4.11), préréglages compris. */
-  --border-control: color-mix(in srgb, var(--muted) 75%, var(--surface));
-  --soft-accent: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  --border-control: color-mix(in srgb, var(--muted) 68%, var(--surface));
+  /* 7 % : au-delà, l'encre d'accent posée dessus passe sous 4,5:1. */
+  --soft-accent: color-mix(in srgb, var(--accent) 7%, var(--surface));
   --accent-line: color-mix(in srgb, var(--accent) 28%, var(--border));
   --success-bg: #edf6ef;
   --success: #407951;
@@ -78,7 +145,13 @@
   --danger-bg: #fbeceb;
   --danger: #a3392e;
   --danger-dot: #d0574a;
-  --elevated-shadow: 0 12px 25px #25463212;
+  /* Seule ombre du système, pour ce qui flotte (menu, fenêtre, notification) : à peine visible.
+     Une carte posée sur la page n'en a pas, son trait suffit. */
+  --elevated-shadow: 0 8px 34px #2546320f;
+  /* Surface des éléments flottants : blanche en clair, plus claire que les cartes en sombre. */
+  --surface-overlay: var(--surface);
+  /* Segment ou onglet choisi : posé sur sa piste (--muted-surface), donc plus clair qu'elle. */
+  --surface-selected: var(--surface);
   /* Second accent des moments forts (célébration), décor seulement ; -ink pour du texte. */
   --celebration: #b08a3e;
   --celebration-ink: #7d5f22;
@@ -99,6 +172,8 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Ressort : dépasse un peu puis se cale. Réponse directe à un geste seulement. */
+  --ease-spring: linear(0, 0.36 10%, 0.75 22%, 0.98 34%, 1.07 45%, 1.08 52%, 1.04 64%, 1 78%, 1);
   background: var(--bg);
   color: var(--text);
   /* Contrôles natifs (barres de défilement, listes, dates) accordés au thème. */
@@ -107,15 +182,17 @@
 .app.dark,
 .design-system.dark {
   color-scheme: dark;
-  --bg: #171c19;
+  /* Plus un élément est proche, plus il est clair : fond < carte < flottant (voir plus bas).
+     Gris foncé teinté, jamais de noir pur. */
+  --bg: #131714;
   --surface: #1d2420;
   --muted-surface: #252e28;
   --text: #edf2ee;
-  --muted: #a3aea6;
+  --muted: #bac4bd;
   --accent-ink: color-mix(in srgb, var(--accent) 55%, white);
   --border: #333d36;
   --border-strong: #46524a;
-  --border-control: color-mix(in srgb, var(--muted) 60%, var(--surface));
+  --border-control: color-mix(in srgb, var(--muted) 56%, var(--surface));
   --soft-accent: color-mix(in srgb, var(--accent) 20%, var(--surface));
   --accent-line: color-mix(in srgb, var(--accent) 45%, var(--border));
   --success-bg: #263d2f;
@@ -127,7 +204,17 @@
   --danger-bg: #3d2624;
   --danger: #eba79f;
   --danger-dot: #e0695c;
-  --elevated-shadow: 0 12px 25px #00000040;
+  /* Aucune ombre en sombre : c'est la clarté qui dit la hauteur (valeur neutre, et non `none`,
+     pour rester valable dans une liste d'ombres). */
+  --elevated-shadow: 0 0 #0000;
+  --surface-overlay: color-mix(in srgb, white 7%, var(--surface));
+  --surface-selected: color-mix(in srgb, white 16%, var(--muted-surface));
+  --muted-surface-overlay: color-mix(in srgb, white 7%, var(--muted-surface));
+  --muted-overlay: color-mix(in srgb, white 30%, var(--muted));
+  --border-overlay: color-mix(in srgb, white 9%, var(--border));
+  --border-strong-overlay: color-mix(in srgb, white 9%, var(--border-strong));
+  --border-control-overlay: color-mix(in srgb, var(--muted-overlay) 56%, var(--surface-overlay));
+  --soft-accent-overlay: color-mix(in srgb, var(--accent) 20%, var(--surface-overlay));
   --celebration-ink: #e0c58a;
   --celebration-soft: #2e2a20;
   --chart-1: #e0558f;
@@ -136,6 +223,40 @@
   --chart-4: #3d97d9;
   --chart-5: #1fae8a;
   --chart-rest: #46524a;
+}
+
+/* Éléments flottants en sombre : ils prennent la surface du dessus, et tout ce qui en dépend. */
+.dark
+  :is(
+    .modal,
+    .ov-alert,
+    .lab-drawer,
+    .lab-command,
+    .ov-menu,
+    .ov-hovercard-card,
+    .ov-dock,
+    .ov-dock-tip,
+    .pr-crumb-menu,
+    .lab-combobox ul,
+    .filter-menu-popover,
+    .date-picker-popover,
+    .line-chart-tooltip,
+    .stacked-chart-tooltip,
+    .ds-sankey-tooltip,
+    .toast,
+    .toast-item,
+    .search-results,
+    .sidebar.mobile-open,
+    .lab-kanban-card.dragging,
+    .seating-guest.dragging
+  ) {
+  --surface: var(--surface-overlay);
+  --muted-surface: var(--muted-surface-overlay);
+  --muted: var(--muted-overlay);
+  --border: var(--border-overlay);
+  --border-strong: var(--border-strong-overlay);
+  --border-control: var(--border-control-overlay);
+  --soft-accent: var(--soft-accent-overlay);
 }
 
 /* Durée par défaut aussi sur la racine de la vitrine, qui n'a pas la classe .design-system. */
@@ -179,6 +300,8 @@
     --border: color-mix(in srgb, var(--text) 55%, var(--surface)) !important;
     --border-strong: color-mix(in srgb, var(--text) 65%, var(--surface)) !important;
     --border-control: color-mix(in srgb, var(--text) 70%, var(--surface)) !important;
+    --muted-overlay: color-mix(in srgb, var(--text) 85%, var(--surface)) !important;
+    --border-control-overlay: color-mix(in srgb, var(--text) 75%, var(--surface)) !important;
   }
 }
 /* Bascule de thème par switchTheme() : fondu enchaîné de toute la page, sans déplacement. */

@@ -6,6 +6,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
   type KeyboardEvent,
   type PointerEvent,
   type ReactNode,
@@ -71,9 +72,11 @@ export type TabItem = { id: string; label: string; content: ReactNode };
 
 export function AnimatedTabs({ tabs, label }: { tabs: TabItem[]; label: string }) {
   const [active, setActive] = useState(tabs[0]?.id);
-  // Indicateur : bord gauche et bord droit en px, dessinés par un clip-path (pas de `width`
-  // animée, qui recalcule la mise en page à chaque image). Changement au clavier : sans animation.
+  // Indicateur : bord gauche et bord droit en px, dessinés par un clip-path en CSS (pas de `width`
+  // animée, qui recalcule la mise en page à chaque image). Le sens dit quel bord part le premier.
+  // Changement au clavier : sans animation.
   const [indicator, setIndicator] = useState({ left: 0, right: 0 });
+  const [direction, setDirection] = useState<'left' | 'right'>('right');
   const [instant, setInstant] = useState(true);
   const refs = useRef(new Map<string, HTMLButtonElement>());
   const baseId = useId();
@@ -106,12 +109,13 @@ export function AnimatedTabs({ tabs, label }: { tabs: TabItem[]; label: string }
         <span
           className="lab-tab-indicator"
           data-instant={instant || undefined}
-          style={{
-            clipPath: `inset(0 ${indicator.right}px 0 ${indicator.left}px round calc(var(--radius) * 0.45))`,
-          }}
+          data-direction={direction}
+          style={
+            { '--tab-left': `${indicator.left}px`, '--tab-right': `${indicator.right}px` } as CSSProperties
+          }
           aria-hidden="true"
         />
-        {tabs.map(tab => (
+        {tabs.map((tab, index) => (
           <button
             key={tab.id}
             ref={element => {
@@ -126,6 +130,7 @@ export function AnimatedTabs({ tabs, label }: { tabs: TabItem[]; label: string }
             tabIndex={tab.id === active ? 0 : -1}
             onClick={() => {
               setInstant(false);
+              setDirection(index < tabs.findIndex(item => item.id === active) ? 'left' : 'right');
               setActive(tab.id);
             }}
           >

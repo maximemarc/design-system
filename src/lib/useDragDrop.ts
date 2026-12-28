@@ -8,7 +8,14 @@ type Gesture = {
   startY: number;
   dragging: boolean;
   over: string | null;
+  /** Dernière position et vitesse horizontale (px/ms), pour l'inclinaison. */
+  lastX: number;
+  lastTime: number;
+  velocity: number;
 };
+
+/** Inclinaison maximale d'un élément glissé, en degrés. */
+const maxTilt = 8;
 
 function swallow(event: Event) {
   event.preventDefault();
@@ -35,7 +42,8 @@ function settle(element: HTMLElement, from: string) {
  * - au doigt, seule la poignée (`data-drag-handle`) déclenche le glissement : le reste de
  *   l'élément laisse défiler la page ;
  * - la cible est l'élément `data-drop-id` sous le pointeur ; au lâcher, l'élément glisse
- *   jusqu'à sa nouvelle place (ou revient à l'ancienne) au lieu d'y sauter.
+ *   jusqu'à sa nouvelle place (ou revient à l'ancienne) au lieu d'y sauter ;
+ * - il penche dans le sens du geste, d'autant plus qu'on va vite, et se redresse à l'arrêt.
  */
 export function useDragDrop(onDrop: (id: string, targetId: string) => void) {
   const gesture = useRef<Gesture | null>(null);
@@ -54,6 +62,20 @@ export function useDragDrop(onDrop: (id: string, targetId: string) => void) {
     settle(element, `${drop.left - rect.left}px ${drop.top - rect.top}px`);
   });
 
+  const tilt = (active: Gesture) => {
+    if (reducedMotion()) return;
+    let angle = 0;
+    const frame = () => {
+      if (gesture.current !== active) return;
+      const target = Math.max(-maxTilt, Math.min(maxTilt, active.velocity * 9));
+      angle += (target - angle) * 0.18;
+      active.velocity *= 0.9; // sans nouveau mouvement, l'élément se redresse
+      active.element.style.rotate = `${angle.toFixed(2)}deg`;
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  };
+
   const end = (event: PointerEvent<HTMLElement>, cancelled: boolean) => {
     const active = gesture.current;
     if (!active || active.pointerId !== event.pointerId) return;
@@ -63,6 +85,7 @@ export function useDragDrop(onDrop: (id: string, targetId: string) => void) {
     // Le clic qui suit le lâcher ne doit pas compter comme un clic sur l'élément.
     element.addEventListener('click', swallow, { capture: true, once: true });
     window.setTimeout(() => element.removeEventListener('click', swallow, { capture: true }), 0);
+    element.style.rotate = '';
     const rect = element.getBoundingClientRect();
     element.style.translate = '';
     element.style.zIndex = '';
@@ -90,6 +113,9 @@ export function useDragDrop(onDrop: (id: string, targetId: string) => void) {
         startY: event.clientY,
         dragging: false,
         over: null,
+        lastX: event.clientX,
+        lastTime: event.timeStamp,
+        velocity: 0,
       };
     },
     onPointerMove: (event: PointerEvent<HTMLElement>) => {
@@ -103,7 +129,12 @@ export function useDragDrop(onDrop: (id: string, targetId: string) => void) {
         active.element.setPointerCapture(event.pointerId);
         active.element.style.zIndex = '20';
         setDragging(id);
+        tilt(active);
       }
+      const elapsed = event.timeStamp - active.lastTime;
+      if (elapsed > 0) active.velocity = (event.clientX - active.lastX) / elapsed;
+      active.lastX = event.clientX;
+      active.lastTime = event.timeStamp;
       // `translate` et non `transform` : l'élément garde son propre transform (centrage, échelle).
       active.element.style.translate = `${dx}px ${dy}px`;
       // L'élément saisi est sous le pointeur : on regarde ce qu'il y a dessous.

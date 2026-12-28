@@ -3,6 +3,7 @@ import '@/components/advanced.css';
 import { Archive, ArrowRight, Check, FileText, ShieldCheck, Table2, Users } from 'lucide-react';
 import DataTable, { type TableColumn } from '@/components/DataTable';
 import { Badge, Button, Modal } from '@/components/ui';
+import { StepProgress } from '@/components/flow';
 
 type Member = { id: string; name: string; email: string; role: string; active: boolean };
 const members: Member[] = [
@@ -142,11 +143,7 @@ export default function AdvancedShowcase({ notify }: { notify: (message: string)
         onClose={close}
         title={step === 1 ? 'Imaginer un nouveau projet' : 'Tout est prêt ?'}
       >
-        <div className="dialog-progress">
-          <span className={step === 1 ? 'current' : ''}>01 · Informations</span>
-          <ArrowRight size={13} />
-          <span className={step === 2 ? 'current' : ''}>02 · Vérification</span>
-        </div>
+        <StepProgress steps={['Informations', 'Vérification']} current={step - 1} />
         {step === 1 ? (
           <form
             className="dialog-form"
@@ -178,7 +175,7 @@ export default function AdvancedShowcase({ notify }: { notify: (message: string)
               onChange={event => setDescription(event.target.value)}
             />
             <div className="dialog-footer">
-              <Button type="button" variant="secondary" onClick={close}>
+              <Button type="button" variant="ghost" onClick={close}>
                 Annuler
               </Button>
               <Button type="submit">
@@ -196,7 +193,7 @@ export default function AdvancedShowcase({ notify }: { notify: (message: string)
             </dl>
             <p className="demo-note">Ce parcours illustre une création : aucun projet ne sera enregistré.</p>
             <div className="dialog-footer">
-              <Button variant="secondary" onClick={() => setStep(1)}>
+              <Button variant="ghost" onClick={() => setStep(1)}>
                 Retour
               </Button>
               <Button
@@ -217,7 +214,7 @@ export default function AdvancedShowcase({ notify }: { notify: (message: string)
           aucune donnée réelle ne sera modifiée.
         </p>
         <div className="dialog-footer">
-          <Button variant="secondary" autoFocus onClick={close}>
+          <Button variant="ghost" autoFocus onClick={close}>
             Garder l’exemple
           </Button>
           <Button

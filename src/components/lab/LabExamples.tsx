@@ -7,33 +7,18 @@ import {
   MessageSquareText,
   Palette,
   Plus,
-  RotateCcw,
-  ShieldCheck,
   ShoppingBag,
   Sparkles,
   Undo2,
 } from 'lucide-react';
 import { Badge, Button } from '@/components/ui';
 import { type Notify } from '@/components/useToasts';
-import {
-  Accordion,
-  Drawer,
-  Stepper,
-  Timeline,
-  Tooltip,
-  type TimelineEntry,
-} from '@/components/lab/disclosure';
-import {
-  ColorPicker,
-  CopyField,
-  OtpInput,
-  PasswordStrength,
-  RangeSlider,
-  Rating,
-  TagInput,
-} from '@/components/lab/inputs';
-import { passwordScore } from '@/components/lab/password';
-import { Carousel, NumberTicker, ProgressRing, SpotlightCard } from '@/components/lab/display';
+import { Accordion, Drawer, Timeline, Tooltip, type TimelineEntry } from '@/components/lab/disclosure';
+import { CopyField, RangeSlider, Rating } from '@/components/lab/inputs';
+import { EmptyState } from '@/components/lab/primitives';
+import { OnboardingTemplate } from '@/components/templates/onboarding';
+import { PricingTemplate } from '@/components/templates/pricing';
+import { Carousel, NumberTicker, SpotlightCard } from '@/components/lab/display';
 import { CommandPalette, KanbanBoard, type KanbanCard } from '@/components/lab/workflow';
 import { AuthTemplate, ContactTemplate, SettingsTemplate } from '@/components/templates/forms';
 import {
@@ -43,142 +28,6 @@ import {
 } from '@/components/templates/workspace';
 import { AnalyticsTemplate, BlogArticleTemplate, SaasLandingTemplate } from '@/components/templates/pages';
 import '@/components/lab/lab.css';
-
-const onboardingSteps = ['Compte', 'Vérification', 'Préférences', 'Prêt'];
-
-function OnboardingExample({ notify }: { notify: Notify }) {
-  const [step, setStep] = useState(0);
-  const [name, setName] = useState('');
-  const [password, setPassword] = useState('');
-  const [code, setCode] = useState('');
-  const [color, setColor] = useState('#477b60');
-  const [size, setSize] = useState(8);
-  const [interests, setInterests] = useState<string[]>(['Design']);
-  const canContinue = [
-    name.trim().length > 1 && passwordScore(password) >= 3,
-    code.length === 6,
-    interests.length > 0,
-    true,
-  ][step];
-  const restart = () => {
-    setStep(0);
-    setName('');
-    setPassword('');
-    setCode('');
-    setInterests(['Design']);
-  };
-  return (
-    <article className="specimen lab-example">
-      <div className="specimen-label">
-        A <span>Parcours d’inscription</span>
-        <ShieldCheck size={17} />
-      </div>
-      <div className="advanced-heading">
-        <div>
-          <h3>Bienvenue dans votre espace.</h3>
-          <p>Étapes, robustesse, code et préférences réunis dans un seul parcours.</p>
-        </div>
-        <ProgressRing size={84} value={(step / (onboardingSteps.length - 1)) * 100} label="Profil" />
-      </div>
-      <Stepper steps={onboardingSteps} current={step} />
-      <form
-        className="lab-example-body"
-        onSubmit={event => {
-          event.preventDefault();
-          if (!canContinue) return;
-          if (step === 2) notify(`Espace prêt pour ${name.trim()}. Démonstration : aucun compte créé.`);
-          setStep(step + 1);
-        }}
-      >
-        {step === 0 && (
-          <div className="lab-split">
-            <div className="lab-stack">
-              <label className="field-label" htmlFor="onboard-name">
-                Nom complet
-              </label>
-              <div className="input-wrap">
-                <input
-                  id="onboard-name"
-                  value={name}
-                  maxLength={60}
-                  autoComplete="off"
-                  onChange={event => setName(event.target.value)}
-                  placeholder="Camille Martin"
-                />
-              </div>
-              <label className="field-label" htmlFor="onboard-password">
-                Mot de passe d’exemple
-              </label>
-              <div className="input-wrap">
-                <input
-                  id="onboard-password"
-                  type="password"
-                  autoComplete="new-password"
-                  value={password}
-                  onChange={event => setPassword(event.target.value)}
-                />
-              </div>
-            </div>
-            <PasswordStrength value={password} />
-          </div>
-        )}
-        {step === 1 && (
-          <div className="lab-stack">
-            <OtpInput label="Saisissez n’importe quel code à 6 chiffres" value={code} onChange={setCode} />
-            <p className="lab-hint">Démonstration : aucun code n’est réellement envoyé.</p>
-          </div>
-        )}
-        {step === 2 && (
-          <div className="lab-split">
-            <div className="lab-stack">
-              <TagInput label="Centres d’intérêt" tags={interests} onChange={setInterests} max={5} />
-              <RangeSlider
-                label="Taille de l’équipe"
-                min={1}
-                max={50}
-                value={size}
-                onChange={setSize}
-                format={value => `${value} pers.`}
-              />
-            </div>
-            <ColorPicker label="Couleur de l’espace" value={color} onChange={setColor} />
-          </div>
-        )}
-        {step === 3 && (
-          <div className="lab-success" style={{ borderColor: color }}>
-            <CheckCircle2 size={28} style={{ color }} />
-            <div>
-              <strong>Tout est prêt, {name.trim()} !</strong>
-              <p>
-                {size} personne(s) · {interests.join(', ')}
-              </p>
-            </div>
-          </div>
-        )}
-        <div className="lab-example-actions">
-          {step > 0 && step < 3 && (
-            <Button variant="secondary" onClick={() => setStep(step - 1)}>
-              Retour
-            </Button>
-          )}
-          {step < 3 ? (
-            <Button type="submit" disabled={!canContinue}>
-              {step === 2 ? 'Terminer' : 'Continuer'}
-            </Button>
-          ) : (
-            <Button variant="secondary" onClick={restart}>
-              <RotateCcw size={15} />
-              Recommencer
-            </Button>
-          )}
-        </div>
-        {step === 0 && !canContinue && (
-          <p className="lab-hint">Indiquez un nom et un mot de passe d’au moins niveau « Bon ».</p>
-        )}
-      </form>
-    </article>
-  );
-}
 
 const columns = [
   { id: 'todo', title: 'À faire' },
@@ -339,7 +188,7 @@ function ProductExample({ notify }: { notify: Notify }) {
         <div className="lab-stack">
           <div className="lab-product-head">
             <div>
-              <Badge tone="accent">
+              <Badge>
                 <Sparkles size={12} />
                 Nouveauté
               </Badge>
@@ -377,7 +226,7 @@ function ProductExample({ notify }: { notify: Notify }) {
             </Button>
             <Button variant="secondary" onClick={() => setReviews(true)}>
               <MessageSquareText size={15} />
-              Avis (3)
+              Avis
             </Button>
           </div>
           <Accordion
@@ -393,31 +242,11 @@ function ProductExample({ notify }: { notify: Notify }) {
         </div>
       </div>
       <Drawer open={reviews} onClose={() => setReviews(false)} title="Avis clients">
-        <Timeline
-          items={[
-            {
-              id: 'r1',
-              title: 'Julie · 5/5',
-              time: 'Il y a 2 j',
-              description: 'Une lumière très douce, parfaite le soir.',
-              tone: 'success',
-            },
-            {
-              id: 'r2',
-              title: 'Marc · 4/5',
-              time: 'Il y a 1 sem.',
-              description: 'Belle finition, câble un peu court.',
-            },
-            {
-              id: 'r3',
-              title: 'Inès · 5/5',
-              time: 'Il y a 3 sem.',
-              description: 'Emballage soigné.',
-              tone: 'success',
-            },
-          ]}
+        <EmptyState
+          title="Pas encore d’avis"
+          description="Seuls les avis d’acheteurs vérifiés s’affichent ici, bons ou mauvais."
+          size="sm"
         />
-        <p className="lab-hint">Avis fictifs de démonstration.</p>
       </Drawer>
     </article>
   );
@@ -440,18 +269,18 @@ export default function LabExamples({
           <h2 id="lab-examples-title">Des composants aux écrans complets.</h2>
           <p>
             {withTemplates
-              ? 'Douze compositions réelles, du formulaire à la page complète, qui assemblent les pièces du laboratoire. Aucune donnée n’est envoyée.'
-              : 'Trois compositions réelles qui assemblent les pièces du laboratoire. Retrouvez-en neuf autres dans Modèles. Aucune donnée n’est envoyée.'}
+              ? 'Treize compositions réelles, du formulaire à la page complète, qui assemblent les pièces du laboratoire. Aucune donnée n’est envoyée.'
+              : 'Trois compositions réelles qui assemblent les pièces du laboratoire. Retrouvez-en dix autres dans Modèles. Aucune donnée n’est envoyée.'}
           </p>
         </div>
       </div>
       <div className="lab-examples">
-        <OnboardingExample notify={notify} />
+        <OnboardingTemplate />
         <ProjectExample notify={notify} />
         <ProductExample notify={notify} />
         {withTemplates && (
           <>
-            <ContactTemplate notify={notify} />
+            <ContactTemplate />
             <SettingsTemplate notify={notify} />
             <AuthTemplate notify={notify} />
             <FileManagerTemplate notify={notify} />
@@ -460,6 +289,7 @@ export default function LabExamples({
             <SaasLandingTemplate notify={notify} />
             <AnalyticsTemplate notify={notify} />
             <BlogArticleTemplate notify={notify} />
+            <PricingTemplate notify={notify} />
           </>
         )}
       </div>

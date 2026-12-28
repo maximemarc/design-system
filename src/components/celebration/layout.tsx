@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { Check, Minus, PanelLeft, type LucideIcon } from 'lucide-react';
+import { prefetchOn } from '@/lib/prefetch';
 import { SidebarContext, useSidebar } from './helpers';
 
 /**
@@ -184,11 +185,14 @@ export function SidebarNav({
   items,
   current,
   onSelect,
+  onIntent,
 }: {
   label: string;
   items: SidebarNavItem[];
   current: string;
   onSelect?: (id: string) => void;
+  /** Appelé dès qu'on vise une entrée (survol, doigt posé, focus) : y précharger l'écran. */
+  onIntent?: (id: string) => void;
 }) {
   const { collapsed } = useSidebar();
   return (
@@ -200,6 +204,7 @@ export function SidebarNav({
           aria-current={current === id ? 'page' : undefined}
           aria-label={collapsed ? itemLabel : undefined}
           title={collapsed ? itemLabel : undefined}
+          {...(onIntent && prefetchOn(() => onIntent(id)))}
           onClick={
             onSelect
               ? event => {

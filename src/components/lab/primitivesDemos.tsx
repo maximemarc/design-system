@@ -38,7 +38,7 @@ export function CheckboxDemo() {
         indeterminate={some}
         onChange={() => setSelected(all ? [] : channels.map(channel => channel.id))}
       />
-      <div className="lab-stack" style={{ paddingLeft: 28, gap: 8 }}>
+      <div className="lab-stack" style={{ paddingLeft: 34, gap: 8 }}>
         {channels.map(channel => (
           <Checkbox
             key={channel.id}
@@ -180,13 +180,13 @@ export function KbdDemo() {
 export function SpinnerDemo() {
   return (
     <div className="lab-stack">
-      <div className="lab-row" style={{ gap: 20 }}>
+      <div className="lab-row" style={{ gap: 21 }}>
         <Spinner variant="ring" />
         <Spinner variant="dots" />
         <Spinner variant="bars" />
         <Spinner variant="pulse" />
       </div>
-      <div className="lab-row" style={{ gap: 20 }}>
+      <div className="lab-row" style={{ gap: 21 }}>
         <Spinner size="xs" />
         <Spinner size="sm" />
         <Spinner size="md" />
@@ -203,7 +203,7 @@ export function SpinnerDemo() {
 }
 
 const tones = [
-  { tone: 'accent', label: 'Accent' },
+  { tone: 'accent', label: 'Neutre' },
   { tone: 'success', label: 'Succès' },
   { tone: 'warning', label: 'Avertissement' },
   { tone: 'danger', label: 'Danger' },

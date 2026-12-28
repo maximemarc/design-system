@@ -1,30 +1,30 @@
 .advanced-gallery {
   display: grid;
-  gap: 24px;
-  margin-top: 24px;
+  gap: var(--space-21);
+  margin-top: var(--space-21);
 }
 .advanced-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: var(--space-21);
+  margin-bottom: var(--space-21);
 }
 .advanced-heading h3 {
-  font-size: 1.0625rem;
+  font-size: var(--type-title);
   letter-spacing: -0.014em;
 }
 .advanced-heading p {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
-  margin-top: 8px;
+  margin-top: var(--space-8);
 }
 .table-toolbar {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-13);
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin-bottom: var(--space-13);
 }
 .table-toolbar .input-wrap {
   min-width: 200px;
@@ -32,20 +32,18 @@
   flex: 1;
 }
 .table-toolbar > span {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
 }
 .table-scroll {
   overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius) * 0.65);
 }
 .showcase-data-table table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
   min-width: 470px;
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
 }
 .showcase-data-table th {
   background: var(--muted-surface);
@@ -54,7 +52,7 @@
 }
 .showcase-data-table th,
 .showcase-data-table td {
-  padding: 14px 16px;
+  padding: var(--space-13);
   border-bottom: 1px solid var(--border);
 }
 .showcase-data-table th:first-child,
@@ -65,12 +63,13 @@
 .showcase-data-table th button {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   background: none;
   border: 0;
   padding: 0;
   font: inherit;
   color: inherit;
+  min-height: 24px;
 }
 .showcase-data-table tr:last-child td {
   border-bottom: 0;
@@ -88,126 +87,112 @@
 }
 .table-member {
   display: flex;
-  gap: 12px;
+  gap: var(--space-13);
   align-items: center;
 }
 .table-member .avatar {
   width: 32px;
   height: 32px;
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   flex-shrink: 0;
 }
 .table-member strong {
   display: block;
   font-weight: 500;
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
 }
 .table-member div > span {
   display: block;
   color: var(--muted);
-  font-size: 0.6875rem;
-  margin-top: 4px;
+  font-size: var(--type-body);
+  margin-top: var(--space-5);
 }
 .table-pagination {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-top: 16px;
-  color: var(--muted);
-  font-size: 0.6875rem;
+  gap: var(--space-13);
+  margin-top: var(--space-13);
+  color: var(--text);
+  font-size: var(--type-body);
 }
 .table-pagination > div {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-8);
 }
 .table-pagination .button {
-  padding: 6px;
+  padding: var(--space-8);
 }
 .table-empty {
   text-align: center;
-  padding: 32px !important;
+  padding: var(--space-34) !important;
   color: var(--muted);
 }
 .table-empty .button {
   display: flex;
-  margin: 8px auto 0;
+  margin: var(--space-8) auto 0;
 }
 .dialog-examples {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: var(--space-21);
 }
 .dialog-examples > div {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--space-13);
 }
 .dialog-example-icon {
   display: flex;
-  padding: 12px;
-  background: var(--soft-accent);
-  color: var(--accent-ink);
+  padding: var(--space-13);
+  background: var(--muted-surface);
+  color: var(--text);
   border-radius: calc(var(--radius) * 0.7);
 }
 .dialog-examples h3 {
-  font-size: 0.8125rem;
+  font-size: var(--type-body);
 }
 .dialog-examples p {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
   flex: 1;
 }
 .dialog-examples .button {
-  font-size: 0.6875rem;
   white-space: normal;
   text-align: left;
-  padding: 9px 10px;
+  padding: var(--space-8) var(--space-13);
 }
 .demo-note {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
-  margin-top: 24px;
-}
-.dialog-progress {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.6875rem;
-  color: var(--muted);
-  padding: 20px 0;
-  border-bottom: 1px solid var(--border);
-}
-.dialog-progress .current {
-  color: var(--accent-ink);
-  font-weight: 500;
+  margin-top: var(--space-21);
 }
 .dialog-form {
-  margin-top: 24px;
+  margin-top: var(--space-21);
 }
 .dialog-form label {
   display: flex;
   justify-content: space-between;
-  font-size: 0.75rem;
+  font-size: var(--type-body);
   font-weight: 500;
-  margin: 16px 0 8px;
+  margin: var(--space-21) 0 var(--space-8);
 }
 .dialog-form label span {
   font-weight: 400;
   color: var(--muted);
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
 }
 .dialog-form input,
 .dialog-form textarea {
   display: block;
   width: 100%;
-  background: var(--bg);
+  background: var(--surface);
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: calc(var(--radius) * 0.6);
-  padding: 12px;
+  padding: var(--space-13);
   font: inherit;
 }
 .dialog-form textarea {
@@ -218,21 +203,30 @@
   display: flex;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 12px;
-  padding-top: 24px;
+  gap: var(--space-13);
+  padding-top: var(--space-21);
+}
+/* Téléphone : l'action principale, dernière de la rangée, prend la place restante. */
+@media (max-width: 600px) {
+  .dialog-footer .button {
+    min-height: 48px;
+  }
+  .dialog-footer .button:last-child {
+    flex: 1;
+  }
 }
 .dialog-summary {
   display: grid;
-  gap: 8px;
-  margin: 24px 0 0;
+  gap: var(--space-5);
+  margin: var(--space-21) 0 0;
 }
 .dialog-summary dt {
-  font-size: 0.6875rem;
-  color: var(--muted);
+  font-size: var(--type-body);
+  color: var(--text);
 }
 .dialog-summary dd {
-  margin: 0 0 12px;
-  font-size: 0.8125rem;
+  margin: 0 0 var(--space-8);
+  font-size: var(--type-body);
   overflow-wrap: anywhere;
 }
 .modal {
@@ -246,11 +240,11 @@
 @media (max-width: 800px) {
   .dialog-examples {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: var(--space-21);
   }
   .dialog-examples > div {
     border-bottom: 1px solid var(--border);
-    padding-bottom: 24px;
+    padding-bottom: var(--space-21);
   }
   .dialog-examples > div:last-child {
     border-bottom: 0;
@@ -261,14 +255,10 @@
     flex-wrap: wrap;
   }
   .table-pagination {
-    font-size: 0.6875rem;
-    gap: 8px;
+    gap: var(--space-8);
   }
   .table-pagination > div {
-    gap: 8px;
-  }
-  .advanced-heading h3 {
-    font-size: 0.9375rem;
+    gap: var(--space-8);
   }
 }
 @media (max-width: 400px) {

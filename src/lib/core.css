@@ -25,7 +25,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px;
+  padding: var(--space-8);
   color: var(--muted);
   border-radius: 6px;
 }
@@ -34,29 +34,29 @@
   color: var(--text);
 }
 .eyebrow {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   letter-spacing: 0.164em;
   font-weight: 600;
-  color: var(--accent-ink);
+  color: var(--muted);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
 }
 .eyebrow > span {
   width: 5px;
   height: 5px;
-  background: var(--accent);
+  background: currentColor;
   border-radius: 50%;
 }
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: var(--space-8);
   border-radius: calc(var(--radius) * 0.6);
   border: 1px solid transparent;
-  padding: 11px 15px;
-  font-size: 0.75rem; /* 12 px : la petite taille garde le plancher de 11 px */
+  padding: var(--space-13) var(--space-21);
+  font-size: var(--type-body); /* 12 px : la petite taille garde le plancher de 11 px */
   font-weight: 500;
   white-space: nowrap;
   line-height: 1.4;
@@ -81,7 +81,6 @@
 .button-primary {
   background: var(--accent);
   color: var(--on-accent, #fff);
-  box-shadow: 0 3px 5px #00000008;
 }
 .button-primary:hover {
   filter: brightness(0.94);
@@ -98,43 +97,80 @@
 .dark .button-secondary {
   border-color: var(--border-control, var(--border));
 }
+/* Action secondaire par défaut d'un écran : un lien discret mais lisible, à la hauteur des
+   autres boutons, à côté du seul bouton plein. */
 .button-ghost {
   background: transparent;
-  color: var(--muted);
-  padding-left: 0;
-  padding-right: 0;
+  color: var(--text);
+  padding-inline: var(--space-8);
 }
-.button-ghost:hover {
-  color: var(--accent-ink);
+.button-ghost:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .button-small {
-  padding: 7px 10px;
-  font-size: 0.6875rem;
+  padding: var(--space-8) var(--space-13);
+  font-size: var(--type-body);
 }
-.section-heading .eyebrow {
-  font-size: 0.6875rem;
+.button-ghost.button-small {
+  padding-inline: var(--space-8);
+}
+/* Action en cours (`pending`) : le retour est immédiat, l'icône du bouton cède sa place à
+   l'indicateur, et le bouton garde le focus (aria-disabled plutôt que disabled). */
+.button[aria-busy='true'] {
+  cursor: progress;
+}
+.button[aria-busy='true']:active {
+  transform: none;
+}
+.button[aria-busy='true'] > svg {
+  display: none;
+}
+.button-spinner {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: ds-spin 700ms linear infinite;
+}
+@keyframes ds-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes ds-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button-spinner {
+    animation: ds-breathe 1.6s ease-in-out infinite !important;
+  }
 }
 .section-heading h2 {
-  font-size: 1.3125rem;
+  font-size: var(--type-title);
   letter-spacing: -0.017em;
 }
 .section-heading .eyebrow + h2 {
-  margin-top: 9px;
+  margin-top: var(--space-8);
 }
 .section-heading p {
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   color: var(--muted);
-  margin-top: 8px;
+  margin-top: var(--space-8);
 }
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-5);
   border-radius: 5px;
   background: var(--muted-surface);
   color: var(--muted);
-  padding: 4px 7px;
-  font-size: 0.6875rem;
+  padding: var(--space-3) var(--space-8);
+  font-size: var(--type-body);
   line-height: 1.3;
   white-space: nowrap;
 }
@@ -142,9 +178,12 @@
   background: var(--success-bg);
   color: var(--success);
 }
+/* Nom gardé pour les applications ; l'accent est réservé à ce qui se clique, le badge est donc
+   neutre, un ton plus soutenu que le badge par défaut. */
 .badge-accent {
-  background: var(--soft-accent);
-  color: var(--accent-ink);
+  background: color-mix(in srgb, var(--text) 12%, var(--surface));
+  color: var(--text);
+  font-weight: 500;
 }
 .badge-warning {
   background: var(--warning-bg);
@@ -163,21 +202,21 @@
 }
 .field-label {
   display: block;
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   font-weight: 500;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-8);
 }
 .input-wrap {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   border: 1px solid var(--border-control, var(--border));
   border-radius: calc(var(--radius) * 0.6);
-  padding: 10px;
+  padding: var(--space-13);
   color: var(--muted);
   transition:
-    border-color var(--motion-duration),
-    box-shadow var(--motion-duration);
+    border-color var(--motion-duration) var(--ease-out),
+    box-shadow var(--motion-duration) var(--ease-out);
 }
 /* Focus : trait de 2 px à l'encre d'accent (3:1 au moins) et halo doux autour ; un simple
    changement de couleur d'un trait de 1 px ne suffisait pas à repérer le champ actif.
@@ -201,7 +240,7 @@
   outline: none;
   background: transparent;
   color: var(--text);
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
 }
 .input-wrap input::placeholder {
   color: var(--muted);
@@ -219,75 +258,96 @@
   padding: 0;
   display: flex;
   color: var(--muted);
+  min-width: 24px;
+  min-height: 24px;
+  margin-block: calc(var(--space-3) * -1);
+  align-items: center;
+  justify-content: center;
 }
 .select-label {
-  margin-top: 20px;
+  margin-top: var(--space-21);
 }
 .switch {
   /* Rail éteint : --border-control, 3:1 au moins contre la surface et contre le bouton blanc,
      en clair comme en sombre (l'ancien #dfe3dc fixe tombait à 1,3:1 et éblouissait en sombre). */
-  width: 36px;
-  height: 22px;
+  width: 40px;
+  height: 24px;
   background: var(--switch-track, var(--border-control));
   border: 0;
   border-radius: 999px;
-  padding: 3px;
+  padding: var(--space-3);
   flex-shrink: 0;
-  transition: background-color var(--motion-duration);
+  transition: background-color var(--motion-duration) var(--ease-out);
 }
 .switch span {
   display: block;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   background: #fff;
   border-radius: 50%;
-  box-shadow: 0 1px 3px #0003;
-  transition: transform var(--motion-duration);
+  transition:
+    transform calc(var(--motion-duration) * 1.35) var(--ease-spring),
+    width calc(var(--motion-duration) * 0.6) var(--ease-out);
 }
 .switch.checked {
   background: var(--accent);
 }
 .switch.checked span {
-  transform: translateX(14px);
+  transform: translateX(16px);
+}
+/* Pendant l'appui, le rond s'étire de 5 px vers l'intérieur du rail, puis se recale. */
+@media (prefers-reduced-motion: no-preference) {
+  .switch:active:not(:disabled) span {
+    width: 23px;
+  }
+  .switch.checked:active:not(:disabled) span {
+    transform: translateX(11px);
+  }
+  .design-system.scale-public .switch:active:not(:disabled) span {
+    width: 30px;
+  }
+  .design-system.scale-public .switch.checked:active:not(:disabled) span {
+    transform: translateX(15px);
+  }
 }
 .segmented {
   display: flex;
   background: var(--muted-surface);
   border: 1px solid var(--border);
-  padding: 3px;
+  padding: var(--space-3);
   border-radius: 6px;
 }
 .segmented button {
   flex: 1;
-  padding: 7px 3px;
+  padding: var(--space-8) var(--space-5);
   border: 0;
   border-radius: 4px;
   background: transparent;
   color: var(--muted);
-  font-size: 0.6875rem;
+  font-size: var(--type-body);
   display: flex;
   justify-content: center;
-  gap: 4px;
+  gap: var(--space-5);
   align-items: center;
 }
 .segmented .selected {
-  background: var(--surface);
+  background: var(--surface-selected);
   color: var(--text);
-  box-shadow: 0 1px 3px #0001;
+  box-shadow: 0 0 0 1px var(--border);
 }
 .segmented button span {
-  font-size: 0.6875rem;
-  color: var(--accent-ink);
+  font-size: var(--type-body);
+  color: var(--muted);
 }
 .modal {
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 28px;
+  padding: var(--space-34);
   max-width: 470px;
   width: calc(100% - 32px);
   background: var(--surface);
   color: var(--text);
-  box-shadow: 0 20px 80px #0002;
+  box-shadow: var(--elevated-shadow);
 }
 .modal::backdrop {
   background: #10201966;
@@ -297,26 +357,20 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-13);
 }
 .modal-heading h2 {
-  font-size: 1.3125rem;
+  font-size: var(--type-title);
   letter-spacing: -0.014em;
 }
 .modal-copy {
-  font-size: 0.8125rem;
-  color: var(--muted);
-  margin: 20px 0;
+  font-size: var(--type-body);
+  color: var(--text);
+  margin: var(--space-21) 0;
 }
 @media (max-width: 600px) {
-  .section-heading h2 {
-    font-size: 1.25rem;
-  }
-  .section-heading p {
-    font-size: 0.6875rem;
-  }
   .modal {
-    padding: 22px;
+    padding: var(--space-21);
   }
 }
 
@@ -324,44 +378,19 @@
    téléphone (16 px dans les champs, ce qui évite aussi le zoom d'iOS), cibles de 44 px. */
 .design-system.scale-public .button {
   min-height: 48px;
-  padding: 12px 20px;
-  font-size: 0.9375rem;
 }
 .design-system.scale-public .button-small {
   min-height: 40px;
-  padding: 8px 14px;
-  font-size: 0.8125rem;
 }
 .design-system.scale-public .icon-button {
   min-width: 44px;
   min-height: 44px;
 }
-.design-system.scale-public .eyebrow {
-  font-size: 0.75rem;
-}
 .design-system.scale-public .badge {
-  padding: 5px 9px;
-  font-size: 0.75rem;
-}
-.design-system.scale-public .field-label {
-  font-size: 0.875rem;
+  padding: var(--space-5) var(--space-8);
 }
 .design-system.scale-public .input-wrap {
   min-height: 48px;
-}
-.design-system.scale-public .input-wrap input,
-.design-system.scale-public .input-wrap select {
-  font-size: 1rem;
-}
-.design-system.scale-public .section-heading .eyebrow {
-  font-size: 0.75rem;
-}
-.design-system.scale-public .section-heading h2 {
-  font-size: 2rem;
-}
-.design-system.scale-public .section-heading p,
-.design-system.scale-public .modal-copy {
-  font-size: 1rem;
 }
 .design-system.scale-public .switch {
   width: 51px;
@@ -376,7 +405,117 @@
 }
 .design-system.scale-public .segmented button {
   min-height: 40px;
-  font-size: 0.8125rem;
+}
+
+/* <small> et <code> gardent la taille du texte : le discret passe par --muted. */
+:where(.app, .design-system) :where(small, code, kbd, samp) {
+  font-size: inherit;
+}
+/* Icônes : un seul trait, 1,5 px à l'écran quelle que soit la taille (la règle CSS l'emporte
+   sur l'attribut stroke-width que pose Lucide). */
+:where(.app, .design-system) :where(.lucide) {
+  stroke-width: 1.5px;
+}
+:where(.app, .design-system) :where(.lucide *) {
+  vector-effect: non-scaling-stroke;
+}
+/* Arrondis continus, à la manière d'Apple, pour ce qui suit --radius ; ronds et pilules gardent
+   leur arc de cercle. Un navigateur qui ignore corner-shape affiche l'arrondi habituel. */
+:where(.app, .design-system)
+  :where(
+    .button,
+    .icon-button,
+    .input-wrap,
+    .modal,
+    .specimen,
+    .text-field-control,
+    .choice-tile,
+    .person-card,
+    .guest-pass,
+    .action-card,
+    .ds-sidebar,
+    .tile,
+    .app-icon,
+    .launcher-item,
+    .service-list,
+    .star-toggle,
+    .callout,
+    .tab-bar-item,
+    .bar-list-item,
+    .goal-card,
+    .key-figures div,
+    .segmented-control,
+    .segmented-control-option,
+    .ds-icon-picker-option,
+    .filter-menu-popover,
+    .line-chart-tooltip,
+    .stacked-chart-tooltip,
+    .ds-sankey-tooltip,
+    .lab-accordion-item,
+    .lab-tablist,
+    .lab-tag-box,
+    .lab-otp input,
+    .lab-combobox input,
+    .lab-combobox ul,
+    .lab-combobox li,
+    .lab-spotlight,
+    .lab-carousel-viewport,
+    .lab-kanban-column,
+    .lab-kanban-card,
+    .lab-command,
+    .ov-menu,
+    .ov-menu-item,
+    .ov-hovercard-card,
+    .ov-alert,
+    .ov-code,
+    .ov-terminal,
+    .ov-dock,
+    .ov-dock-icon,
+    .pr-check-box,
+    .pr-radio-option,
+    .pr-crumb-menu,
+    .pr-notif,
+    .pr-notif-icon,
+    .toast-item,
+    .upload-dropzone,
+    .upload-thumbnail,
+    .calendar-grid button,
+    .date-picker-popover,
+    .finance-card,
+    .celebration-card,
+    .tpl-p-plan,
+    .tpl-f-textarea,
+    .tpl-p-textarea
+  ) {
+  corner-shape: squircle;
+}
+/* Pas d'attente du double appui sur ce qui se touche. */
+:where(.app, .design-system) :where(button, a, label, select, input, summary, [role='button']) {
+  touch-action: manipulation;
+}
+
+/* Au doigt, quelle que soit l'échelle : boutons de 44 px (40 px en petite taille). Bouton icône
+   et interrupteur gardent leur dessin ; c'est leur zone sensible qui passe à 44 px. */
+@media (pointer: coarse) {
+  .button {
+    min-height: 44px;
+  }
+  .button-small {
+    min-height: 40px;
+  }
+  :where(.icon-button, .switch) {
+    position: relative;
+  }
+  .icon-button::after,
+  .switch::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
 }
 
 /* Couleurs forcées (contraste élevé de Windows) : les fonds disparaissent, l'interrupteur
@@ -393,7 +532,6 @@
   }
   .switch span {
     background: ButtonText;
-    box-shadow: none;
   }
   .switch.checked {
     background: Highlight;
