@@ -569,6 +569,13 @@ Le texte passé à 13 px en 3.0.0 faisait déborder certains composants sous 360
 
 Vitrine : le panneau « À votre image » débordait de 45 px à 320 px et de 6 px à 360 px, sur toutes les pages.
 
+## Bouton icône positionné (3.0.2)
+
+Depuis la 3.0.0, au doigt, un bouton icône (`.icon-button`) placé avec la classe `absolute` de Tailwind
+quittait sa place : la règle qui agrandit la zone sensible l'emportait sur l'utilitaire. Elle passe dans
+la couche `base`, sous les utilitaires. Aucune API ne change ; les `absolute!` ajoutés pour contourner
+le défaut peuvent redevenir `absolute`.
+
 ## Migration depuis `@maximemarc/forma` (2.0.0)
 
 Le design system s'appelait **forma.** jusqu'à la 1.4.1 (dépôt `Design-System-react`,

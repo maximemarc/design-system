@@ -510,8 +510,12 @@
   .button-small {
     min-height: 40px;
   }
-  :where(.icon-button, .switch) {
-    position: relative;
+  /* Repère de la zone sensible. En couche `base` : hors couche, cette règle l'emporterait sur
+     l'utilitaire `absolute` de Tailwind et le bouton icône quitterait sa place au doigt. */
+  @layer base {
+    :where(.icon-button, .switch) {
+      position: relative;
+    }
   }
   .icon-button::after,
   .switch::after {
