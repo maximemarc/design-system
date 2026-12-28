@@ -232,7 +232,7 @@ export function SaasLandingTemplate({ notify }: { notify: Notify }) {
             return (
               <li key={plan.id} className={`tpl-p-plan ${plan.highlight ? 'is-highlight' : ''}`}>
                 <div className="tpl-p-plan-head">
-                  {plan.highlight && <Badge>Recommandé pour une équipe</Badge>}
+                  {plan.highlight && <Badge>Pour une équipe</Badge>}
                   <h5>{plan.name}</h5>
                   <p className="tpl-p-muted">{plan.description}</p>
                 </div>

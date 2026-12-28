@@ -108,6 +108,13 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* Petits téléphones : un long libellé passe sur deux lignes au lieu de sortir de l'écran. */
+@media (max-width: 359px) {
+  .button {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
 .button-small {
   padding: var(--space-8) var(--space-13);
   font-size: var(--type-body);

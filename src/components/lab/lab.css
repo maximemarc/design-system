@@ -1018,13 +1018,13 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .lab-project-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 800px) {
   .lab-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .lab-card-kanban {
     grid-column: auto;
@@ -1037,14 +1037,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .lab-stats {
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--space-8);
   }
 }
 
 @media (max-width: 600px) {
   .lab-stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .lab-example .advanced-heading {
     flex-direction: column;

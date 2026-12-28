@@ -267,7 +267,7 @@
 }
 @media (max-width: 800px) {
   .theme-save-controls {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-13);
   }
   .saved-themes-heading {
@@ -279,7 +279,7 @@
 }
 @media (max-width: 600px) {
   .saved-themes-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .theme-name-row {
     flex-wrap: wrap;
@@ -295,7 +295,8 @@
     padding: var(--space-34) var(--space-13);
   }
   .countdown-values {
-    gap: var(--space-21);
+    flex-wrap: wrap;
+    gap: var(--space-13);
   }
   .countdown-values strong {
     font-size: var(--type-title);

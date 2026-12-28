@@ -333,7 +333,7 @@
 
 .lab-timeline li {
   display: grid;
-  grid-template-columns: 12px 1fr;
+  grid-template-columns: 12px minmax(0, 1fr);
   gap: var(--space-13);
   position: relative;
   animation: lab-fade var(--motion-duration) var(--ease-out) both;
