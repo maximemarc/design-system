@@ -254,7 +254,7 @@
 }
 @media (max-width: 1150px) {
   .seating-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .seating-guest-list {
     display: grid;
@@ -276,10 +276,10 @@
     gap: var(--space-13);
   }
   .seating-tables {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .seating-guest-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .seating-round-table {
     width: 250px;

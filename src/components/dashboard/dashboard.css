@@ -404,6 +404,8 @@ a.launcher-item:hover .app-icon {
   border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--border);
+  min-width: 0;
+  max-width: 100%;
 }
 .user-chip-avatar {
   width: 34px;
@@ -592,6 +594,18 @@ a.launcher-item:hover .app-icon {
   color: var(--muted);
   font-size: var(--type-body);
   font-weight: 500;
+}
+/* Très petits téléphones : 11 px, seule exception aux trois tailles, pour que cinq libellés
+   tiennent entiers dans 320 px. */
+@media (max-width: 359px) {
+  .tab-bar {
+    gap: 0;
+    padding-inline: var(--space-2);
+  }
+  .tab-bar-item {
+    padding-inline: 0;
+    font-size: 0.6875rem;
+  }
 }
 .tab-bar-item[aria-current='page'] {
   background: var(--soft-accent);

@@ -555,6 +555,20 @@ Le `pointerdown` sert à répondre et à précharger. `goalProgress()` est rése
 chargées à la demande, `PasswordStrength` remplacé par `PasswordField`, gabarits d'accueil (vingt
 écrans), de contact et de tarifs réécrits, faux clients et chiffres invérifiables retirés.
 
+## Petits téléphones (3.0.1)
+
+Le texte passé à 13 px en 3.0.0 faisait déborder certains composants sous 360 px. Aucune API ne change :
+
+- `ChartHeader` et `SegmentedControl` : le sélecteur de période se rétrécit et défile dans son cadre ;
+  il poussait la page de quelques pixels à 320 px ;
+- colonnes de grille en `minmax(0, 1fr)` partout : elles descendent sous la largeur de leur contenu ;
+- `TabBar` : libellés à 11 px sous 360 px, seule exception aux trois tailles, pour rester entiers ;
+- `DonutChart`, `CalendarHeatmap`, `PersonCard` et `UserChip` suivent la largeur de leur cadre ;
+- `GuestPass` : faute de place, le code passe sous les détails au lieu de couper les noms ;
+- `Button` : sous 360 px, un long libellé passe sur deux lignes ;
+
+Vitrine : le panneau « À votre image » débordait de 45 px à 320 px et de 6 px à 360 px, sur toutes les pages.
+
 ## Migration depuis `@maximemarc/forma` (2.0.0)
 
 Le design system s'appelait **forma.** jusqu'à la 1.4.1 (dépôt `Design-System-react`,

@@ -11,10 +11,13 @@
   justify-content: space-between;
   gap: var(--space-8) var(--space-13);
 }
+/* min-width: 0 : le sélecteur de période se rétrécit et défile dans son cadre, pas la page. */
 .chart-header-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-8);
+  min-width: 0;
+  max-width: 100%;
 }
 .chart-header-figure {
   display: flex;

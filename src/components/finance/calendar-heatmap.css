@@ -24,6 +24,8 @@
 .calendar-heatmap-cell {
   display: grid;
   place-items: center;
+  /* Largeur imposée par la grille : sinon la hauteur minimale élargit la case par son rapport. */
+  width: 100%;
   aspect-ratio: 1;
   min-height: 36px;
   padding: 0;

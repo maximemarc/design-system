@@ -78,7 +78,7 @@
   .segmented-control .segmented-control-option {
     flex: 1 0 auto;
     min-height: 44px;
-    padding-inline: var(--space-13);
+    padding-inline: var(--space-8);
   }
 }
 @media (forced-colors: active) {

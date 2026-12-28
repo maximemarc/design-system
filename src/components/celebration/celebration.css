@@ -152,6 +152,9 @@ textarea.text-field-control {
   align-items: center;
   gap: var(--space-13);
 }
+.person-card-head > div {
+  min-width: 0;
+}
 .person-card-monogram {
   width: 44px;
   height: 44px;
@@ -213,12 +216,14 @@ textarea.text-field-control {
 }
 .guest-pass-body {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-21);
   padding: var(--space-21);
 }
+/* Sous 120 px pour les détails, le code passe dessous : les noms ne se coupent pas. */
 .guest-pass-body dl {
-  flex: 1;
+  flex: 1 1 120px;
   display: flex;
   flex-direction: column;
   gap: var(--space-13);
@@ -461,9 +466,19 @@ textarea.text-field-control {
   gap: var(--space-21);
   margin: 0;
 }
+/* L'anneau garde sa taille tant qu'elle tient, puis se réduit avec son cadre (la taille est posée
+   en ligne par le composant). */
 .donut-chart-ring {
   position: relative;
   flex-shrink: 0;
+  max-width: 100%;
+  height: auto !important;
+  aspect-ratio: 1;
+}
+.donut-chart-ring > svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .donut-chart-slice {
   cursor: pointer;
