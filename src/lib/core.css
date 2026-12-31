@@ -379,6 +379,10 @@
   color: var(--muted);
 }
 .modal {
+  /* La préflight Tailwind met margin: 0 : on rend au <dialog> modal son centrage natif. */
+  margin: auto;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: var(--space-34);

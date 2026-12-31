@@ -229,11 +229,6 @@
   font-size: var(--type-body);
   overflow-wrap: anywhere;
 }
-.modal {
-  margin: auto;
-  max-height: calc(100dvh - 32px);
-  overflow-y: auto;
-}
 .sort-placeholder {
   opacity: 0.65;
 }

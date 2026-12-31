@@ -313,6 +313,8 @@ export function Drawer({
       className="lab-drawer"
       aria-labelledby={titleId}
       onCancel={event => {
+        // Annuler un sélecteur de fichiers, ou une fenêtre ouverte par-dessus, remonte jusqu'ici.
+        if (event.target !== event.currentTarget) return;
         event.preventDefault();
         onClose();
       }}

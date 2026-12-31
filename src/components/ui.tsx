@@ -112,6 +112,8 @@ export function Modal({
       className="modal"
       aria-labelledby={titleId}
       onCancel={event => {
+        // Annuler un sélecteur de fichiers, ou une fenêtre ouverte par-dessus, remonte jusqu'ici.
+        if (event.target !== event.currentTarget) return;
         // Échap : on garde la main pour animer la sortie.
         event.preventDefault();
         onClose();
