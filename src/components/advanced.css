@@ -164,6 +164,9 @@
   text-align: left;
   padding: var(--space-8) var(--space-13);
 }
+.upload-card {
+  margin-top: var(--space-21);
+}
 .demo-note {
   font-size: var(--type-body);
   color: var(--muted);

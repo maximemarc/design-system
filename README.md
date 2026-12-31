@@ -18,8 +18,9 @@ Contenu (`src/lib/index.ts`) : jetons de thème clair et sombre, composants de
 base (`Button`, `Badge`, `Switch`, `Modal`…), primitives (`Checkbox`,
 `Breadcrumb`, `Spinner`, `EmptyState`…), superpositions, kit de tableau de bord
 (`Tile`, `StatTile`, `TabBar`, `Callout`…), notifications, composants du labo
-(`Accordion`, `Stepper`, `Timeline`, `Tooltip`, `Drawer`, `CommandPalette`…), kits
-**Célébration**, **Finance** et **Jeu** (voir plus bas), `designSystemStyle()` et `designSystemClassName()`.
+(`Accordion`, `Stepper`, `Timeline`, `Tooltip`, `Drawer`, `CommandPalette`…),
+choix de fichiers (`FileUpload`), kits **Célébration**, **Finance** et **Jeu** (voir plus bas),
+`designSystemStyle()` et `designSystemClassName()`.
 
 ```bash
 # .npmrc du projet consommateur
@@ -625,6 +626,59 @@ sombre : `--muted` à 7:1 sur les trois fonds, encre d'accent et texte des bouto
 système). `SidebarNav` passe l'événement à `onSelect(id, event)` : une application à navigation interne
 garde de vrais liens. `UserChip compact` : déconnexion en icône ; un nom long se coupe au lieu d'écraser
 l'avatar. `ColumnChart` : au-delà de dix colonnes sur téléphone, un libellé sur deux.
+
+## Fichiers et fenêtres centrées (3.2.0)
+
+Version additive : aucune API retirée ni renommée.
+
+**`FileUpload`** : choix de fichiers par glisser-déposer ou par bouton. Contrôlé : l'application garde
+la liste et l'envoie.
+
+```tsx
+import { FileUpload } from '@maximemarc/design-system';
+
+const [fichiers, setFichiers] = useState<File[]>([]);
+
+<FileUpload
+  label="Fichiers à convertir"
+  accept={['png', 'jpeg', 'mp3', 'mp4']}
+  files={fichiers}
+  onChange={setFichiers}
+  maxSize={100 * 1024 * 1024} // octets, par fichier
+  multiple
+  maxFiles={10}
+/>;
+```
+
+| Propriété           | Rôle                                                                          |
+| ------------------- | ----------------------------------------------------------------------------- |
+| `label`             | ce qu'on attend : titre visible et nom du groupe                              |
+| `accept`            | formats (`FileFormat`), affichés dans l'ordre donné                           |
+| `files`, `onChange` | liste retenue ; `onChange` reçoit la nouvelle liste à chaque ajout ou retrait |
+| `maxSize`           | taille maximale d'un fichier, en octets                                       |
+| `multiple`          | plusieurs fichiers ; sans lui, un nouveau fichier remplace le précédent       |
+| `maxFiles`          | nombre maximal, avec `multiple` ; sans lui, pas de limite                     |
+
+- **Formats** : images `png`, `jpeg`, `webp`, `gif`, `bmp`, `tiff`, `heic` ; audio `mp3`, `wav`, `ogg`, `flac`,
+  `aac`, `m4a` ; vidéo `mp4`, `mov`, `webm`, `mkv`, `avi` ; document `pdf`. Le SVG n'y est pas : il peut
+  contenir du script.
+- **Contrôles** : format, taille, nombre, doublon, puis signature. Seuls les 16 premiers octets sont lus,
+  donc une vidéo lourde se vérifie aussi vite qu'une photo. Le serveur doit refaire ces contrôles.
+- **Refus** : une phrase par fichier, avec quoi faire, annoncée aux lecteurs d'écran.
+- **Clavier** : le bouton ouvre le même sélecteur que la zone de dépôt ; après un retrait, le focus passe
+  au fichier suivant, ou revient au bouton. Au doigt, seul le bouton est proposé.
+- **Aperçu** des images que le navigateur sait afficher. Avec une CSP, ajouter `blob:` à `img-src` ; sans
+  lui, une icône remplace la vignette et le fichier reste retenu.
+
+**`Modal`** s'ouvre au centre avec Tailwind, comme `AlertDialog` depuis la 2.5.1, et défile au-delà de la
+hauteur de l'écran. Les règles `.modal { margin: auto }` ajoutées dans les applications peuvent être
+retirées (avec `max-height` et `overflow-y` si elles y sont).
+
+**`Modal` et `Drawer`** restent ouverts quand on annule un sélecteur de fichiers, ou une fenêtre ouverte
+par-dessus : ils prenaient ces annulations pour leur propre Échap.
+
+**Vitrine** : la démonstration de fichiers utilise le composant publié, et sa CSP accepte `blob:` pour les
+images ; les vignettes étaient bloquées en ligne.
 
 ## Migration depuis `@maximemarc/forma` (2.0.0)
 

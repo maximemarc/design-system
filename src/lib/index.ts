@@ -136,6 +136,7 @@ export {
 } from '../components/password';
 
 export { ProgressiveImage } from '../components/media';
+export { FileUpload, type FileFormat } from '../components/upload';
 export {
   ExpandingSearch,
   IconSwap,

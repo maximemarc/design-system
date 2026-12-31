@@ -15,8 +15,8 @@ import {
 } from 'lucide-react';
 import { Badge, Button, Modal, Switch } from '@/components/ui';
 import AdvancedShowcase from '@/components/AdvancedShowcase';
-import FileUpload from '@/components/FileUpload';
 import ToastShowcase from '@/components/ToastShowcase';
+import UploadShowcase from '@/components/UploadShowcase';
 import InteractiveShowcase from '@/components/InteractiveShowcase';
 import EventCountdown from '@/components/EventCountdown';
 import WeddingInvitation from '@/components/WeddingInvitation';
@@ -261,7 +261,7 @@ export default function Showcase({
         </article>
       </div>
       <AdvancedShowcase notify={notify} />
-      <FileUpload />
+      <UploadShowcase />
       <ToastShowcase notify={notify} position={toastPosition} onPositionChange={onToastPositionChange} />
       <InteractiveShowcase notify={notify} />
       {wedding.storageError && (

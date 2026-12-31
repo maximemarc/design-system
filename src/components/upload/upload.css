@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Choix de fichiers : zone de dépôt et bouton équivalent, refus, liste des
+   fichiers retenus. Publié avec le paquet : ne compte ni sur Tailwind, ni sur
+   les règles globales de la vitrine.
+   ========================================================================== */
+.upload,
+.upload * {
+  box-sizing: border-box;
+}
+.upload {
+  min-width: 0;
+  font-size: var(--type-body);
+  line-height: 1.5;
+  color: var(--text);
+}
+.upload p {
+  margin: 0;
+}
+/* Le bouton ouvre le sélecteur ; le champ natif, sans nom utile, reste hors de la page. */
+.upload-input {
+  display: none;
+}
+.upload-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-13);
+  padding: var(--space-34) var(--space-21);
+  border: 1px dashed var(--border-control);
+  border-radius: var(--radius);
+  background: var(--bg);
+  text-align: center;
+  text-wrap: balance;
+  transition:
+    background-color var(--motion-duration) var(--ease-out),
+    border-color var(--motion-duration) var(--ease-out);
+}
+.upload-dropzone[data-dragging] {
+  border: 1px solid var(--accent);
+  background: var(--soft-accent);
+}
+/* Complet : le bouton garde le focus et sa place, le compteur dit quoi faire. */
+.upload-dropzone .button[aria-disabled='true']:not([aria-busy='true']) {
+  opacity: 0.5;
+  cursor: default;
+}
+.upload-symbol {
+  flex: none;
+  color: var(--muted);
+}
+.upload .upload-prompt {
+  font-size: var(--type-title);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.upload .upload-limits {
+  max-width: 60ch;
+  color: var(--muted);
+}
+/* Au doigt, on ne glisse pas de fichier : il ne reste que le bouton. */
+@media (hover: none) and (pointer: coarse) {
+  .upload .upload-prompt {
+    display: none;
+  }
+}
+.upload-errors {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-13);
+  padding: var(--space-13);
+  border-radius: calc(var(--radius) * 0.7);
+  background: var(--danger-bg);
+  color: var(--danger);
+  overflow-wrap: anywhere;
+}
+.upload-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-13);
+  min-height: 40px;
+  margin-top: var(--space-13);
+  padding: var(--space-5) 0;
+}
+.upload-summary .button {
+  flex: none;
+}
+.upload-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.upload-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--border);
+}
+.upload-thumbnail {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  margin-right: var(--space-5);
+  overflow: hidden;
+  border-radius: calc(var(--radius) * 0.6);
+  background: var(--muted-surface);
+  color: var(--muted);
+}
+.upload-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.upload-file {
+  flex: 1;
+  min-width: 0;
+}
+.upload-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.upload-file-details {
+  color: var(--muted);
+}
+.upload-preview {
+  display: block;
+  width: 100%;
+  max-height: 60dvh;
+  margin-top: var(--space-21);
+  object-fit: contain;
+  border-radius: calc(var(--radius) * 0.7);
+}
+.upload .upload-preview-caption {
+  margin-top: var(--space-13);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .upload-dropzone {
+    padding: var(--space-21) var(--space-13);
+  }
+}
