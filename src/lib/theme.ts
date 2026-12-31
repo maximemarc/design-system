@@ -42,13 +42,15 @@ export type DesignSystemStyleOptions = {
   density?: 'Compact' | 'Confort';
   /**
    * Préréglage complet : couleurs de fond, encres, bordures et second accent.
-   * « amour » : rose, cœurs et rayons ronds, pour un mariage ou une fête.
+   * « amour » : rose, cœurs et rayons ronds, pour un mariage ou une fête. Les autres teintent les
+   * neutres d'une seule couleur : encre (bleu nuit), menthe, papier (sépia), mousse, peche (fond
+   * pêche, accent prune), graphite (monochrome), lagon.
    * `accent` et `radius`, s'ils sont donnés, l'emportent sur ceux du préréglage.
    */
   preset?: ThemePreset;
 };
 
-export type ThemePreset = 'amour';
+export type ThemePreset = 'amour' | 'encre' | 'menthe' | 'papier' | 'mousse' | 'peche' | 'graphite' | 'lagon';
 
 type PresetValues = {
   accent: string;
@@ -57,8 +59,50 @@ type PresetValues = {
   dark: Record<string, string>;
 };
 
+/**
+ * Préréglage teinté : fonds, textes et traits tirés d'une seule teinte, donc accordés entre eux.
+ * Les parts de teinte gardent --muted à 7:1 et --text bien au-delà, en clair comme en sombre ;
+ * l'encre d'accent est calculée par `accentContrast`.
+ */
+function tinted(accent: string, tint: string): PresetValues {
+  const light = (weight: number) => mixHex(tint, '#ffffff', weight);
+  return {
+    accent,
+    radius: 12,
+    light: {
+      '--bg': light(0.05),
+      '--surface': '#ffffff',
+      '--muted-surface': light(0.09),
+      '--text': mixHex(tint, '#1b1e1c', 0.12),
+      '--muted': mixHex(tint, '#3a3e3b', 0.18),
+      '--border': light(0.18),
+      '--border-strong': light(0.32),
+      '--chart-rest': light(0.32),
+      '--elevated-shadow': `0 8px 34px ${tint}0f`,
+    },
+    dark: {
+      '--bg': mixHex(tint, '#101211', 0.07),
+      '--surface': mixHex(tint, '#1b1e1c', 0.09),
+      '--muted-surface': mixHex(tint, '#252927', 0.1),
+      '--text': mixHex(tint, '#f4f6f5', 0.06),
+      '--muted': mixHex(tint, '#c6cdc9', 0.1),
+      '--border': mixHex(tint, '#343a37', 0.12),
+      '--border-strong': mixHex(tint, '#49514d', 0.12),
+      '--chart-rest': mixHex(tint, '#49514d', 0.12),
+      '--elevated-shadow': '0 0 #0000',
+    },
+  };
+}
+
 /** Préréglages : chaque valeur a été vérifiée en contraste (texte 4,5:1, encre d'accent comprise). */
 export const themePresets: Record<ThemePreset, PresetValues> = {
+  encre: tinted('#1f6fa8', '#1f4fa8'),
+  menthe: tinted('#0f766e', '#0f9b8e'),
+  papier: tinted('#8a4b2a', '#c9913f'),
+  mousse: tinted('#3d6b35', '#5f9a3f'),
+  peche: tinted('#9a3f6b', '#f08a5d'),
+  graphite: tinted('#59616e', '#7a828a'),
+  lagon: tinted('#0b7285', '#12a8bd'),
   amour: {
     accent: '#c52c73',
     radius: 16,

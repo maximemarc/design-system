@@ -458,6 +458,14 @@ textarea.text-field-control {
   white-space: nowrap;
 }
 
+/* Plus de dix colonnes sur un téléphone : un libellé sur deux, en gardant le dernier. */
+@media (max-width: 600px) {
+  .column-chart-column:nth-last-child(even):is(:nth-child(n + 11), :has(~ :nth-child(11)))
+    .column-chart-label {
+    visibility: hidden;
+  }
+}
+
 /* Camembert (anneau) -------------------------------------------------------- */
 .donut-chart {
   display: flex;

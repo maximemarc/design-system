@@ -10,6 +10,7 @@ import {
   Copy,
   Download,
   ExternalLink,
+  Gamepad2,
   Heart,
   LayoutDashboard,
   LayoutGrid,
@@ -58,11 +59,13 @@ const pageLoaders = {
   'Tableau de bord': () => import('@/components/DashboardShowcase'),
   Célébration: () => import('@/components/CelebrationShowcase'),
   Finance: () => import('@/components/FinanceShowcase'),
+  Jeu: () => import('@/components/GameShowcase'),
   Thèmes: () => import('@/components/ThemeLibrary'),
 };
 const DashboardShowcase = lazy(pageLoaders['Tableau de bord']);
 const CelebrationShowcase = lazy(pageLoaders['Célébration']);
 const FinanceShowcase = lazy(pageLoaders['Finance']);
+const GameShowcase = lazy(pageLoaders['Jeu']);
 const ThemeLibrary = lazy(pageLoaders['Thèmes']);
 const prefetchPage = (name: string) =>
   name in pageLoaders ? prefetchOn(pageLoaders[name as keyof typeof pageLoaders]) : {};
@@ -90,6 +93,7 @@ const pages = [
   { name: 'Tableau de bord', icon: LayoutGrid },
   { name: 'Célébration', icon: Heart },
   { name: 'Finance', icon: TrendingUp },
+  { name: 'Jeu', icon: Gamepad2 },
   { name: 'Fondations', icon: Palette },
   { name: 'Thèmes', icon: Sparkles },
   { name: 'Animations', icon: Zap },
@@ -503,6 +507,7 @@ function App() {
                 {page === 'Tableau de bord' && <DashboardShowcase notify={notify} />}
                 {page === 'Célébration' && <CelebrationShowcase notify={notify} dark={dark} />}
                 {page === 'Finance' && <FinanceShowcase />}
+                {page === 'Jeu' && <GameShowcase dark={dark} />}
                 {page === 'Thèmes' && (
                   <ThemeLibrary
                     current={theme}

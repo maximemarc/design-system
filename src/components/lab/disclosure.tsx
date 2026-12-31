@@ -1,4 +1,5 @@
 import './disclosure.css';
+import { useMessages } from '@/lib/locale';
 import { useDialog } from '@/lib/presence';
 import {
   useEffect,
@@ -227,6 +228,8 @@ type DrawerSwipe = {
   horizontal: boolean | null;
 };
 
+const drawerMessages = { fr: { close: 'Fermer le panneau' }, en: { close: 'Close the panel' } };
+
 export function Drawer({
   open,
   onClose,
@@ -238,6 +241,7 @@ export function Drawer({
   title: string;
   children: ReactNode;
 }) {
+  const t = useMessages(drawerMessages);
   const ref = useRef<HTMLDialogElement>(null);
   const swipe = useRef<DrawerSwipe | null>(null);
   const swiped = useRef(false);
@@ -328,7 +332,7 @@ export function Drawer({
       <div className="lab-drawer-body">
         <div className="modal-heading">
           <h2 id={titleId}>{title}</h2>
-          <button type="button" className="icon-button" onClick={onClose} aria-label="Fermer le panneau">
+          <button type="button" className="icon-button" onClick={onClose} aria-label={t.close}>
             <X size={20} />
           </button>
         </div>

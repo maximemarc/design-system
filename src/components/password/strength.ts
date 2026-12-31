@@ -1,3 +1,5 @@
+import { type Locale } from '@/lib/locale';
+
 /** Longueur minimale : 12 caractères, comme le demande la CNIL. */
 export const passwordMinLength = 12;
 
@@ -44,6 +46,29 @@ function collapseSequences(value: string) {
   return { result, found };
 }
 
+const messages = {
+  fr: {
+    empty: `${passwordMinLength} caractères ou plus. Une phrase fait très bien l’affaire.`,
+    excellent: 'Excellent mot de passe.',
+    good: 'Bon mot de passe.',
+    personal: 'Évitez votre nom ou votre e-mail : c’est la première chose essayée.',
+    common: 'Trop courant pour être sûr : ajoutez deux ou trois mots.',
+    sequence: 'Évitez les suites comme 1234 ou azerty.',
+    missing: (count: number) => `Encore ${count} caractère${count > 1 ? 's' : ''}.`,
+    repetitive: 'Trop répétitif : variez un peu les caractères.',
+  },
+  en: {
+    empty: `${passwordMinLength} characters or more. A sentence works very well.`,
+    excellent: 'Excellent password.',
+    good: 'Good password.',
+    personal: 'Avoid your name or e-mail: it is the first thing people try.',
+    common: 'Too common to be safe: add two or three words.',
+    sequence: 'Avoid sequences like 1234 or qwerty.',
+    missing: (count: number) => `${count} more character${count > 1 ? 's' : ''}.`,
+    repetitive: 'Too repetitive: vary the characters a little.',
+  },
+};
+
 export type PasswordAssessment = {
   /** 0 vide, 1 à compléter, 2 presque, 3 accepté, 4 excellent. */
   level: 0 | 1 | 2 | 3 | 4;
@@ -63,13 +88,18 @@ export type PasswordAssessment = {
  * C'est un garde-fou d'interface : le serveur doit refaire le contrôle, avec une liste de mots de
  * passe compromis.
  */
-export function assessPassword(value: string, personal: string[] = []): PasswordAssessment {
+export function assessPassword(
+  value: string,
+  personal: string[] = [],
+  locale: Locale = 'fr',
+): PasswordAssessment {
+  const t = messages[locale];
   if (!value)
     return {
       level: 0,
       ratio: 0,
       accepted: false,
-      message: `${passwordMinLength} caractères ou plus. Une phrase fait très bien l’affaire.`,
+      message: t.empty,
     };
 
   let rest = plain(value);
@@ -106,19 +136,19 @@ export function assessPassword(value: string, personal: string[] = []): Password
       level: excellent ? 4 : 3,
       ratio: excellent ? 1 : 0.6 + 0.4 * ((bits - 50) / 40),
       accepted,
-      message: excellent ? 'Excellent mot de passe.' : 'Bon mot de passe.',
+      message: excellent ? t.excellent : t.good,
     };
   }
   const missing = passwordMinLength - value.length;
   const message = hasPersonal
-    ? 'Évitez votre nom ou votre e-mail : c’est la première chose essayée.'
+    ? t.personal
     : hasCommon
-      ? 'Trop courant pour être sûr : ajoutez deux ou trois mots.'
+      ? t.common
       : hasSequence
-        ? 'Évitez les suites comme 1234 ou azerty.'
+        ? t.sequence
         : missing > 0
-          ? `Encore ${missing} caractère${missing > 1 ? 's' : ''}.`
-          : 'Trop répétitif : variez un peu les caractères.';
+          ? t.missing(missing)
+          : t.repetitive;
   const ratio = Math.min(0.55, 0.1 + bits / 110);
   return { level: ratio > 0.4 ? 2 : 1, ratio, accepted, message };
 }

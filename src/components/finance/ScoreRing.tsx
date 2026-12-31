@@ -1,3 +1,7 @@
+import { useMessages } from '@/lib/locale';
+
+const textes = { fr: { sur: 'sur' }, en: { sur: 'out of' } };
+
 /**
  * Anneau de score (« 6/10 ») : la note est écrite au centre et dans le nom accessible ; l'arc et
  * sa teinte ne font que la doubler.
@@ -16,6 +20,7 @@ export function ScoreRing({
   ton?: 'bon' | 'moyen' | 'faible' | 'neutre';
   taille?: number;
 }) {
+  const t = useMessages(textes);
   const epaisseur = 6;
   const rayon = (taille - epaisseur) / 2;
   const circonference = 2 * Math.PI * rayon;
@@ -25,7 +30,7 @@ export function ScoreRing({
       className={`score-ring is-${ton}`}
       style={{ width: taille, height: taille }}
       role="img"
-      aria-label={libelle ?? `${note} sur ${max}`}
+      aria-label={libelle ?? `${note} ${t.sur} ${max}`}
     >
       <svg width={taille} height={taille} aria-hidden="true">
         <circle

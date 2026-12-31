@@ -1,6 +1,9 @@
-import { X, type LucideIcon } from 'lucide-react';
+import { LogOut, X, type LucideIcon } from 'lucide-react';
+import { useMessages } from '@/lib/locale';
 import { Button } from '../ui';
 import { AppIcon } from './AppIcon';
+
+const userMessages = { fr: { signOut: 'Se déconnecter' }, en: { signOut: 'Sign out' } };
 
 /** Raccourci épinglé. En mode édition, il devient un bouton de retrait. */
 export function FavoriteChip({
@@ -45,14 +48,26 @@ export function UserChip({
   role,
   signOutHref,
   onSignOut,
+  compact = false,
 }: {
   name: string;
   role?: string;
   signOutHref?: string;
   onSignOut?: () => void;
+  /** Place étroite (barre latérale) : déconnexion en icône, au nom accessible inchangé. */
+  compact?: boolean;
 }) {
+  const t = useMessages(userMessages);
+  const signOut = compact ? (
+    <>
+      <LogOut size={18} aria-hidden="true" />
+      <span className="sr-only">{t.signOut}</span>
+    </>
+  ) : (
+    t.signOut
+  );
   return (
-    <div className="user-chip">
+    <div className="user-chip" data-compact={compact || undefined}>
       <span className="user-chip-avatar" aria-hidden="true">
         {name.charAt(0).toUpperCase()}
       </span>
@@ -62,11 +77,11 @@ export function UserChip({
       </span>
       {signOutHref ? (
         <a className="button button-ghost button-small user-chip-action" href={signOutHref}>
-          Se déconnecter
+          {signOut}
         </a>
       ) : onSignOut ? (
         <Button variant="ghost" size="small" className="user-chip-action" onClick={onSignOut}>
-          Se déconnecter
+          {signOut}
         </Button>
       ) : null}
     </div>

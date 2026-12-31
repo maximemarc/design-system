@@ -1,7 +1,30 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import {
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+  type ReactNode,
+} from 'react';
 import { Check, Minus, PanelLeft, type LucideIcon } from 'lucide-react';
+import { useMessages } from '@/lib/locale';
 import { prefetchOn } from '@/lib/prefetch';
 import { SidebarContext, useSidebar } from './helpers';
+
+const sidebarMessages = {
+  fr: {
+    expand: 'Déplier la barre latérale',
+    collapse: 'Replier la barre latérale',
+    resize: (width: number) =>
+      `Redimensionner la barre latérale, ${width} px. Flèches gauche et droite pour ajuster, Entrée pour replier ou déplier.`,
+  },
+  en: {
+    expand: 'Expand the sidebar',
+    collapse: 'Collapse the sidebar',
+    resize: (width: number) =>
+      `Resize the sidebar, ${width} px. Left and right arrows to adjust, Enter to collapse or expand.`,
+  },
+};
 
 /**
  * Barre latérale arrondie et redimensionnable. La poignée du bord droit se tire à la
@@ -25,6 +48,7 @@ export function Sidebar({
   collapseBelow?: number;
   onWidthChange?: (width: number) => void;
 }) {
+  const t = useMessages(sidebarMessages);
   const [width, setWidthState] = useState(defaultWidth);
   const [dragging, setDragging] = useState(false);
   // Changement de largeur au clavier : immédiat (une action au clavier ne s'anime pas).
@@ -95,7 +119,7 @@ export function Sidebar({
         <button
           type="button"
           className="ds-sidebar-grip"
-          aria-label={`Redimensionner la barre latérale, ${shown} px. Flèches gauche et droite pour ajuster, Entrée pour replier ou déplier.`}
+          aria-label={t.resize(shown)}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -113,11 +137,12 @@ export function Sidebar({
 /** Bouton qui replie ou déplie la barre latérale. */
 export function SidebarToggle() {
   const { collapsed, toggle } = useSidebar();
+  const t = useMessages(sidebarMessages);
   return (
     <button
       type="button"
       className="icon-button ds-sidebar-toggle"
-      aria-label={collapsed ? 'Déplier la barre latérale' : 'Replier la barre latérale'}
+      aria-label={collapsed ? t.expand : t.collapse}
       onClick={toggle}
     >
       <PanelLeft size={20} />
@@ -190,7 +215,11 @@ export function SidebarNav({
   label: string;
   items: SidebarNavItem[];
   current: string;
-  onSelect?: (id: string) => void;
+  /**
+   * Entrée choisie. Avec `href`, le lien suit son cours : une application à navigation interne
+   * appelle `event.preventDefault()` (sauf Ctrl ou Cmd + clic) puis son routeur.
+   */
+  onSelect?: (id: string, event: MouseEvent<HTMLAnchorElement>) => void;
   /** Appelé dès qu'on vise une entrée (survol, doigt posé, focus) : y précharger l'écran. */
   onIntent?: (id: string) => void;
 }) {
@@ -209,7 +238,7 @@ export function SidebarNav({
             onSelect
               ? event => {
                   if (!href) event.preventDefault();
-                  onSelect(id);
+                  onSelect(id, event);
                 }
               : undefined
           }

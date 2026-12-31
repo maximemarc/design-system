@@ -1,5 +1,6 @@
 import { forwardRef, useId, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { useMessages } from '@/lib/locale';
 import { useDialog } from '@/lib/presence';
 
 export const Button = forwardRef<
@@ -88,6 +89,8 @@ export function Badge({
   );
 }
 
+const modalMessages = { fr: { close: 'Fermer' }, en: { close: 'Close' } };
+
 export function Modal({
   open,
   onClose,
@@ -101,6 +104,7 @@ export function Modal({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const t = useMessages(modalMessages);
   useDialog(ref, open);
   return (
     <dialog
@@ -118,12 +122,37 @@ export function Modal({
     >
       <div className="modal-heading">
         <h2 id={titleId}>{title}</h2>
-        <button type="button" className="icon-button" onClick={onClose} aria-label="Fermer">
+        <button type="button" className="icon-button" onClick={onClose} aria-label={t.close}>
           <X size={20} />
         </button>
       </div>
       {children}
     </dialog>
+  );
+}
+
+/**
+ * Ligne de réglage : ce qu'on règle à gauche, le contrôle à droite (dessous quand la place manque).
+ * Le contrôle garde son propre nom accessible (`label` d'un `Switch`, d'un `SegmentedControl`…).
+ */
+export function SettingRow({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  /** Effet du réglage, en une phrase. */
+  description?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <div className="setting-row">
+      <div className="setting-row-text">
+        <p className="setting-row-title">{title}</p>
+        {description && <p className="setting-row-description">{description}</p>}
+      </div>
+      <div className="setting-row-control">{children}</div>
+    </div>
   );
 }
 

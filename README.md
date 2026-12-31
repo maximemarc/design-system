@@ -19,7 +19,7 @@ base (`Button`, `Badge`, `Switch`, `Modal`…), primitives (`Checkbox`,
 `Breadcrumb`, `Spinner`, `EmptyState`…), superpositions, kit de tableau de bord
 (`Tile`, `StatTile`, `TabBar`, `Callout`…), notifications, composants du labo
 (`Accordion`, `Stepper`, `Timeline`, `Tooltip`, `Drawer`, `CommandPalette`…), kits
-**Célébration** et **Finance** (voir plus bas), `designSystemStyle()` et `designSystemClassName()`.
+**Célébration**, **Finance** et **Jeu** (voir plus bas), `designSystemStyle()` et `designSystemClassName()`.
 
 ```bash
 # .npmrc du projet consommateur
@@ -575,6 +575,56 @@ Depuis la 3.0.0, au doigt, un bouton icône (`.icon-button`) placé avec la clas
 quittait sa place : la règle qui agrandit la zone sensible l'emportait sur l'utilitaire. Elle passe dans
 la couche `base`, sous les utilitaires. Aucune API ne change ; les `absolute!` ajoutés pour contourner
 le défaut peuvent redevenir `absolute`.
+
+## Kit Jeu (3.1.0)
+
+Né de TypeQuest (apprentissage du clavier), réutilisable pour tout ce qui se pratique et progresse.
+Version additive : aucune API retirée ni renommée. Page « Jeu » de la vitrine.
+
+```tsx
+import { Keyboard, TypingText } from '@maximemarc/design-system';
+
+<TypingText
+  text={texte}
+  typed={frappes} // true juste, false faux, une entrée par caractère
+  onInsert={caractere => ajouter(caractere)}
+  onErase={retirer}
+  label="Zone de frappe"
+  focusHint="Clique ici, puis tape"
+/>
+<Keyboard layout="azerty" nextChar={texte[frappes.length] ?? null} />
+<Keyboard layout="azerty" heat={{ e: 14, é: 9, ' ': 3 }} />
+```
+
+| Élément                  | Rôle                                                                                                                              |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `TypingText`             | texte à recopier ; saisie par un vrai champ, donc accents composés et claviers de téléphone. N'évalue rien : l'application compte |
+| `Keyboard`               | AZERTY ou QWERTY ; `nextChar` guide (touche, Maj du côté opposé, doigt nommé), `heat` montre les touches ratées, compte écrit     |
+| `keystrokeFor()`         | touche, Maj et doigt pour un caractère, accents composés compris                                                                  |
+| `LevelMeter`             | niveau dans un anneau de progression                                                                                              |
+| `RewardChip`             | solde (`neutral`) ou gain (`reward`) : icône, valeur, libellé toujours lu                                                         |
+| `StarRating`             | étoiles en lecture seule                                                                                                          |
+| `AchievementCard`        | succès obtenu ou à débloquer, texte lisible dans les deux cas                                                                     |
+| `TierLadder`             | paliers ordonnés (ligues, grades) ; en colonne quand la place manque                                                              |
+| `UnlockCard`             | article à débloquer : aperçu, prix, bouton ou « Actif »                                                                           |
+| `RaceTrack`, `RankBadge` | couloirs d'une course en direct, puis classement ; rang                                                                           |
+| `Countdown`, `CopyCode`  | compte à rebours d'un départ ; code d'invitation à copier                                                                         |
+| `SettingRow`             | ligne de réglage : titre, effet, contrôle                                                                                         |
+
+**Langue.** `<LocaleProvider value="en">` traduit les textes que les composants écrivent eux-mêmes :
+`Modal`, `Drawer`, `AlertDialog`, `ToastViewport`, `Sidebar`, `TabBar`, `StatTile`, `UserChip`, `Spinner`,
+`ScoreRing`, `LineChart`, `PasswordField` et le kit Jeu ; `ColumnChart` et `DonutChart` y prennent leur
+format de nombre. `assessPassword(valeur, mots, locale)` et `friendlyError(cause, locale)` la reçoivent
+en argument. Sans fournisseur, tout reste en français. Les autres composants ne sont pas encore traduits.
+
+**Préréglages.** `encre`, `menthe`, `papier`, `mousse`, `peche`, `graphite` et `lagon` rejoignent `amour`
+dans `designSystemStyle({ preset })`. Neutres tirés d'une seule teinte ; contrastes mesurés en clair et en
+sombre : `--muted` à 7:1 sur les trois fonds, encre d'accent et texte des boutons à 4,5:1.
+
+**Aussi.** Jeton `--font-typing` (JetBrains Mono si l'application la charge, sinon la chasse fixe du
+système). `SidebarNav` passe l'événement à `onSelect(id, event)` : une application à navigation interne
+garde de vrais liens. `UserChip compact` : déconnexion en icône ; un nom long se coupe au lieu d'écraser
+l'avatar. `ColumnChart` : au-delà de dix colonnes sur téléphone, un libellé sur deux.
 
 ## Migration depuis `@maximemarc/forma` (2.0.0)
 

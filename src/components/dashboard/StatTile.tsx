@@ -1,5 +1,6 @@
 import { type ReactNode } from 'react';
 import { type LucideIcon } from 'lucide-react';
+import { useMessages } from '@/lib/locale';
 import { Sparkline } from '../finance/Sparkline';
 import '../finance/sparkline.css';
 import { AppIcon } from './AppIcon';
@@ -8,6 +9,11 @@ import { Tile } from './Tile';
 import { sensDe, type BentoSpan, type StatTileTrend } from './types';
 
 export type StatTileState = 'ok' | 'loading' | 'down' | 'locked';
+
+const messages = {
+  fr: { locked: 'Accès restreint', down: 'Hors ligne', noData: 'Pas de données', loading: 'Chargement…' },
+  en: { locked: 'Restricted', down: 'Offline', noData: 'No data', loading: 'Loading…' },
+};
 
 /**
  * Petit widget chiffré. Les états sans donnée restent explicites.
@@ -24,7 +30,7 @@ export function StatTile({
   src,
   icon,
   span = 3,
-  lockedCaption = 'Accès restreint',
+  lockedCaption,
   courbe,
   libelleCourbe,
   inverse = false,
@@ -53,16 +59,17 @@ export function StatTile({
   /** Note libre sous la variation. */
   note?: ReactNode;
 }) {
+  const t = useMessages(messages);
   const ok = state === 'ok';
   const sens = courbe ? sensDe(courbe) : 'neutre';
   const ton: StatTileTrend = !inverse || sens === 'neutre' ? sens : sens === 'hausse' ? 'baisse' : 'hausse';
   const avecCourbe = ok && courbe !== undefined;
   const valeur = (
     <p className={`stat-tile-value is-${state}`}>
-      {state === 'locked' ? '—' : state === 'down' ? 'Hors ligne' : value}
+      {state === 'locked' ? '—' : state === 'down' ? t.down : value}
     </p>
   );
-  const legende = state === 'locked' ? lockedCaption : state === 'down' ? 'Pas de données' : caption;
+  const legende = state === 'locked' ? (lockedCaption ?? t.locked) : state === 'down' ? t.noData : caption;
   return (
     <Tile
       tone={state === 'locked' ? 'locked' : 'default'}
@@ -78,7 +85,7 @@ export function StatTile({
         {state === 'loading' ? (
           <>
             <Skeleton width="60%" height={28} />
-            <p className="stat-tile-caption">Chargement…</p>
+            <p className="stat-tile-caption">{t.loading}</p>
           </>
         ) : (
           <>

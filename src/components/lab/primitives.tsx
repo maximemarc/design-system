@@ -23,6 +23,7 @@ import {
   TriangleAlert,
   X,
 } from 'lucide-react';
+import { useMessages } from '@/lib/locale';
 import { useMotionAllowed } from './motion';
 
 /* ------------------------------------------------------------------ */
@@ -453,10 +454,12 @@ export function KbdShortcut({
 export type SpinnerVariant = 'ring' | 'dots' | 'bars' | 'pulse';
 export type SpinnerSize = 'xs' | 'sm' | 'md' | 'lg';
 
+const spinnerMessages = { fr: { label: 'Chargement en cours' }, en: { label: 'Loading' } };
+
 export function Spinner({
   variant = 'ring',
   size = 'md',
-  label = 'Chargement en cours',
+  label,
   tone = 'accent',
 }: {
   variant?: SpinnerVariant;
@@ -464,6 +467,7 @@ export function Spinner({
   label?: string;
   tone?: 'accent' | 'current';
 }) {
+  const t = useMessages(spinnerMessages);
   return (
     <span
       className={`pr-spinner pr-spinner-${variant} pr-spinner-${size} pr-spinner-tone-${tone}`}
@@ -486,7 +490,7 @@ export function Spinner({
           </>
         )}
       </span>
-      <span className="pr-sr-only">{label}</span>
+      <span className="pr-sr-only">{label ?? t.label}</span>
     </span>
   );
 }

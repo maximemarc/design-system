@@ -1,0 +1,55 @@
+/* Vitrine : page « Jeu » (mise en page de démonstration seulement). */
+.game-showcase {
+  position: relative;
+  display: grid;
+  gap: var(--space-21);
+  margin-top: var(--space-21);
+}
+.game-showcase > p,
+.game-card p.game-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--type-body);
+}
+.game-card {
+  display: grid;
+  gap: var(--space-21);
+  align-content: start;
+  min-width: 0;
+  padding: var(--space-21);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.game-card > h4 {
+  margin: 0;
+  font-size: var(--type-title);
+  font-weight: 600;
+}
+.game-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-21);
+}
+.game-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-13);
+}
+.game-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+  gap: var(--space-13);
+}
+.game-swatch {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-13);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: var(--type-body);
+}
+.game-swatch > span {
+  color: var(--muted);
+}

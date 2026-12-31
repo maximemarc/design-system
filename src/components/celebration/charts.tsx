@@ -1,7 +1,12 @@
 import { useRef, useState } from 'react';
+import { useLocale } from '@/lib/locale';
 import { chartColors, niceMax, useEntranceProgress } from './helpers';
 
-const defaultFormat = (value: number) => value.toLocaleString('fr-FR');
+/** Nombre dans la langue courante, si l'appelant ne donne pas son propre format. */
+function useDefaultFormat() {
+  const locale = useLocale();
+  return (value: number) => value.toLocaleString(locale === 'fr' ? 'fr-FR' : 'en-GB');
+}
 
 export type ColumnDatum = {
   label: string;
@@ -23,7 +28,7 @@ export function ColumnChart({
   max,
   ticks = 3,
   height = 220,
-  format = defaultFormat,
+  format: givenFormat,
 }: {
   /** Nom du graphique, lu par les lecteurs d'écran. */
   title: string;
@@ -34,6 +39,8 @@ export function ColumnChart({
   height?: number;
   format?: (value: number) => string;
 }) {
+  const defaultFormat = useDefaultFormat();
+  const format = givenFormat ?? defaultFormat;
   const ref = useRef<HTMLElement>(null);
   const progress = useEntranceProgress(ref);
   const [hover, setHover] = useState<number | null>(null);
@@ -113,7 +120,7 @@ export function DonutChart({
   size = 200,
   thickness = 30,
   centerLabel = 'au total',
-  format = defaultFormat,
+  format: givenFormat,
 }: {
   title: string;
   data: DonutDatum[];
@@ -122,6 +129,8 @@ export function DonutChart({
   centerLabel?: string;
   format?: (value: number) => string;
 }) {
+  const defaultFormat = useDefaultFormat();
+  const format = givenFormat ?? defaultFormat;
   const ref = useRef<HTMLElement>(null);
   const progress = useEntranceProgress(ref, 1100);
   const [hover, setHover] = useState<number | null>(null);

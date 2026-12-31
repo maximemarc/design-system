@@ -2,9 +2,25 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type Po
 import { type Notification, type ToastPosition } from './useToasts';
 import { AlertTriangle, CheckCircle2, CircleAlert, Info, X } from 'lucide-react';
 import './toast.css';
+import { useMessages } from '@/lib/locale';
 import { exitDuration } from '@/lib/presence';
 
-const labels = { success: 'Succès', info: 'Info', warning: 'Attention', error: 'Erreur' };
+const messages = {
+  fr: {
+    success: 'Succès',
+    info: 'Info',
+    warning: 'Attention',
+    error: 'Erreur',
+    close: (message: string) => `Fermer : ${message}`,
+  },
+  en: {
+    success: 'Success',
+    info: 'Info',
+    warning: 'Warning',
+    error: 'Error',
+    close: (message: string) => `Close: ${message}`,
+  },
+};
 const icons = { success: CheckCircle2, info: Info, warning: AlertTriangle, error: CircleAlert };
 
 function subscribeVisibility(onChange: () => void) {
@@ -74,6 +90,7 @@ function ToastItem({ notification, dismiss }: { notification: Notification; dism
       leave(active.dx < 0 ? 'left' : 'right');
   };
   const Icon = icons[tone];
+  const t = useMessages(messages);
   return (
     <div
       ref={ref}
@@ -92,10 +109,10 @@ function ToastItem({ notification, dismiss }: { notification: Notification; dism
     >
       <Icon className="toast-tone-icon" size={20} />
       <div className="toast-message" role={tone === 'error' ? 'alert' : 'status'} aria-atomic="true">
-        <strong>{labels[tone]}</strong>
+        <strong>{t[tone]}</strong>
         <p>{message}</p>
       </div>
-      <button className="icon-button" aria-label={`Fermer : ${message}`} onClick={() => leave()}>
+      <button className="icon-button" aria-label={t.close(message)} onClick={() => leave()}>
         <X size={17} />
       </button>
     </div>

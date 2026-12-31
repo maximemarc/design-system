@@ -23,10 +23,11 @@ export {
   type ThemePreset,
 } from './theme';
 
+export { LocaleProvider, useLocale, type Locale } from './locale';
 export { prefersDark, usePrefersDark } from './usePrefersDark';
 export { switchTheme } from './themeTransition';
 
-export { Badge, Button, Modal, SectionHeading, Switch, type BadgeTone } from '../components/ui';
+export { Badge, Button, Modal, SectionHeading, SettingRow, Switch, type BadgeTone } from '../components/ui';
 
 export {
   Breadcrumb,
@@ -150,3 +151,5 @@ export { prefetchOn } from './prefetch';
 export * from '../components/celebration';
 
 export * from '../components/finance';
+
+export * from '../components/game';

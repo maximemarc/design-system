@@ -1,9 +1,33 @@
 import './password.css';
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import { Check, Copy, Eye, EyeOff, RefreshCw, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { useLocale } from '@/lib/locale';
 import { IconSwap } from '@/components/micro';
 import { assessPassword, generatePassword } from './strength';
 import { useKeySounds } from './useKeySounds';
+
+const messages = {
+  fr: {
+    label: 'Mot de passe',
+    suggested: 'Mot de passe fort choisi. Gardez-le dans votre gestionnaire.',
+    sounds: 'Sons de frappe',
+    show: 'Afficher le mot de passe',
+    copied: 'Copié',
+    copy: 'Copier le mot de passe',
+    use: 'Utiliser',
+    another: 'Proposer un autre mot de passe',
+  },
+  en: {
+    label: 'Password',
+    suggested: 'Strong password chosen. Keep it in your password manager.',
+    sounds: 'Typing sounds',
+    show: 'Show password',
+    copied: 'Copied',
+    copy: 'Copy password',
+    use: 'Use',
+    another: 'Suggest another password',
+  },
+};
 
 type Mood = 'watching' | 'away' | 'covering' | 'happy';
 
@@ -42,7 +66,7 @@ export function PasswordField({
   value,
   onChange,
   id: givenId,
-  label = 'Mot de passe',
+  label,
   name,
   personal,
   error,
@@ -65,6 +89,8 @@ export function PasswordField({
   /** Ajoute un bouton pour activer les sons de frappe. Ils sont coupés au départ. */
   sounds?: boolean;
 }) {
+  const locale = useLocale();
+  const t = messages[locale];
   const fallbackId = useId();
   const id = givenId ?? fallbackId;
   const input = useRef<HTMLInputElement>(null);
@@ -76,10 +102,9 @@ export function PasswordField({
   const [suggestion, setSuggestion] = useState(generatePassword);
   const [announced, setAnnounced] = useState('');
   const play = useKeySounds(soundOn);
-  const { level, ratio, accepted, message } = assessPassword(value, personal);
+  const { level, ratio, accepted, message } = assessPassword(value, personal, locale);
   const suggested = value === suggestion;
-  const text =
-    error ?? (suggested ? 'Mot de passe fort choisi. Gardez-le dans votre gestionnaire.' : message);
+  const text = error ?? (suggested ? t.suggested : message);
 
   useEffect(() => {
     input.current?.setCustomValidity(value && !accepted ? message : '');
@@ -142,7 +167,7 @@ export function PasswordField({
       data-visible={visible || undefined}
     >
       <label className="field-label" htmlFor={id}>
-        {label}
+        {label ?? t.label}
       </label>
       <div className="password-stage">
         {companion && <Companion mood={mood} />}
@@ -190,7 +215,7 @@ export function PasswordField({
             <button
               type="button"
               className="icon-button"
-              aria-label="Sons de frappe"
+              aria-label={t.sounds}
               aria-pressed={soundOn}
               onClick={() => setSoundOn(!soundOn)}
             >
@@ -200,7 +225,7 @@ export function PasswordField({
           <button
             type="button"
             className="icon-button"
-            aria-label="Afficher le mot de passe"
+            aria-label={t.show}
             aria-pressed={visible}
             aria-controls={id}
             onClick={() => {
@@ -222,20 +247,20 @@ export function PasswordField({
       {suggested ? (
         <button type="button" className="password-suggestion" onClick={() => void copy()}>
           <IconSwap active={copied} from={<Copy size={15} />} to={<Check size={15} />} />
-          {copied ? 'Copié' : 'Copier le mot de passe'}
+          {copied ? t.copied : t.copy}
         </button>
       ) : (
         !accepted && (
           <div className="password-suggestion-row">
             <button type="button" className="password-suggestion" onClick={applySuggestion}>
               <Sparkles size={15} aria-hidden="true" />
-              <span>Utiliser</span>
+              <span>{t.use}</span>
               <code>{suggestion}</code>
             </button>
             <button
               type="button"
               className="icon-button"
-              aria-label="Proposer un autre mot de passe"
+              aria-label={t.another}
               onClick={() => setSuggestion(generatePassword())}
             >
               <RefreshCw size={15} />

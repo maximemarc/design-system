@@ -408,6 +408,7 @@ a.launcher-item:hover .app-icon {
   max-width: 100%;
 }
 .user-chip-avatar {
+  flex: none;
   width: 34px;
   height: 34px;
   border-radius: 50%;
@@ -423,7 +424,15 @@ a.launcher-item:hover .app-icon {
 .user-chip-text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   line-height: 1.2;
+}
+/* Nom long : il se coupe, l'avatar et la déconnexion gardent leur place. */
+.user-chip-name,
+.user-chip-role {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .user-chip-name {
   font-size: var(--type-body);
@@ -434,7 +443,11 @@ a.launcher-item:hover .app-icon {
   color: var(--muted);
 }
 .user-chip-action {
+  flex: none;
   margin-left: var(--space-8);
+}
+.user-chip[data-compact] .user-chip-action {
+  margin-left: auto;
 }
 
 /* ---------- StatTile ---------- */

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useMessages } from '@/lib/locale';
 import { niceMax } from '../celebration/helpers';
 
 /** Un point de l'axe horizontal : libellé court sous l'axe (« déc. »), long dans l'infobulle et le tableau. */
@@ -73,6 +74,28 @@ export type LineChartProps = {
 };
 
 const nombre = new Intl.NumberFormat('fr-FR');
+const textes = {
+  fr: {
+    pointilles: 'Période incomplète',
+    abscisse: 'Période',
+    vide: 'Aucune donnée',
+    clavier: 'flèches gauche et droite pour parcourir',
+    fourchette: 'Fourchette',
+    interactif: 'Graphique interactif',
+    choisir: ', Entrée pour choisir',
+    etendue: (debut: string, fin: string) => `de ${debut} à ${fin}`,
+  },
+  en: {
+    pointilles: 'Incomplete period',
+    abscisse: 'Period',
+    vide: 'No data',
+    clavier: 'left and right arrows to browse',
+    fourchette: 'Range',
+    interactif: 'Interactive chart',
+    choisir: ', Enter to choose',
+    etendue: (debut: string, fin: string) => `from ${debut} to ${fin}`,
+  },
+};
 const formatParDefaut = (valeur: number) => nombre.format(valeur);
 const couleursParDefaut = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)'];
 const graduations = 3;
@@ -92,21 +115,27 @@ export function LineChart({
   bande,
   marqueur,
   pointillesDepuis,
-  libellePointilles = 'Période incomplète',
+  libellePointilles: pointillesDonne,
   selection,
   onSelect,
   pointsMaxEtroit,
   depuisZero = true,
   extras = [],
   hauteur = 240,
-  libelleAbscisse = 'Période',
-  libelleVide = 'Aucune donnée',
-  libelleClavier = 'flèches gauche et droite pour parcourir',
-  libelleFourchette = 'Fourchette',
+  libelleAbscisse: abscisseDonne,
+  libelleVide: videDonne,
+  libelleClavier: clavierDonne,
+  libelleFourchette: fourchetteDonne,
   empile = false,
   libelleTotal = 'Total',
   afficherLegende = true,
 }: LineChartProps) {
+  const t = useMessages(textes);
+  const libellePointilles = pointillesDonne ?? t.pointilles;
+  const libelleAbscisse = abscisseDonne ?? t.abscisse;
+  const libelleVide = videDonne ?? t.vide;
+  const libelleClavier = clavierDonne ?? t.clavier;
+  const libelleFourchette = fourchetteDonne ?? t.fourchette;
   const conteneur = useRef<HTMLDivElement>(null);
   const [largeur, setLargeur] = useState(640);
   const [actif, setActif] = useState<number | null>(null);
@@ -347,12 +376,13 @@ export function LineChart({
   // Infobulle des aires empilées : de haut en bas, comme à l'écran, puis le total.
   const lignesInfobulle = empile ? [...series].reverse() : series;
   const infobulleGauche = actif !== null ? x(actif) : 0;
-  const consigne = `${titre}. Graphique interactif : ${libelleClavier}${onSelect ? ', Entrée pour choisir' : ''}.`;
+  const consigne = `${titre}. ${t.interactif} : ${libelleClavier}${onSelect ? t.choisir : ''}.`;
 
   return (
     <figure className="line-chart" aria-labelledby={titreId}>
       <figcaption id={titreId} className="sr-only">
-        {titre}, de {toutesLesAbscisses[0].long} à {toutesLesAbscisses[toutesLesAbscisses.length - 1].long}
+        {titre},{' '}
+        {t.etendue(toutesLesAbscisses[0].long, toutesLesAbscisses[toutesLesAbscisses.length - 1].long)}
       </figcaption>
       {legende && (
         <ul className="line-chart-legend" aria-hidden="true">

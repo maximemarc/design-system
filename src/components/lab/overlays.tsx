@@ -1,4 +1,5 @@
 import './overlays.css';
+import { useMessages } from '@/lib/locale';
 import { useDialog, usePresence } from '@/lib/presence';
 import {
   Fragment,
@@ -398,6 +399,16 @@ export function HoverCard({
 
 export type AlertTone = 'danger' | 'warning' | 'info';
 
+const alertMessages = {
+  fr: {
+    confirm: 'Supprimer',
+    cancel: 'Annuler',
+    pending: 'Patientez…',
+    type: ['Saisissez', 'pour confirmer'],
+  },
+  en: { confirm: 'Delete', cancel: 'Cancel', pending: 'Please wait…', type: ['Type', 'to confirm'] },
+};
+
 export function AlertDialog({
   open,
   onClose,
@@ -405,8 +416,8 @@ export function AlertDialog({
   title,
   description,
   tone = 'danger',
-  confirmLabel = 'Supprimer',
-  cancelLabel = 'Annuler',
+  confirmLabel,
+  cancelLabel,
   confirmText,
 }: {
   open: boolean;
@@ -423,6 +434,7 @@ export function AlertDialog({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
+  const t = useMessages(alertMessages);
   const [typed, setTyped] = useState('');
   const [pending, setPending] = useState(false);
   const [wasOpen, setWasOpen] = useState(open);
@@ -501,7 +513,7 @@ export function AlertDialog({
       {confirmText !== undefined && (
         <div className="ov-alert-confirm-field">
           <label htmlFor={`${baseId}-confirm`}>
-            Saisissez <strong>{confirmText}</strong> pour confirmer
+            {t.type[0]} <strong>{confirmText}</strong> {t.type[1]}
           </label>
           <div className="input-wrap">
             <input
@@ -522,17 +534,17 @@ export function AlertDialog({
       )}
       <div className="ov-alert-actions">
         <Button ref={cancelRef} variant="ghost" size="small" disabled={pending} onClick={onClose}>
-          {cancelLabel}
+          {cancelLabel ?? t.cancel}
         </Button>
         <Button
           size="small"
           className={`ov-alert-confirm tone-${tone}`}
           disabled={blocked}
           pending={pending}
-          pendingLabel="Patientez…"
+          pendingLabel={t.pending}
           onClick={() => void confirm()}
         >
-          {confirmLabel}
+          {confirmLabel ?? t.confirm}
         </Button>
       </div>
     </dialog>

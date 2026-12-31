@@ -26,6 +26,10 @@
   /* Une seule famille sans-serif : les titres se distinguent par la graisse et la taille.
      DM Sans variable a un axe de taille optique (opsz), appliqué automatiquement. */
   --font-title: var(--font-text);
+  /* Texte à recopier, touches de clavier, codes : chasse fixe. JetBrains Mono si l'application la
+     charge (@fontsource-variable/jetbrains-mono), sinon celle du système. */
+  --font-typing:
+    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   /* Police d'apparat, réservée au kit Célébration (noms, titres d'un site de mariage) :
      chargée par l'application, Georgia sinon. */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
